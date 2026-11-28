@@ -10,7 +10,8 @@
 //!   slide coordinate system a report's coordinates are in;
 //! - Total Pixel Matrix Origin Sequence
 //!   (`dicom.TotalPixelMatrixOriginSequence[0].XOffsetInSlideCoordinateSystem`,
-//!   likewise `Y…`): where pixel 1\1 of the total pixel matrix is, in mm;
+//!   likewise `Y…`, in mm, and `Z…`, in µm, zero when absent): where pixel
+//!   1\1 of the total pixel matrix is;
 //! - Image Orientation (Slide) (`dicom.ImageOrientationSlide[0]` to `[5]`):
 //!   the direction cosines of the rows (the direction in which the column
 //!   index grows) and of the columns;
@@ -26,11 +27,11 @@
 //!
 //! `P = O + R · Δc · (column − ½) + C · Δr · (row − ½)`
 //!
-//! with O the origin (z = 0: the sequence has no Z offset), R and C the row
-//! and column direction cosines, Δc the column spacing and Δr the row
-//! spacing. highdicom and dicom-microscopy-viewer (Slim) convert the same
-//! way. Back, a point is projected onto the image plane (z, the height
-//! above the glass, does not move it in the image).
+//! with O the origin, R and C the row and column direction cosines, Δc the
+//! column spacing and Δr the row spacing. highdicom and
+//! dicom-microscopy-viewer (Slim) shift by the same half pixel. Back, a
+//! point is projected onto the image plane (its height above the glass does
+//! not move it in the image).
 
 use super::super::is_uid;
 use eov_plugin_api::protocol::PropertyMap;
@@ -152,6 +153,8 @@ impl SlideGeometry {
         let (Some(x), Some(y)) = (origin("X"), origin("Y")) else {
             return Err(Unplaceable::Missing(TOTAL_PIXEL_MATRIX_ORIGIN));
         };
+        // Given in µm, and only when it is not zero.
+        let z = origin("Z").map_or(0.0, |z| z / 1000.0);
         let spacing = [
             "dicom.SharedFunctionalGroupsSequence[0].PixelMeasuresSequence[0].PixelSpacing",
             "dicom.PerFrameFunctionalGroupsSequence[0].PixelMeasuresSequence[0].PixelSpacing",
@@ -162,7 +165,7 @@ impl SlideGeometry {
         .ok_or(Unplaceable::Missing(PIXEL_SPACING))?;
         Ok(SlideGeometry {
             frame_of_reference,
-            origin: [x, y, 0.0],
+            origin: [x, y, z],
             row,
             column,
             // Pixel Spacing is the spacing between rows, then between

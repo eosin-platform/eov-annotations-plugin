@@ -929,6 +929,19 @@ fn encode_element_implicit(tag: Tag, element: &Element, out: &mut Vec<u8>) -> Re
     Ok(())
 }
 
+/// The elements and items of `dataset` as [`read`] counts them (more than
+/// [`MAX_ELEMENTS`] are not read).
+pub fn element_count(dataset: &DataSet) -> usize {
+    dataset
+        .elements
+        .values()
+        .map(|element| match &element.value {
+            Value::Bytes(_) => 1,
+            Value::Items(items) => 1 + items.len() + items.iter().map(element_count).sum::<usize>(),
+        })
+        .sum()
+}
+
 /// Whether every value of `dataset` (and of its sequences) fits the 16-bit
 /// length that explicit VR gives most value representations (65 534
 /// bytes); a longer value, such as a long `FL` list, needs implicit VR.
@@ -1381,6 +1394,19 @@ mod tests {
         ds.put_text(Tag(0x0010, 0x0010), Vr::LO, &"x".repeat(70_000));
         assert!(!fits_explicit(&ds));
         assert!(write(&META, &ds).is_err());
+    }
+
+    #[test]
+    fn element_counts_match_the_reader() {
+        let ds = sample();
+        let mut bytes = Vec::new();
+        encode_dataset(&ds, &mut bytes).unwrap();
+        let mut parser = Parser::default();
+        let mut cur = Cursor::new(&bytes, 0);
+        parser
+            .dataset(&mut cur, Syntax::ExplicitLittle, false, 0)
+            .unwrap();
+        assert_eq!(parser.elements, element_count(&ds));
     }
 
     #[test]

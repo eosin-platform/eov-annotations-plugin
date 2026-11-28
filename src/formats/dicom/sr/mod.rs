@@ -771,6 +771,15 @@ pub fn export(
     };
     let report = serde_json::to_string(&report).map_err(|e| e.to_string())?;
     put_private(&mut ds, PRIVATE_REPORT, &report);
+    // A group per annotation makes many elements: a report that could not
+    // be read back is not written (bulk annotations hold millions).
+    if part10::element_count(&ds) > part10::MAX_ELEMENTS {
+        return Err(tr!(
+            "{n} annotation is too many for one DICOM structured report, which holds a measurement group for each. Export DICOM bulk annotations instead."
+                | "{n} annotations are too many for one DICOM structured report, which holds a measurement group for each. Export DICOM bulk annotations instead."
+                    % count
+        ));
+    }
     let meta = part10::FileMeta {
         sop_class_uid: SOP_CLASS_UID,
         sop_instance_uid: &sop_instance_uid,

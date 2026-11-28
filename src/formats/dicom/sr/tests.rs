@@ -407,6 +407,18 @@ fn slide_coordinates_follow_the_standards_equation() {
     let corner = g.to_slide([0.0, 0.0]);
     assert!((corner[0] - (40.0 + 0.5 * 0.0005)).abs() < 1e-12);
     assert!((corner[1] - (20.0 + 0.5 * 0.00025)).abs() < 1e-12);
+    // The origin's z offset is in µm.
+    let mut raised = slide_props();
+    raised.insert(
+        "dicom.TotalPixelMatrixOriginSequence[0].ZOffsetInSlideCoordinateSystem".into(),
+        "5".into(),
+    );
+    let raised = SlideGeometry::of_slide(&raised).unwrap();
+    assert_eq!(raised.to_slide([0.5, 0.5]), [40.0, 20.0, 0.005]);
+    assert!(near_points(
+        &[[12.0, 34.0]],
+        &[raised.to_image(raised.to_slide([12.0, 34.0]))]
+    ));
     // And back, for any point (z does not move it).
     for p in [[0.0, 0.0], [0.5, 0.5], [1234.25, 987.75], [-3.0, 1e5]] {
         let mut s = g.to_slide(p);
