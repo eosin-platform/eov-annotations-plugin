@@ -648,11 +648,11 @@ msgstr "주석 그룹이 너무 많습니다."
 msgid "There are too many annotations in one group."
 msgstr "한 그룹에 주석이 너무 많습니다."
 
-#: src/formats/dicom/mod.rs:771 src/formats/dicom/sr/mod.rs:536
+#: src/formats/dicom/mod.rs:771 src/formats/dicom/sr/mod.rs:537
 msgid "The slide has no annotations to export."
 msgstr "슬라이드에 내보낼 주석이 없습니다."
 
-#: src/formats/dicom/mod.rs:907 src/formats/dicom/sr/mod.rs:896
+#: src/formats/dicom/mod.rs:907 src/formats/dicom/sr/mod.rs:897
 msgid ""
 "It refers to this slide's DICOM image (series {}) and joins its study; the "
 "patient and study attributes are the slide's."
@@ -673,13 +673,13 @@ msgstr ""
 #. Translators: an item of the list in "DICOM bulk annotations cannot
 #. hold {}: …"; {regions} is "in 1 region" or "in 2 regions"; "drawn
 #. without it/them": other viewers draw these regions without their holes.
-#: src/formats/dicom/mod.rs:921 src/formats/dicom/sr/mod.rs:905
+#: src/formats/dicom/mod.rs:921 src/formats/dicom/sr/mod.rs:906
 msgid "{n} hole {regions} (drawn without it)"
 msgid_plural "{n} holes {regions} (drawn without them)"
 msgstr[0] "{regions} 구멍 {n}개(구멍 없이 그려짐)"
 
 #. Translators: in "{n} holes {regions} (drawn without them)".
-#: src/formats/dicom/mod.rs:925 src/formats/dicom/sr/mod.rs:909
+#: src/formats/dicom/mod.rs:925 src/formats/dicom/sr/mod.rs:910
 msgid "in {n} region"
 msgid_plural "in {n} regions"
 msgstr[0] "영역 {n}개에 있는"
@@ -721,7 +721,7 @@ msgstr ""
 "레이어, 클래스, 도형 종류마다 해당 클래스(또는 레이어) 이름이 붙은 그룹이 됩"
 "니다. 작성자, 댓글, 속성, 시간은 내보내지 않습니다(eov JSON에는 모두 보존됨)."
 
-#: src/formats/dicom/mod.rs:963 src/formats/dicom/sr/mod.rs:948
+#: src/formats/dicom/mod.rs:963 src/formats/dicom/sr/mod.rs:949
 msgid ""
 "{n} annotation with too few points or unusable coordinates was left out."
 msgid_plural ""
@@ -841,7 +841,7 @@ msgstr ""
 "Interpretation FRAME)이어서 eov가 배치할 수 없습니다. 전체 이미지 기준 좌표"
 "(VOLUME)는 가져올 수 있습니다."
 
-#: src/formats/dicom/mod.rs:1195 src/formats/dicom/sr/mod.rs:1842
+#: src/formats/dicom/mod.rs:1195 src/formats/dicom/sr/mod.rs:1843
 msgid ""
 "Unknown pixel origin interpretation \"{}\"; coordinates are taken relative "
 "to the whole image."
@@ -853,7 +853,7 @@ msgstr ""
 msgid "The DICOM file has no annotation groups."
 msgstr "DICOM 파일에 주석 그룹이 없습니다."
 
-#: src/formats/dicom/mod.rs:1211 src/formats/dicom/sr/mod.rs:1853
+#: src/formats/dicom/mod.rs:1211 src/formats/dicom/sr/mod.rs:1854
 msgid ""
 "{n} rectangle or ellipse not aligned with the image axes became a polygon."
 msgid_plural ""
@@ -942,16 +942,16 @@ msgid ""
 msgstr ""
 "\"{}\"의 eov 전용 속성을 읽을 수 없어 DICOM 속성만으로 그룹을 읽었습니다."
 
-#: src/formats/dicom/mod.rs:1594 src/formats/dicom/sr/mod.rs:1478
+#: src/formats/dicom/mod.rs:1594 src/formats/dicom/sr/mod.rs:1479
 msgid "annotations beyond the limit of {} per file"
 msgstr "파일당 한도 {}개를 넘는 주석"
 
-#: src/formats/dicom/mod.rs:1602 src/formats/dicom/sr/mod.rs:1146
-#: src/formats/dicom/sr/mod.rs:1421
+#: src/formats/dicom/mod.rs:1602 src/formats/dicom/sr/mod.rs:1147
+#: src/formats/dicom/sr/mod.rs:1422
 msgid "annotation with non-finite coordinates"
 msgstr "좌표가 유한하지 않은 주석"
 
-#: src/formats/dicom/sr/mod.rs:346
+#: src/formats/dicom/sr/mod.rs:347
 msgid ""
 "A DICOM structured report places annotations in the slide coordinates "
 "(millimetres) of a DICOM slide, and this slide is not a DICOM image. Export "
@@ -963,7 +963,7 @@ msgstr ""
 
 #. Translators: {} is the name of a DICOM attribute, in English
 #. ("Image Orientation (Slide)").
-#: src/formats/dicom/sr/mod.rs:351
+#: src/formats/dicom/sr/mod.rs:352
 msgid ""
 "A DICOM structured report places annotations in the slide coordinates "
 "(millimetres) of a DICOM slide, and this slide does not give a usable {}. "
@@ -973,7 +973,7 @@ msgstr ""
 "하는데, 이 슬라이드에는 사용할 수 있는 {}이(가) 없습니다. 대신 DICOM 벌크 주"
 "석을 내보내세요."
 
-#: src/formats/dicom/sr/mod.rs:650
+#: src/formats/dicom/sr/mod.rs:651
 msgid ""
 "None of the slide's annotations can be a region of a DICOM structured report "
 "(lines and arrows cannot). Export DICOM bulk annotations instead."
@@ -981,7 +981,7 @@ msgstr ""
 "이 슬라이드의 주석 중 DICOM 구조화 보고서의 영역이 될 수 있는 것이 없습니다"
 "(선과 화살표는 될 수 없음). 대신 DICOM 벌크 주석을 내보내세요."
 
-#: src/formats/dicom/sr/mod.rs:778
+#: src/formats/dicom/sr/mod.rs:779
 msgid ""
 "There are too many annotations for one DICOM structured report, which holds "
 "a measurement group for each. Export DICOM bulk annotations instead."
@@ -991,21 +991,21 @@ msgstr ""
 
 #. Translators: an item of the list in "A DICOM structured report cannot
 #. hold {}: …" (lines and arrows are annotations drawn on the slide).
-#: src/formats/dicom/sr/mod.rs:917
+#: src/formats/dicom/sr/mod.rs:918
 msgid "{n} line or arrow"
 msgid_plural "{n} lines and arrows"
 msgstr[0] "선 또는 화살표 {n}개"
 
 #. Translators: an item of the list in "A DICOM structured report cannot
 #. hold {}: …"; statuses are review statuses (draft, verified, rejected).
-#: src/formats/dicom/sr/mod.rs:924
+#: src/formats/dicom/sr/mod.rs:925
 msgid "the descriptions and statuses of {n} annotation"
 msgid_plural "the descriptions and statuses of {n} annotations"
 msgstr[0] "주석 {n}개의 설명과 상태"
 
 #. Translators: {} lists what is lost, such as "2 holes in 1 region (drawn
 #. without them) and 1 line or arrow".
-#: src/formats/dicom/sr/mod.rs:932
+#: src/formats/dicom/sr/mod.rs:933
 msgid ""
 "A DICOM structured report cannot hold {}: other viewers do not see them, but "
 "eov reads them back from its private attributes."
@@ -1015,7 +1015,7 @@ msgstr ""
 
 #. Translators: "measurement group", "tracking identifier" and "finding" are
 #. the names DICOM gives these parts of a structured report.
-#: src/formats/dicom/sr/mod.rs:939
+#: src/formats/dicom/sr/mod.rs:940
 msgid ""
 "Each annotation is a measurement group in the slide's coordinates, with its "
 "name as tracking identifier and its class as finding. Authors, comments, "
@@ -1025,38 +1025,39 @@ msgstr ""
 "됩니다. 작성자, 댓글, 속성, 시간은 내보내지 않습니다(eov JSON에는 모두 보존"
 "됨)."
 
-#: src/formats/dicom/sr/mod.rs:943
+#: src/formats/dicom/sr/mod.rs:944
 msgid ""
-"The slide does not describe exactly one specimen, so the report is about the "
-"patient; viewers that show only reports about a specimen (such as Slim) do "
-"not show it."
+"The slide does not describe exactly one specimen with its identifiers, so "
+"the report is about the patient; viewers that show only reports about a "
+"specimen (such as Slim) do not show it."
 msgstr ""
-"슬라이드가 검체를 정확히 하나 설명하지 않으므로 보고서는 환자에 대한 것입니"
-"다. 검체에 대한 보고서만 표시하는 뷰어(예: Slim)에는 표시되지 않습니다."
+"슬라이드가 검체를 식별자와 함께 정확히 하나 설명하지 않으므로 보고서는 환자"
+"에 대한 것입니다. 검체에 대한 보고서만 표시하는 뷰어(예: Slim)에는 표시되지 "
+"않습니다."
 
-#: src/formats/dicom/sr/mod.rs:1132 src/formats/dicom/sr/mod.rs:1191
-#: src/formats/dicom/sr/mod.rs:1365 src/formats/dicom/sr/mod.rs:1397
-#: src/formats/dicom/sr/mod.rs:1691
+#: src/formats/dicom/sr/mod.rs:1133 src/formats/dicom/sr/mod.rs:1192
+#: src/formats/dicom/sr/mod.rs:1366 src/formats/dicom/sr/mod.rs:1398
+#: src/formats/dicom/sr/mod.rs:1692
 msgid "annotation with unusable coordinates"
 msgstr "좌표를 사용할 수 없는 주석"
 
 #. Translators: a reason why an annotation of an imported file was
 #. skipped; {} is a DICOM graphic type ("ELLIPSOID", "CIRCLE").
-#: src/formats/dicom/sr/mod.rs:1238
+#: src/formats/dicom/sr/mod.rs:1239
 msgid "annotation of graphic type {}"
 msgstr "그래픽 유형이 {}인 주석"
 
 #. Translators: a reason why an annotation of an imported file was
 #. skipped: its coordinates are relative to one tile of the image.
-#: src/formats/dicom/sr/mod.rs:1349
+#: src/formats/dicom/sr/mod.rs:1350
 msgid "annotation relative to a single frame (tile) of the image"
 msgstr "이미지의 단일 프레임(타일) 기준 주석"
 
-#: src/formats/dicom/sr/mod.rs:1568
+#: src/formats/dicom/sr/mod.rs:1569
 msgid "measurement group without spatial coordinates"
 msgstr "공간 좌표가 없는 측정 그룹"
 
-#: src/formats/dicom/sr/mod.rs:1725
+#: src/formats/dicom/sr/mod.rs:1726
 msgid ""
 "The structured report places its annotations in the slide coordinates "
 "(millimetres) of a DICOM slide, and this slide is not a DICOM image, so they "
@@ -1067,7 +1068,7 @@ msgstr ""
 
 #. Translators: {} is the name of a DICOM attribute, in English
 #. ("Image Orientation (Slide)").
-#: src/formats/dicom/sr/mod.rs:1730
+#: src/formats/dicom/sr/mod.rs:1731
 msgid ""
 "The structured report places its annotations in slide coordinates "
 "(millimetres), and this slide does not give a usable {}, which is needed to "
@@ -1076,7 +1077,7 @@ msgstr ""
 "구조화 보고서는 주석을 슬라이드 좌표(밀리미터)에 배치하는데, 이 슬라이드에는 "
 "픽셀로 변환하는 데 필요한 사용 가능한 {}이(가) 없습니다."
 
-#: src/formats/dicom/sr/mod.rs:1746
+#: src/formats/dicom/sr/mod.rs:1747
 msgid ""
 "This DICOM structured report is of a kind eov does not read (SOP class {}). "
 "eov reads measurement reports in Enhanced, Comprehensive, Comprehensive 3D "
@@ -1086,7 +1087,7 @@ msgstr ""
 "Enhanced, Comprehensive, Comprehensive 3D, Extensible SR 측정 보고서를 읽습니"
 "다."
 
-#: src/formats/dicom/sr/mod.rs:1754
+#: src/formats/dicom/sr/mod.rs:1755
 msgid ""
 "This structured report holds no measurement groups (it is not a TID 1500 "
 "measurement report), so it has no annotations eov can read."
@@ -1094,13 +1095,13 @@ msgstr ""
 "이 구조화 보고서에는 측정 그룹이 없으므로(TID 1500 측정 보고서가 아님) eov가 "
 "읽을 수 있는 주석이 없습니다."
 
-#: src/formats/dicom/sr/mod.rs:1766
+#: src/formats/dicom/sr/mod.rs:1767
 msgid ""
 "eov's private attributes in this report are unreadable; it was read from its "
 "DICOM content alone."
 msgstr "이 보고서의 eov 전용 속성을 읽을 수 없어 DICOM 내용만으로 읽었습니다."
 
-#: src/formats/dicom/sr/mod.rs:1808
+#: src/formats/dicom/sr/mod.rs:1809
 msgid ""
 "The structured report's measurement groups have no image regions (spatial "
 "coordinates), so there is nothing to draw."
@@ -1109,13 +1110,13 @@ msgstr ""
 
 #. Translators: a reason why an annotation of an imported file was
 #. skipped: its coordinates are millimetres on the glass slide.
-#: src/formats/dicom/sr/mod.rs:1822
+#: src/formats/dicom/sr/mod.rs:1823
 msgid ""
 "annotation in slide coordinates (millimetres), which cannot be placed on "
 "this slide"
 msgstr "슬라이드 좌표(밀리미터)로 되어 있어 이 슬라이드에 배치할 수 없는 주석"
 
-#: src/formats/dicom/sr/mod.rs:1829
+#: src/formats/dicom/sr/mod.rs:1830
 msgid ""
 "The structured report's annotations are in the slide coordinates of another "
 "DICOM slide (another frame of reference), so they cannot be placed on this "
@@ -1125,11 +1126,11 @@ msgstr ""
 "에 있으므로 이 슬라이드에 배치할 수 없습니다."
 
 #. Translators: a reason why an annotation of an imported file was skipped.
-#: src/formats/dicom/sr/mod.rs:1835
+#: src/formats/dicom/sr/mod.rs:1836
 msgid "annotation in the slide coordinates of another DICOM slide"
 msgstr "다른 DICOM 슬라이드의 슬라이드 좌표에 있는 주석"
 
-#: src/formats/dicom/sr/mod.rs:1848
+#: src/formats/dicom/sr/mod.rs:1849
 msgid ""
 "Some annotations drawn on a whole slide image do not say whether their pixel "
 "coordinates are relative to the whole image or to one frame (Pixel Origin "

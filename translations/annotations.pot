@@ -624,11 +624,11 @@ msgstr ""
 msgid "There are too many annotations in one group."
 msgstr ""
 
-#: src/formats/dicom/mod.rs:771 src/formats/dicom/sr/mod.rs:536
+#: src/formats/dicom/mod.rs:771 src/formats/dicom/sr/mod.rs:537
 msgid "The slide has no annotations to export."
 msgstr ""
 
-#: src/formats/dicom/mod.rs:907 src/formats/dicom/sr/mod.rs:896
+#: src/formats/dicom/mod.rs:907 src/formats/dicom/sr/mod.rs:897
 msgid ""
 "It refers to this slide's DICOM image (series {}) and joins its study; the "
 "patient and study attributes are the slide's."
@@ -644,14 +644,14 @@ msgstr ""
 #. Translators: an item of the list in "DICOM bulk annotations cannot
 #. hold {}: …"; {regions} is "in 1 region" or "in 2 regions"; "drawn
 #. without it/them": other viewers draw these regions without their holes.
-#: src/formats/dicom/mod.rs:921 src/formats/dicom/sr/mod.rs:905
+#: src/formats/dicom/mod.rs:921 src/formats/dicom/sr/mod.rs:906
 msgid "{n} hole {regions} (drawn without it)"
 msgid_plural "{n} holes {regions} (drawn without them)"
 msgstr[0] ""
 msgstr[1] ""
 
 #. Translators: in "{n} holes {regions} (drawn without them)".
-#: src/formats/dicom/mod.rs:925 src/formats/dicom/sr/mod.rs:909
+#: src/formats/dicom/mod.rs:925 src/formats/dicom/sr/mod.rs:910
 msgid "in {n} region"
 msgid_plural "in {n} regions"
 msgstr[0] ""
@@ -693,7 +693,7 @@ msgid ""
 "JSON keeps everything)."
 msgstr ""
 
-#: src/formats/dicom/mod.rs:963 src/formats/dicom/sr/mod.rs:948
+#: src/formats/dicom/mod.rs:963 src/formats/dicom/sr/mod.rs:949
 msgid ""
 "{n} annotation with too few points or unusable coordinates was left out."
 msgid_plural ""
@@ -793,7 +793,7 @@ msgid ""
 "coordinates relative to the whole image (VOLUME) can be imported."
 msgstr ""
 
-#: src/formats/dicom/mod.rs:1195 src/formats/dicom/sr/mod.rs:1842
+#: src/formats/dicom/mod.rs:1195 src/formats/dicom/sr/mod.rs:1843
 msgid ""
 "Unknown pixel origin interpretation \"{}\"; coordinates are taken relative "
 "to the whole image."
@@ -803,7 +803,7 @@ msgstr ""
 msgid "The DICOM file has no annotation groups."
 msgstr ""
 
-#: src/formats/dicom/mod.rs:1211 src/formats/dicom/sr/mod.rs:1853
+#: src/formats/dicom/mod.rs:1211 src/formats/dicom/sr/mod.rs:1854
 msgid ""
 "{n} rectangle or ellipse not aligned with the image axes became a polygon."
 msgid_plural ""
@@ -888,16 +888,16 @@ msgid ""
 "its DICOM attributes alone."
 msgstr ""
 
-#: src/formats/dicom/mod.rs:1594 src/formats/dicom/sr/mod.rs:1478
+#: src/formats/dicom/mod.rs:1594 src/formats/dicom/sr/mod.rs:1479
 msgid "annotations beyond the limit of {} per file"
 msgstr ""
 
-#: src/formats/dicom/mod.rs:1602 src/formats/dicom/sr/mod.rs:1146
-#: src/formats/dicom/sr/mod.rs:1421
+#: src/formats/dicom/mod.rs:1602 src/formats/dicom/sr/mod.rs:1147
+#: src/formats/dicom/sr/mod.rs:1422
 msgid "annotation with non-finite coordinates"
 msgstr ""
 
-#: src/formats/dicom/sr/mod.rs:346
+#: src/formats/dicom/sr/mod.rs:347
 msgid ""
 "A DICOM structured report places annotations in the slide coordinates "
 "(millimetres) of a DICOM slide, and this slide is not a DICOM image. Export "
@@ -906,20 +906,20 @@ msgstr ""
 
 #. Translators: {} is the name of a DICOM attribute, in English
 #. ("Image Orientation (Slide)").
-#: src/formats/dicom/sr/mod.rs:351
+#: src/formats/dicom/sr/mod.rs:352
 msgid ""
 "A DICOM structured report places annotations in the slide coordinates "
 "(millimetres) of a DICOM slide, and this slide does not give a usable {}. "
 "Export DICOM bulk annotations instead."
 msgstr ""
 
-#: src/formats/dicom/sr/mod.rs:650
+#: src/formats/dicom/sr/mod.rs:651
 msgid ""
 "None of the slide's annotations can be a region of a DICOM structured report "
 "(lines and arrows cannot). Export DICOM bulk annotations instead."
 msgstr ""
 
-#: src/formats/dicom/sr/mod.rs:778
+#: src/formats/dicom/sr/mod.rs:779
 msgid ""
 "There are too many annotations for one DICOM structured report, which holds "
 "a measurement group for each. Export DICOM bulk annotations instead."
@@ -927,7 +927,7 @@ msgstr ""
 
 #. Translators: an item of the list in "A DICOM structured report cannot
 #. hold {}: …" (lines and arrows are annotations drawn on the slide).
-#: src/formats/dicom/sr/mod.rs:917
+#: src/formats/dicom/sr/mod.rs:918
 msgid "{n} line or arrow"
 msgid_plural "{n} lines and arrows"
 msgstr[0] ""
@@ -935,7 +935,7 @@ msgstr[1] ""
 
 #. Translators: an item of the list in "A DICOM structured report cannot
 #. hold {}: …"; statuses are review statuses (draft, verified, rejected).
-#: src/formats/dicom/sr/mod.rs:924
+#: src/formats/dicom/sr/mod.rs:925
 msgid "the descriptions and statuses of {n} annotation"
 msgid_plural "the descriptions and statuses of {n} annotations"
 msgstr[0] ""
@@ -943,7 +943,7 @@ msgstr[1] ""
 
 #. Translators: {} lists what is lost, such as "2 holes in 1 region (drawn
 #. without them) and 1 line or arrow".
-#: src/formats/dicom/sr/mod.rs:932
+#: src/formats/dicom/sr/mod.rs:933
 msgid ""
 "A DICOM structured report cannot hold {}: other viewers do not see them, but "
 "eov reads them back from its private attributes."
@@ -951,43 +951,43 @@ msgstr ""
 
 #. Translators: "measurement group", "tracking identifier" and "finding" are
 #. the names DICOM gives these parts of a structured report.
-#: src/formats/dicom/sr/mod.rs:939
+#: src/formats/dicom/sr/mod.rs:940
 msgid ""
 "Each annotation is a measurement group in the slide's coordinates, with its "
 "name as tracking identifier and its class as finding. Authors, comments, "
 "properties and times are not exported (eov JSON keeps everything)."
 msgstr ""
 
-#: src/formats/dicom/sr/mod.rs:943
+#: src/formats/dicom/sr/mod.rs:944
 msgid ""
-"The slide does not describe exactly one specimen, so the report is about the "
-"patient; viewers that show only reports about a specimen (such as Slim) do "
-"not show it."
+"The slide does not describe exactly one specimen with its identifiers, so "
+"the report is about the patient; viewers that show only reports about a "
+"specimen (such as Slim) do not show it."
 msgstr ""
 
-#: src/formats/dicom/sr/mod.rs:1132 src/formats/dicom/sr/mod.rs:1191
-#: src/formats/dicom/sr/mod.rs:1365 src/formats/dicom/sr/mod.rs:1397
-#: src/formats/dicom/sr/mod.rs:1691
+#: src/formats/dicom/sr/mod.rs:1133 src/formats/dicom/sr/mod.rs:1192
+#: src/formats/dicom/sr/mod.rs:1366 src/formats/dicom/sr/mod.rs:1398
+#: src/formats/dicom/sr/mod.rs:1692
 msgid "annotation with unusable coordinates"
 msgstr ""
 
 #. Translators: a reason why an annotation of an imported file was
 #. skipped; {} is a DICOM graphic type ("ELLIPSOID", "CIRCLE").
-#: src/formats/dicom/sr/mod.rs:1238
+#: src/formats/dicom/sr/mod.rs:1239
 msgid "annotation of graphic type {}"
 msgstr ""
 
 #. Translators: a reason why an annotation of an imported file was
 #. skipped: its coordinates are relative to one tile of the image.
-#: src/formats/dicom/sr/mod.rs:1349
+#: src/formats/dicom/sr/mod.rs:1350
 msgid "annotation relative to a single frame (tile) of the image"
 msgstr ""
 
-#: src/formats/dicom/sr/mod.rs:1568
+#: src/formats/dicom/sr/mod.rs:1569
 msgid "measurement group without spatial coordinates"
 msgstr ""
 
-#: src/formats/dicom/sr/mod.rs:1725
+#: src/formats/dicom/sr/mod.rs:1726
 msgid ""
 "The structured report places its annotations in the slide coordinates "
 "(millimetres) of a DICOM slide, and this slide is not a DICOM image, so they "
@@ -996,33 +996,33 @@ msgstr ""
 
 #. Translators: {} is the name of a DICOM attribute, in English
 #. ("Image Orientation (Slide)").
-#: src/formats/dicom/sr/mod.rs:1730
+#: src/formats/dicom/sr/mod.rs:1731
 msgid ""
 "The structured report places its annotations in slide coordinates "
 "(millimetres), and this slide does not give a usable {}, which is needed to "
 "convert them to pixels."
 msgstr ""
 
-#: src/formats/dicom/sr/mod.rs:1746
+#: src/formats/dicom/sr/mod.rs:1747
 msgid ""
 "This DICOM structured report is of a kind eov does not read (SOP class {}). "
 "eov reads measurement reports in Enhanced, Comprehensive, Comprehensive 3D "
 "and Extensible SR."
 msgstr ""
 
-#: src/formats/dicom/sr/mod.rs:1754
+#: src/formats/dicom/sr/mod.rs:1755
 msgid ""
 "This structured report holds no measurement groups (it is not a TID 1500 "
 "measurement report), so it has no annotations eov can read."
 msgstr ""
 
-#: src/formats/dicom/sr/mod.rs:1766
+#: src/formats/dicom/sr/mod.rs:1767
 msgid ""
 "eov's private attributes in this report are unreadable; it was read from its "
 "DICOM content alone."
 msgstr ""
 
-#: src/formats/dicom/sr/mod.rs:1808
+#: src/formats/dicom/sr/mod.rs:1809
 msgid ""
 "The structured report's measurement groups have no image regions (spatial "
 "coordinates), so there is nothing to draw."
@@ -1030,13 +1030,13 @@ msgstr ""
 
 #. Translators: a reason why an annotation of an imported file was
 #. skipped: its coordinates are millimetres on the glass slide.
-#: src/formats/dicom/sr/mod.rs:1822
+#: src/formats/dicom/sr/mod.rs:1823
 msgid ""
 "annotation in slide coordinates (millimetres), which cannot be placed on "
 "this slide"
 msgstr ""
 
-#: src/formats/dicom/sr/mod.rs:1829
+#: src/formats/dicom/sr/mod.rs:1830
 msgid ""
 "The structured report's annotations are in the slide coordinates of another "
 "DICOM slide (another frame of reference), so they cannot be placed on this "
@@ -1044,11 +1044,11 @@ msgid ""
 msgstr ""
 
 #. Translators: a reason why an annotation of an imported file was skipped.
-#: src/formats/dicom/sr/mod.rs:1835
+#: src/formats/dicom/sr/mod.rs:1836
 msgid "annotation in the slide coordinates of another DICOM slide"
 msgstr ""
 
-#: src/formats/dicom/sr/mod.rs:1848
+#: src/formats/dicom/sr/mod.rs:1849
 msgid ""
 "Some annotations drawn on a whole slide image do not say whether their pixel "
 "coordinates are relative to the whole image or to one frame (Pixel Origin "
