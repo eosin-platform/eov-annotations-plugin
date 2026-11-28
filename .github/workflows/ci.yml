@@ -1,9 +1,11 @@
 name: CI
 
 # Formatting, Clippy, the tests and the surface check on every push and pull
-# request. Nothing is built for release here: release.yml builds the six
-# platform packages (build-eop.yml) and loads each library the way eov does
-# before packaging it.
+# request, against the plugin_api of the eov release named by
+# [package.metadata.eov] ref in Cargo.toml (scripts/eov_ref.py), not eov's
+# moving default branch. Nothing is built for release here: release.yml
+# builds the six platform packages (build-eop.yml) and loads each library
+# the way eov does before packaging it.
 
 on:
   push:
@@ -12,9 +14,8 @@ on:
   workflow_dispatch:
     inputs:
       eov_ref:
-        description: "eov commit, branch or tag whose plugin_api to build against (default: eov's default branch)"
+        description: "eov tag or commit to build against (default: [package.metadata.eov] ref in Cargo.toml)"
         required: false
-        default: ""
         type: string
 
 permissions:
@@ -35,14 +36,31 @@ jobs:
 
     steps:
       - name: Check out the plugin
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
 
-      - name: Check out eov
-        uses: actions/checkout@v5
+      - name: Install Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+
+      - name: Resolve the eov reference
+        id: eov
+        shell: bash
+        env:
+          # Validated by eov_ref.py, never interpolated into the script.
+          EOV_REF: ${{ inputs.eov_ref }}
+        run: python scripts/eov_ref.py >> "$GITHUB_OUTPUT"
+
+      - name: Check out eov's plugin_api
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           repository: eosin-platform/eov
-          ref: ${{ inputs.eov_ref }}
+          ref: ${{ steps.eov.outputs.ref }}
           path: eov-src
+          sparse-checkout: plugin_api
+          persist-credentials: false
 
       # The plugin depends on `../../plugin_api`, its place in an eov checkout.
       - name: Place eov's plugin_api next to the plugin
@@ -53,18 +71,14 @@ jobs:
           rm -rf "$target"
           cp -R eov-src/plugin_api "$target"
 
-      - name: Install Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-
       - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@e2a55d2ffb04f378e9626c28d38b36d230d1e12f # v1 (master)
         with:
+          toolchain: stable
           components: rustfmt, clippy
 
       - name: Cache Rust build outputs
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
         with:
           workspaces: |
             . -> target
@@ -94,7 +108,7 @@ jobs:
       - name: Release and packaging scripts
         shell: bash
         working-directory: scripts
-        run: python -m unittest -v test_release_infrastructure test_package_eop
+        run: python -m unittest -v test_release_infrastructure test_package_eop test_eov_ref
 
       - name: Check the Slint surfaces against the plugin
         shell: bash

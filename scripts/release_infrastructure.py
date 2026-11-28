@@ -27,12 +27,44 @@ SEMVER_RE = re.compile(
     r"(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$"
 )
 SHA256_RE = re.compile(r"^[0-9a-fA-F]{64}$")
+GIT_OBJECT_RE = re.compile(r"^[0-9a-f]{40}$")
+EOV_REF_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._/-]{0,99}$")
 
 
 @dataclass(frozen=True)
 class ArtifactSpec:
     section: str
     filename: str
+
+
+@dataclass(frozen=True)
+class PluginSource:
+    """What a release was built from: the [source] table of release.toml.
+
+    eov's release checks it before its catalog takes this release: `commit`
+    must be the commit eov's plugins/<id> gitlink pins, and `plugin_api_tree`
+    the tree of plugin_api in the eov commit eov releases.
+    """
+
+    commit: str
+    eov_ref: str
+    eov_commit: str
+    plugin_api_tree: str
+
+
+def validate_git_object(value: object, description: str) -> str:
+    if not isinstance(value, str) or GIT_OBJECT_RE.fullmatch(value) is None:
+        raise ReleaseError(f"{description} is not a full git object id: {value!r}")
+    return value
+
+
+def validate_plugin_source(source: PluginSource) -> PluginSource:
+    validate_git_object(source.commit, "the source commit")
+    if EOV_REF_RE.fullmatch(source.eov_ref) is None or ".." in source.eov_ref:
+        raise ReleaseError(f"not a valid eov ref: {source.eov_ref!r}")
+    validate_git_object(source.eov_commit, "the eov commit")
+    validate_git_object(source.plugin_api_tree, "the plugin_api tree")
+    return source
 
 
 def validate_version(version: str) -> str:
@@ -214,6 +246,7 @@ def render_manifest(
     plugin_id: str | None = None,
     plugin_name: str | None = None,
     description: str | None = None,
+    source: PluginSource | None = None,
 ) -> str:
     lines: list[str] = []
     lines.extend(
@@ -240,6 +273,17 @@ def render_manifest(
             lines.append(f"description = {json.dumps(description)}")
         lines.append(f"environment = {json.dumps(environment)}")
         lines.append("")
+    if source is not None:
+        lines.extend(
+            (
+                "[source]",
+                f"commit = {json.dumps(source.commit)}",
+                f"eov_ref = {json.dumps(source.eov_ref)}",
+                f"eov_commit = {json.dumps(source.eov_commit)}",
+                f"plugin_api_tree = {json.dumps(source.plugin_api_tree)}",
+                "",
+            )
+        )
     for spec in specs:
         digest = hashlib.sha256(staged[spec.filename].read_bytes()).hexdigest()
         lines.extend(
@@ -261,7 +305,10 @@ def validate_manifest(
     version: str,
     environment: str,
     specs: tuple[ArtifactSpec, ...],
+    source: PluginSource | None = None,
 ) -> None:
+    """Check a release.toml; with `source`, also that [source] matches it."""
+
     metadata = data.get("manifest")
     if metadata is not None:
         if not isinstance(metadata, dict) or metadata.get("schema") != 1:
@@ -285,6 +332,19 @@ def validate_manifest(
         raise ReleaseError("[plugin] is missing id or name")
     if plugin_data.get("environment") != environment:
         raise ReleaseError("[plugin] has the wrong environment")
+    source_data = data.get("source")
+    if not isinstance(source_data, dict):
+        raise ReleaseError("release.toml is missing [source]")
+    recorded = validate_plugin_source(
+        PluginSource(
+            str(source_data.get("commit")),
+            str(source_data.get("eov_ref")),
+            str(source_data.get("eov_commit")),
+            str(source_data.get("plugin_api_tree")),
+        )
+    )
+    if source is not None and recorded != source:
+        raise ReleaseError("[source] does not match the build")
     for spec in specs:
         entry = nested_table(data, spec.section)
         if entry.get("version") != version or entry.get("environment") != environment:
@@ -312,6 +372,11 @@ def command_manifest(args: argparse.Namespace) -> None:
         raise ReleaseError("plugin.toml must define id and name")
     if description is not None and not isinstance(description, str):
         raise ReleaseError("plugin.toml description must be a string")
+    source = validate_plugin_source(
+        PluginSource(
+            args.source_commit, args.eov_ref, args.eov_commit, args.plugin_api_tree
+        )
+    )
     staged = stage_artifacts(args.artifacts_dir, args.staging_dir, specs)
     write_atomically(
         args.output,
@@ -324,10 +389,11 @@ def command_manifest(args: argparse.Namespace) -> None:
             plugin_id,
             plugin_name,
             description,
+            source,
         ),
     )
     data = read_toml(args.output)
-    validate_manifest(data, args.repository, version, environment, specs)
+    validate_manifest(data, args.repository, version, environment, specs, source)
     for spec in specs:
         expected = hashlib.sha256(staged[spec.filename].read_bytes()).hexdigest()
         if nested_table(data, spec.section)["sha256"] != expected:
@@ -385,6 +451,18 @@ def build_parser() -> argparse.ArgumentParser:
     manifest.add_argument("--artifacts-dir", type=Path, required=True)
     manifest.add_argument("--staging-dir", type=Path, required=True)
     manifest.add_argument("--output", type=Path, required=True)
+    manifest.add_argument(
+        "--source-commit", required=True, help="the plugin commit being released"
+    )
+    manifest.add_argument(
+        "--eov-ref", required=True, help="the eov tag (or commit) built against"
+    )
+    manifest.add_argument("--eov-commit", required=True, help="that eov commit")
+    manifest.add_argument(
+        "--plugin-api-tree",
+        required=True,
+        help="the git tree of plugin_api in that eov commit",
+    )
     manifest.set_defaults(function=command_manifest)
 
     verify = subparsers.add_parser("verify-assets")

@@ -1,16 +1,18 @@
 name: Release
 
+# Releases are tag-first: push the tag v<version>, then run
+# scripts/dispatch-release-workflow.sh <version>, which runs this workflow on
+# that tag. It releases the commit the tag points at, built against the eov
+# tag named by [package.metadata.eov] ref in that commit's Cargo.toml, and
+# records both in release.toml ([source]) for eov's release to check. It
+# never creates or moves a tag.
+
 on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Version to release, e.g. 1.0.0"
+        description: "Version to release, e.g. 1.0.0; run the workflow on its tag v<version>"
         required: true
-        type: string
-      eov_ref:
-        description: "eov commit, branch or tag whose plugin_api to build against (default: eov's default branch)"
-        required: false
-        default: ""
         type: string
 
 concurrency:
@@ -26,24 +28,25 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       source_sha: ${{ steps.meta.outputs.source_sha }}
+      eov_ref: ${{ steps.meta.outputs.eov_ref }}
       eov_source_sha: ${{ steps.meta.outputs.eov_source_sha }}
+      plugin_api_tree: ${{ steps.meta.outputs.plugin_api_tree }}
       version: ${{ steps.meta.outputs.version }}
       tag: ${{ steps.meta.outputs.tag }}
       reuse_draft: ${{ steps.meta.outputs.reuse_draft }}
     steps:
-      - name: Check out dispatched source
-        uses: actions/checkout@v5
+      - name: Check out the tagged source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
-          token: ${{ github.token }}
+          persist-credentials: false
 
-      - name: Validate version, source metadata, and release uniqueness
+      - name: Validate the tag, source metadata, and release uniqueness
         id: meta
         env:
           GH_TOKEN: ${{ github.token }}
           INPUT_VERSION: ${{ inputs.version }}
-          INPUT_EOV_REF: ${{ inputs.eov_ref }}
         shell: bash
         run: |
           set -euo pipefail
@@ -54,16 +57,15 @@ jobs:
           tag="v$version"
           source_sha="$GITHUB_SHA"
 
-          tag_check_error="$RUNNER_TEMP/tag-check-error"
-          set +e
-          git ls-remote --exit-code --refs origin "refs/tags/$tag" >/dev/null 2>"$tag_check_error"
-          tag_status=$?
-          set -e
-          if [[ "$tag_status" -eq 0 ]]; then
-            echo "tag '$tag' already exists" >&2
+          # The release is exactly the commit the tag, pushed beforehand,
+          # points at.
+          if [[ "$GITHUB_REF" != "refs/tags/$tag" ]]; then
+            echo "::error::Run this workflow on the tag $tag (scripts/dispatch-release-workflow.sh $version), not on $GITHUB_REF." >&2
             exit 1
-          elif [[ "$tag_status" -ne 2 ]]; then
-            cat "$tag_check_error" >&2
+          fi
+          tag_commit="$(gh api "repos/${GITHUB_REPOSITORY}/commits/tags/$tag" --jq .sha)"
+          if [[ "$tag_commit" != "$source_sha" ]]; then
+            echo "tag $tag points at $tag_commit, but this run is for $source_sha" >&2
             exit 1
           fi
 
@@ -75,31 +77,34 @@ jobs:
             echo "multiple GitHub Releases exist for '$tag'" >&2
             exit 1
           elif [[ "$existing_count" -eq 1 ]]; then
-            existing_draft="$(jq -r '.[0].draft' <<<"$existing_releases")"
-            existing_target="$(jq -r '.[0].target_commitish' <<<"$existing_releases")"
-            if [[ "$existing_draft" != "true" ]]; then
+            if [[ "$(jq -r '.[0].draft' <<<"$existing_releases")" != "true" ]]; then
               echo "published GitHub Release '$tag' already exists" >&2
               exit 1
             fi
-            if [[ "$existing_target" != "$source_sha" ]]; then
-              echo "existing draft '$tag' targets $existing_target, expected $source_sha" >&2
-              exit 1
-            fi
+            # A draft an earlier run left for this tag.
             reuse_draft="true"
           fi
 
-          eov_ref="$INPUT_EOV_REF"
-          if [[ -z "$eov_ref" ]]; then
-            eov_ref="$(gh api repos/eosin-platform/eov --jq .default_branch)"
-          fi
-          eov_source_sha="$(gh api "repos/eosin-platform/eov/commits/$eov_ref" --jq .sha)"
-          if [[ ! "$eov_source_sha" =~ ^[0-9a-f]{40}$ ]]; then
-            echo "could not resolve eov ref '$eov_ref'" >&2
+          # Build against the exact eov the tagged Cargo.toml names (an eov
+          # tag or commit, never a branch), and record its plugin_api tree:
+          # eov's release only takes plugin releases built against its own.
+          eov_ref="$(python3 scripts/eov_ref.py --release | sed -n 's/^ref=//p')"
+          if ! eov_source_sha="$(gh api "repos/eosin-platform/eov/commits/$eov_ref" --jq .sha)"; then
+            echo "::error::eov has no $eov_ref yet: push eov's tag before releasing this plugin." >&2
             exit 1
           fi
+          plugin_api_tree="$(gh api "repos/eosin-platform/eov/git/trees/$eov_source_sha" \
+            --jq '.tree[] | select(.path == "plugin_api" and .type == "tree") | .sha')"
+          if [[ ! "$eov_source_sha" =~ ^[0-9a-f]{40}$ || ! "$plugin_api_tree" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "could not resolve eov $eov_ref and its plugin_api tree" >&2
+            exit 1
+          fi
+          echo "building against eov $eov_ref ($eov_source_sha, plugin_api tree $plugin_api_tree)"
           {
             echo "source_sha=$source_sha"
+            echo "eov_ref=$eov_ref"
             echo "eov_source_sha=$eov_source_sha"
+            echo "plugin_api_tree=$plugin_api_tree"
             echo "version=$version"
             echo "tag=$tag"
             echo "reuse_draft=$reuse_draft"
@@ -120,6 +125,9 @@ jobs:
   aggregate:
     name: Aggregate and validate artifacts
     needs: [prepare, build]
+    # Holds the plugin release signing key: a protected environment with a
+    # required reviewer, deployable from v* tags.
+    environment: release
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -127,19 +135,38 @@ jobs:
       VERSION: ${{ needs.prepare.outputs.version }}
     steps:
       - name: Check out exact source
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           ref: ${{ needs.prepare.outputs.source_sha }}
           fetch-depth: 1
-          token: ${{ github.token }}
+          persist-credentials: false
+
+      # From the eov commit this release is built against: its release
+      # signing tool and the plugin keys eov's release trusts.
+      - name: Check out eov's signing tool and trusted plugin keys
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          repository: eosin-platform/eov
+          ref: ${{ needs.prepare.outputs.eov_source_sha }}
+          path: eov-src
+          sparse-checkout: |
+            /scripts/release_signing.py
+            /eov-plugin-release.pub
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
 
       - name: Download build artifacts
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           path: artifacts
 
       - name: Stage artifacts and generate release.toml
         shell: bash
+        env:
+          SOURCE_SHA: ${{ needs.prepare.outputs.source_sha }}
+          EOV_REF: ${{ needs.prepare.outputs.eov_ref }}
+          EOV_SOURCE_SHA: ${{ needs.prepare.outputs.eov_source_sha }}
+          PLUGIN_API_TREE: ${{ needs.prepare.outputs.plugin_api_tree }}
         run: |
           set -euo pipefail
           rm -rf release-files
@@ -150,11 +177,47 @@ jobs:
             --repository eosin-platform/eov-annotations-plugin \
             --artifacts-dir artifacts \
             --staging-dir release-files \
-            --output release-files/release.toml
+            --output release-files/release.toml \
+            --source-commit "$SOURCE_SHA" \
+            --eov-ref "$EOV_REF" \
+            --eov-commit "$EOV_SOURCE_SHA" \
+            --plugin-api-tree "$PLUGIN_API_TREE"
           find release-files -maxdepth 1 -type f -printf '%f\n' | sort
 
+      # eov's release only takes plugin releases signed with a key in its
+      # eov-plugin-release.pub; check it here, before publishing, since a
+      # published release can no longer change.
+      - name: Sign release.toml
+        shell: bash
+        env:
+          EOV_RELEASE_SIGNING_KEY: ${{ secrets.PLUGIN_RELEASE_SIGNING_KEY }}
+          EOV_RELEASE_SIGNING_KEY_PASSWORD: ${{ secrets.PLUGIN_RELEASE_SIGNING_KEY_PASSWORD }}
+          VERSION: ${{ needs.prepare.outputs.version }}
+          EOV_REF: ${{ needs.prepare.outputs.eov_ref }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${EOV_RELEASE_SIGNING_KEY:-}" ]]; then
+            echo "::error::The release environment has no PLUGIN_RELEASE_SIGNING_KEY secret; eov's release refuses unsigned plugin releases." >&2
+            exit 1
+          fi
+          if [[ ! -f eov-src/eov-plugin-release.pub ]]; then
+            echo "::error::eov $EOV_REF has no eov-plugin-release.pub, so no plugin key is trusted yet." >&2
+            exit 1
+          fi
+          sudo apt-get update
+          sudo apt-get install -y python3-cryptography
+          python3 eov-src/scripts/release_signing.py sign \
+            --secret-key - \
+            --kind plugin \
+            --version "$VERSION" \
+            --repository https://github.com/eosin-platform/eov-annotations-plugin \
+            release-files/release.toml
+          python3 eov-src/scripts/release_signing.py verify \
+            --keys-file eov-src/eov-plugin-release.pub \
+            release-files/release.toml
+
       - name: Upload validated release staging
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: annotations-release-staging-${{ github.run_id }}
           path: release-files
@@ -174,35 +237,36 @@ jobs:
       REUSE_DRAFT: ${{ needs.prepare.outputs.reuse_draft }}
     steps:
       - name: Check out exact source
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           ref: ${{ needs.prepare.outputs.source_sha }}
           fetch-depth: 1
-          token: ${{ github.token }}
+          persist-credentials: false
 
       - name: Download validated release staging
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: annotations-release-staging-${{ github.run_id }}
           path: release-files
           merge-multiple: true
 
-      - name: Create or update draft release at SOURCE_SHA
+      - name: Create or update the draft release of the tag
         shell: bash
         run: |
           set -euo pipefail
           if [[ "$REUSE_DRAFT" == "true" ]]; then
             gh release upload "$TAG" release-files/* --clobber
           else
+            # --verify-tag: release the pushed tag; never create one.
             gh release create "$TAG" \
-              --target "$SOURCE_SHA" \
+              --verify-tag \
               --title "Annotations $VERSION" \
               --generate-notes \
               --draft \
               release-files/*
           fi
 
-      - name: Verify draft release target and assets
+      - name: Verify the draft release, its tag and assets
         shell: bash
         run: |
           set -euo pipefail
@@ -220,9 +284,10 @@ jobs:
             echo "release $TAG is not a draft" >&2
             exit 1
           }
-          draft_target="$(jq -r '.target_commitish' <<<"$release_json")"
-          [[ "$draft_target" == "$SOURCE_SHA" ]] || {
-            echo "draft release $TAG targets $draft_target, expected $SOURCE_SHA" >&2
+          # The tag still points at the commit this run built.
+          tag_commit="$(gh api "repos/${GITHUB_REPOSITORY}/commits/tags/$TAG" --jq .sha)"
+          [[ "$tag_commit" == "$SOURCE_SHA" ]] || {
+            echo "tag $TAG points at $tag_commit, expected $SOURCE_SHA" >&2
             exit 1
           }
           expected="$(find release-files -maxdepth 1 -type f -printf '%f\n' | sort)"
@@ -258,6 +323,8 @@ jobs:
             --version "$VERSION" \
             --repository eosin-platform/eov-annotations-plugin \
             --manifest release-files/release.toml
-          curl --fail --location --silent --show-error \
-            "https://github.com/eosin-platform/eov-annotations-plugin/releases/download/$TAG/release.toml" \
-            | cmp - release-files/release.toml
+          for file in release.toml release.toml.minisig; do
+            curl --fail --location --silent --show-error \
+              "https://github.com/eosin-platform/eov-annotations-plugin/releases/download/$TAG/$file" \
+              | cmp - "release-files/$file"
+          done

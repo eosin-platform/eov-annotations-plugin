@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 
 from release_infrastructure import (
+    PluginSource,
     ReleaseError,
     artifact_specs,
     render_manifest,
@@ -19,6 +20,12 @@ from release_infrastructure import (
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = "eosin-platform/eov-annotations-plugin"
+SOURCE = PluginSource(
+    commit="1" * 40,
+    eov_ref="v1.1.0",
+    eov_commit="2" * 40,
+    plugin_api_tree="3" * 40,
+)
 
 
 def source_version() -> str:
@@ -66,11 +73,29 @@ class AnnotationsReleaseInfrastructureTests(unittest.TestCase):
                 "annotations",
                 "Annotations",
                 "Official annotations plugin",
+                SOURCE,
             )
             manifest = root / "release.toml"
             manifest.write_text(content, encoding="utf-8")
             data = tomllib.loads(content)
-            validate_manifest(data, REPOSITORY, version, environment, specs)
+            validate_manifest(data, REPOSITORY, version, environment, specs, SOURCE)
+            self.assertIn('plugin_api_tree = "' + "3" * 40 + '"', content)
+            # eov's release refuses a release.toml without [source] or with
+            # another one than the build.
+            for tampered, message in (
+                (content.replace("[source]", "[origin]"), "missing \\[source\\]"),
+                (content.replace("3" * 40, "4" * 40), "does not match the build"),
+                (content.replace("1" * 40, "short"), "not a full git object id"),
+            ):
+                with self.assertRaisesRegex(ReleaseError, message):
+                    validate_manifest(
+                        tomllib.loads(tampered),
+                        REPOSITORY,
+                        version,
+                        environment,
+                        specs,
+                        SOURCE,
+                    )
             self.assertNotIn("/latest/", content)
             self.assertIn("[manifest]", content)
             self.assertIn("[plugin]", content)

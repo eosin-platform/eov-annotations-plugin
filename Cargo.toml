@@ -8,6 +8,11 @@ repository = "https://github.com/eosin-platform/eov-annotations-plugin"
 license = "MIT OR Apache-2.0 OR GPL-3.0"
 publish = false
 
+[package.metadata.eov]
+# The eov release whose `plugin_api` crate CI and release builds compile
+# against (checked out next to this repository as `../../plugin_api`).
+ref = "v1.1.0"
+
 [lib]
 # The library must be named after the plugin id in plugin.toml.
 name = "annotations"

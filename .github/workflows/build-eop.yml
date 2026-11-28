@@ -75,16 +75,19 @@ jobs:
 
     steps:
       - name: Check out the plugin
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           ref: ${{ inputs.source_sha }}
+          persist-credentials: false
 
-      - name: Check out eov
-        uses: actions/checkout@v5
+      - name: Check out eov's plugin_api
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           repository: eosin-platform/eov
           ref: ${{ inputs.eov_source_sha }}
           path: eov-src
+          sparse-checkout: plugin_api
+          persist-credentials: false
 
       # The plugin depends on `../../plugin_api`, its place in an eov checkout.
       - name: Place eov's plugin_api next to the plugin
@@ -96,17 +99,18 @@ jobs:
           cp -R eov-src/plugin_api "$target"
 
       - name: Install Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: "3.12"
 
       - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@e2a55d2ffb04f378e9626c28d38b36d230d1e12f # v1 (master)
         with:
+          toolchain: stable
           targets: ${{ matrix.rust_target }}
 
       - name: Cache Rust build outputs
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
         with:
           key: ${{ matrix.os }}-${{ matrix.arch }}
           workspaces: |
@@ -158,7 +162,7 @@ jobs:
           cat "$CHECKSUM"
 
       - name: Upload the package
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ steps.meta.outputs.artifact_name }}
           path: |
