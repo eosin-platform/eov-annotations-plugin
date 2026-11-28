@@ -116,7 +116,7 @@ dependencies = [
 
 [[package]]
 name = "annotations"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "eov-plugin-api",
  "i_overlay",
@@ -977,7 +977,7 @@ dependencies = [
 
 [[package]]
 name = "eov-plugin-api"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "abi_stable",
  "rspolib",
