@@ -352,9 +352,10 @@ names and texts are cut to the limits.
     publishes them), and the slide's study, series and instance. A slide
     without them, or one that is not a DICOM image, gets no report: eov says
     what is missing and points to bulk annotations, rather than writing an
-    object that is not valid. So are the reports of more annotations than
-    eov could read back (about 17 000 named and classified ones, since each
-    is a measurement group): bulk annotations are meant for those.
+    object that is not valid. Reports of more annotations than eov could
+    read back (about 17 000 named and classified ones, since each is a
+    measurement group) are refused as well: bulk annotations are meant for
+    such numbers.
   - *Importing* reads Enhanced, Comprehensive, Comprehensive 3D and
     Extensible SR documents. Each measurement group gives annotations: its
     image regions, or else the coordinates its measurements are inferred
@@ -375,8 +376,8 @@ names and texts are cut to the limits.
     wrote get their layers, classes, holes, lines, descriptions and statuses
     back.
   - The structure follows PS3.3 (C.17, C.18) and PS3.16 (TID 1500, 1410 and
-    1501), and what Slim and highdicom read comes from their source code;
-    none of it has been checked with another vendor's reader.
+    1501), and what Slim and highdicom read was taken from their source
+    code; the reports have not been tried in another viewer yet.
 - **CSV**: one row per annotation with its layer, class, kind, status,
   author, timestamps, centre and measurements in µm and pixels, whether
   the slide was calibrated, and how many comments it has. Cells that a spreadsheet would run as formulas
@@ -388,14 +389,13 @@ comments and statuses (see [Second readers](#second-readers)).
 Exports never contain the slide's path. The file name is included only
 when *Include the slide's file name in exports* is set; the author,
 organization, project and license fields are written into eov JSON
-exports (DICOM bulk annotations use the author, organization and project as
-the content creator, institution and content description; structured
-reports use the author and the organization as the person observer and the
-institution). DICOM exports of
-a DICOM slide carry the slide's patient and study attributes, as the
-objects of one DICOM study must. Files are written to a temporary file
-first and renamed into place, so an interrupted export never leaves a
-half-written file.
+exports (DICOM bulk annotations use the author, organization and project
+as the content creator, institution and content description; structured
+reports use the author and organization as the person observer and
+institution). DICOM exports of a DICOM slide carry the slide's patient and
+study attributes, as the objects of one DICOM study must. Files are written
+to a temporary file first and renamed into place, so an interrupted export
+never leaves a half-written file.
 
 ## Coordinates and units
 
