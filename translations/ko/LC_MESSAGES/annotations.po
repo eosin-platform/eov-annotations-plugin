@@ -841,7 +841,7 @@ msgstr ""
 "Interpretation FRAME)이어서 eov가 배치할 수 없습니다. 전체 이미지 기준 좌표"
 "(VOLUME)는 가져올 수 있습니다."
 
-#: src/formats/dicom/mod.rs:1195 src/formats/dicom/sr/mod.rs:1783
+#: src/formats/dicom/mod.rs:1195 src/formats/dicom/sr/mod.rs:1842
 msgid ""
 "Unknown pixel origin interpretation \"{}\"; coordinates are taken relative "
 "to the whole image."
@@ -853,7 +853,7 @@ msgstr ""
 msgid "The DICOM file has no annotation groups."
 msgstr "DICOM 파일에 주석 그룹이 없습니다."
 
-#: src/formats/dicom/mod.rs:1211 src/formats/dicom/sr/mod.rs:1794
+#: src/formats/dicom/mod.rs:1211 src/formats/dicom/sr/mod.rs:1853
 msgid ""
 "{n} rectangle or ellipse not aligned with the image axes became a polygon."
 msgid_plural ""
@@ -942,12 +942,12 @@ msgid ""
 msgstr ""
 "\"{}\"의 eov 전용 속성을 읽을 수 없어 DICOM 속성만으로 그룹을 읽었습니다."
 
-#: src/formats/dicom/mod.rs:1594 src/formats/dicom/sr/mod.rs:1412
+#: src/formats/dicom/mod.rs:1594 src/formats/dicom/sr/mod.rs:1478
 msgid "annotations beyond the limit of {} per file"
 msgstr "파일당 한도 {}개를 넘는 주석"
 
-#: src/formats/dicom/mod.rs:1602 src/formats/dicom/sr/mod.rs:1124
-#: src/formats/dicom/sr/mod.rs:1355
+#: src/formats/dicom/mod.rs:1602 src/formats/dicom/sr/mod.rs:1146
+#: src/formats/dicom/sr/mod.rs:1421
 msgid "annotation with non-finite coordinates"
 msgstr "좌표가 유한하지 않은 주석"
 
@@ -1034,29 +1034,29 @@ msgstr ""
 "슬라이드가 검체를 정확히 하나 설명하지 않으므로 보고서는 환자에 대한 것입니"
 "다. 검체에 대한 보고서만 표시하는 뷰어(예: Slim)에는 표시되지 않습니다."
 
-#: src/formats/dicom/sr/mod.rs:1110 src/formats/dicom/sr/mod.rs:1169
-#: src/formats/dicom/sr/mod.rs:1299 src/formats/dicom/sr/mod.rs:1331
-#: src/formats/dicom/sr/mod.rs:1632
+#: src/formats/dicom/sr/mod.rs:1132 src/formats/dicom/sr/mod.rs:1191
+#: src/formats/dicom/sr/mod.rs:1365 src/formats/dicom/sr/mod.rs:1397
+#: src/formats/dicom/sr/mod.rs:1691
 msgid "annotation with unusable coordinates"
 msgstr "좌표를 사용할 수 없는 주석"
 
 #. Translators: a reason why an annotation of an imported file was
 #. skipped; {} is a DICOM graphic type ("ELLIPSOID", "CIRCLE").
-#: src/formats/dicom/sr/mod.rs:1216
+#: src/formats/dicom/sr/mod.rs:1238
 msgid "annotation of graphic type {}"
 msgstr "그래픽 유형이 {}인 주석"
 
 #. Translators: a reason why an annotation of an imported file was
 #. skipped: its coordinates are relative to one tile of the image.
-#: src/formats/dicom/sr/mod.rs:1283
+#: src/formats/dicom/sr/mod.rs:1349
 msgid "annotation relative to a single frame (tile) of the image"
 msgstr "이미지의 단일 프레임(타일) 기준 주석"
 
-#: src/formats/dicom/sr/mod.rs:1502
+#: src/formats/dicom/sr/mod.rs:1568
 msgid "measurement group without spatial coordinates"
 msgstr "공간 좌표가 없는 측정 그룹"
 
-#: src/formats/dicom/sr/mod.rs:1666
+#: src/formats/dicom/sr/mod.rs:1725
 msgid ""
 "The structured report places its annotations in the slide coordinates "
 "(millimetres) of a DICOM slide, and this slide is not a DICOM image, so they "
@@ -1067,7 +1067,7 @@ msgstr ""
 
 #. Translators: {} is the name of a DICOM attribute, in English
 #. ("Image Orientation (Slide)").
-#: src/formats/dicom/sr/mod.rs:1671
+#: src/formats/dicom/sr/mod.rs:1730
 msgid ""
 "The structured report places its annotations in slide coordinates "
 "(millimetres), and this slide does not give a usable {}, which is needed to "
@@ -1076,17 +1076,17 @@ msgstr ""
 "구조화 보고서는 주석을 슬라이드 좌표(밀리미터)에 배치하는데, 이 슬라이드에는 "
 "픽셀로 변환하는 데 필요한 사용 가능한 {}이(가) 없습니다."
 
-#: src/formats/dicom/sr/mod.rs:1687
+#: src/formats/dicom/sr/mod.rs:1746
 msgid ""
-"This DICOM structured report is of a kind that holds no image annotations "
-"(SOP class {}). eov reads measurement reports in Enhanced, Comprehensive, "
-"Comprehensive 3D and Extensible SR."
+"This DICOM structured report is of a kind eov does not read (SOP class {}). "
+"eov reads measurement reports in Enhanced, Comprehensive, Comprehensive 3D "
+"and Extensible SR."
 msgstr ""
-"이 DICOM 구조화 보고서는 이미지 주석을 담지 않는 종류입니다(SOP 클래스 {}). "
-"eov는 Enhanced, Comprehensive, Comprehensive 3D, Extensible SR 측정 보고서를 "
-"읽습니다."
+"이 DICOM 구조화 보고서는 eov가 읽지 않는 종류입니다(SOP 클래스 {}). eov는 "
+"Enhanced, Comprehensive, Comprehensive 3D, Extensible SR 측정 보고서를 읽습니"
+"다."
 
-#: src/formats/dicom/sr/mod.rs:1695
+#: src/formats/dicom/sr/mod.rs:1754
 msgid ""
 "This structured report holds no measurement groups (it is not a TID 1500 "
 "measurement report), so it has no annotations eov can read."
@@ -1094,13 +1094,13 @@ msgstr ""
 "이 구조화 보고서에는 측정 그룹이 없으므로(TID 1500 측정 보고서가 아님) eov가 "
 "읽을 수 있는 주석이 없습니다."
 
-#: src/formats/dicom/sr/mod.rs:1707
+#: src/formats/dicom/sr/mod.rs:1766
 msgid ""
 "eov's private attributes in this report are unreadable; it was read from its "
 "DICOM content alone."
 msgstr "이 보고서의 eov 전용 속성을 읽을 수 없어 DICOM 내용만으로 읽었습니다."
 
-#: src/formats/dicom/sr/mod.rs:1749
+#: src/formats/dicom/sr/mod.rs:1808
 msgid ""
 "The structured report's measurement groups have no image regions (spatial "
 "coordinates), so there is nothing to draw."
@@ -1109,13 +1109,13 @@ msgstr ""
 
 #. Translators: a reason why an annotation of an imported file was
 #. skipped: its coordinates are millimetres on the glass slide.
-#: src/formats/dicom/sr/mod.rs:1763
+#: src/formats/dicom/sr/mod.rs:1822
 msgid ""
 "annotation in slide coordinates (millimetres), which cannot be placed on "
 "this slide"
 msgstr "슬라이드 좌표(밀리미터)로 되어 있어 이 슬라이드에 배치할 수 없는 주석"
 
-#: src/formats/dicom/sr/mod.rs:1770
+#: src/formats/dicom/sr/mod.rs:1829
 msgid ""
 "The structured report's annotations are in the slide coordinates of another "
 "DICOM slide (another frame of reference), so they cannot be placed on this "
@@ -1125,11 +1125,11 @@ msgstr ""
 "에 있으므로 이 슬라이드에 배치할 수 없습니다."
 
 #. Translators: a reason why an annotation of an imported file was skipped.
-#: src/formats/dicom/sr/mod.rs:1776
+#: src/formats/dicom/sr/mod.rs:1835
 msgid "annotation in the slide coordinates of another DICOM slide"
 msgstr "다른 DICOM 슬라이드의 슬라이드 좌표에 있는 주석"
 
-#: src/formats/dicom/sr/mod.rs:1789
+#: src/formats/dicom/sr/mod.rs:1848
 msgid ""
 "Some annotations drawn on a whole slide image do not say whether their pixel "
 "coordinates are relative to the whole image or to one frame (Pixel Origin "

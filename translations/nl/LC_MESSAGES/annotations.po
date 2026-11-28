@@ -898,7 +898,7 @@ msgstr ""
 "FRAME); die kan eov niet plaatsen. Coördinaten ten opzichte van de hele "
 "afbeelding (VOLUME) kunnen worden geïmporteerd."
 
-#: src/formats/dicom/mod.rs:1195 src/formats/dicom/sr/mod.rs:1783
+#: src/formats/dicom/mod.rs:1195 src/formats/dicom/sr/mod.rs:1842
 msgid ""
 "Unknown pixel origin interpretation \"{}\"; coordinates are taken relative "
 "to the whole image."
@@ -910,7 +910,7 @@ msgstr ""
 msgid "The DICOM file has no annotation groups."
 msgstr "Het DICOM-bestand heeft geen annotatiegroepen."
 
-#: src/formats/dicom/mod.rs:1211 src/formats/dicom/sr/mod.rs:1794
+#: src/formats/dicom/mod.rs:1211 src/formats/dicom/sr/mod.rs:1853
 msgid ""
 "{n} rectangle or ellipse not aligned with the image axes became a polygon."
 msgid_plural ""
@@ -1007,12 +1007,12 @@ msgstr ""
 "De privéattributen van eov in “{}” zijn onleesbaar; de groep is alleen uit "
 "de DICOM-attributen gelezen."
 
-#: src/formats/dicom/mod.rs:1594 src/formats/dicom/sr/mod.rs:1412
+#: src/formats/dicom/mod.rs:1594 src/formats/dicom/sr/mod.rs:1478
 msgid "annotations beyond the limit of {} per file"
 msgstr "annotaties boven de limiet van {} per bestand"
 
-#: src/formats/dicom/mod.rs:1602 src/formats/dicom/sr/mod.rs:1124
-#: src/formats/dicom/sr/mod.rs:1355
+#: src/formats/dicom/mod.rs:1602 src/formats/dicom/sr/mod.rs:1146
+#: src/formats/dicom/sr/mod.rs:1421
 msgid "annotation with non-finite coordinates"
 msgstr "annotatie met niet-eindige coördinaten"
 
@@ -1107,29 +1107,29 @@ msgstr ""
 "de patiënt; viewers die alleen rapporten over een monster tonen (zoals Slim) "
 "tonen het niet."
 
-#: src/formats/dicom/sr/mod.rs:1110 src/formats/dicom/sr/mod.rs:1169
-#: src/formats/dicom/sr/mod.rs:1299 src/formats/dicom/sr/mod.rs:1331
-#: src/formats/dicom/sr/mod.rs:1632
+#: src/formats/dicom/sr/mod.rs:1132 src/formats/dicom/sr/mod.rs:1191
+#: src/formats/dicom/sr/mod.rs:1365 src/formats/dicom/sr/mod.rs:1397
+#: src/formats/dicom/sr/mod.rs:1691
 msgid "annotation with unusable coordinates"
 msgstr "annotatie met onbruikbare coördinaten"
 
 #. Translators: a reason why an annotation of an imported file was
 #. skipped; {} is a DICOM graphic type ("ELLIPSOID", "CIRCLE").
-#: src/formats/dicom/sr/mod.rs:1216
+#: src/formats/dicom/sr/mod.rs:1238
 msgid "annotation of graphic type {}"
 msgstr "annotatie van grafisch type {}"
 
 #. Translators: a reason why an annotation of an imported file was
 #. skipped: its coordinates are relative to one tile of the image.
-#: src/formats/dicom/sr/mod.rs:1283
+#: src/formats/dicom/sr/mod.rs:1349
 msgid "annotation relative to a single frame (tile) of the image"
 msgstr "annotatie ten opzichte van één frame (tegel) van de afbeelding"
 
-#: src/formats/dicom/sr/mod.rs:1502
+#: src/formats/dicom/sr/mod.rs:1568
 msgid "measurement group without spatial coordinates"
 msgstr "meetgroep zonder ruimtelijke coördinaten"
 
-#: src/formats/dicom/sr/mod.rs:1666
+#: src/formats/dicom/sr/mod.rs:1725
 msgid ""
 "The structured report places its annotations in the slide coordinates "
 "(millimetres) of a DICOM slide, and this slide is not a DICOM image, so they "
@@ -1142,7 +1142,7 @@ msgstr ""
 
 #. Translators: {} is the name of a DICOM attribute, in English
 #. ("Image Orientation (Slide)").
-#: src/formats/dicom/sr/mod.rs:1671
+#: src/formats/dicom/sr/mod.rs:1730
 msgid ""
 "The structured report places its annotations in slide coordinates "
 "(millimetres), and this slide does not give a usable {}, which is needed to "
@@ -1152,17 +1152,17 @@ msgstr ""
 "(millimeters), maar dit preparaat levert geen bruikbaar attribuut {}, dat "
 "nodig is om ze naar pixels om te rekenen."
 
-#: src/formats/dicom/sr/mod.rs:1687
+#: src/formats/dicom/sr/mod.rs:1746
 msgid ""
-"This DICOM structured report is of a kind that holds no image annotations "
-"(SOP class {}). eov reads measurement reports in Enhanced, Comprehensive, "
-"Comprehensive 3D and Extensible SR."
+"This DICOM structured report is of a kind eov does not read (SOP class {}). "
+"eov reads measurement reports in Enhanced, Comprehensive, Comprehensive 3D "
+"and Extensible SR."
 msgstr ""
-"Dit gestructureerde DICOM-rapport is van een soort dat geen beeldannotaties "
-"bevat (SOP-klasse {}). eov leest meetrapporten in Enhanced, Comprehensive, "
+"Dit gestructureerde DICOM-rapport is van een soort dat eov niet leest (SOP-"
+"klasse {}). eov leest meetrapporten in Enhanced, Comprehensive, "
 "Comprehensive 3D en Extensible SR."
 
-#: src/formats/dicom/sr/mod.rs:1695
+#: src/formats/dicom/sr/mod.rs:1754
 msgid ""
 "This structured report holds no measurement groups (it is not a TID 1500 "
 "measurement report), so it has no annotations eov can read."
@@ -1170,7 +1170,7 @@ msgstr ""
 "Dit gestructureerde rapport bevat geen meetgroepen (het is geen meetrapport "
 "volgens TID 1500), dus bevat het geen annotaties die eov kan lezen."
 
-#: src/formats/dicom/sr/mod.rs:1707
+#: src/formats/dicom/sr/mod.rs:1766
 msgid ""
 "eov's private attributes in this report are unreadable; it was read from its "
 "DICOM content alone."
@@ -1178,7 +1178,7 @@ msgstr ""
 "De privéattributen van eov in dit rapport zijn onleesbaar; het is alleen uit "
 "de DICOM-inhoud gelezen."
 
-#: src/formats/dicom/sr/mod.rs:1749
+#: src/formats/dicom/sr/mod.rs:1808
 msgid ""
 "The structured report's measurement groups have no image regions (spatial "
 "coordinates), so there is nothing to draw."
@@ -1188,7 +1188,7 @@ msgstr ""
 
 #. Translators: a reason why an annotation of an imported file was
 #. skipped: its coordinates are millimetres on the glass slide.
-#: src/formats/dicom/sr/mod.rs:1763
+#: src/formats/dicom/sr/mod.rs:1822
 msgid ""
 "annotation in slide coordinates (millimetres), which cannot be placed on "
 "this slide"
@@ -1196,7 +1196,7 @@ msgstr ""
 "annotatie in preparaatcoördinaten (millimeters) die niet op dit preparaat "
 "kan worden geplaatst"
 
-#: src/formats/dicom/sr/mod.rs:1770
+#: src/formats/dicom/sr/mod.rs:1829
 msgid ""
 "The structured report's annotations are in the slide coordinates of another "
 "DICOM slide (another frame of reference), so they cannot be placed on this "
@@ -1207,11 +1207,11 @@ msgstr ""
 "referentiekader), dus kunnen ze niet op dit preparaat worden geplaatst."
 
 #. Translators: a reason why an annotation of an imported file was skipped.
-#: src/formats/dicom/sr/mod.rs:1776
+#: src/formats/dicom/sr/mod.rs:1835
 msgid "annotation in the slide coordinates of another DICOM slide"
 msgstr "annotatie in de preparaatcoördinaten van een ander DICOM-preparaat"
 
-#: src/formats/dicom/sr/mod.rs:1789
+#: src/formats/dicom/sr/mod.rs:1848
 msgid ""
 "Some annotations drawn on a whole slide image do not say whether their pixel "
 "coordinates are relative to the whole image or to one frame (Pixel Origin "

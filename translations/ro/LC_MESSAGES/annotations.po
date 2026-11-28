@@ -933,7 +933,7 @@ msgstr ""
 "poate plasa; pot fi importate coordonatele relative la întreaga imagine "
 "(VOLUME)."
 
-#: src/formats/dicom/mod.rs:1195 src/formats/dicom/sr/mod.rs:1783
+#: src/formats/dicom/mod.rs:1195 src/formats/dicom/sr/mod.rs:1842
 msgid ""
 "Unknown pixel origin interpretation \"{}\"; coordinates are taken relative "
 "to the whole image."
@@ -945,7 +945,7 @@ msgstr ""
 msgid "The DICOM file has no annotation groups."
 msgstr "Fișierul DICOM nu are grupuri de adnotări."
 
-#: src/formats/dicom/mod.rs:1211 src/formats/dicom/sr/mod.rs:1794
+#: src/formats/dicom/mod.rs:1211 src/formats/dicom/sr/mod.rs:1853
 msgid ""
 "{n} rectangle or ellipse not aligned with the image axes became a polygon."
 msgid_plural ""
@@ -1052,12 +1052,12 @@ msgstr ""
 "Atributele private eov ale grupului „{}” nu pot fi citite; grupul a fost "
 "citit doar din atributele sale DICOM."
 
-#: src/formats/dicom/mod.rs:1594 src/formats/dicom/sr/mod.rs:1412
+#: src/formats/dicom/mod.rs:1594 src/formats/dicom/sr/mod.rs:1478
 msgid "annotations beyond the limit of {} per file"
 msgstr "adnotări peste limita de {} per fișier"
 
-#: src/formats/dicom/mod.rs:1602 src/formats/dicom/sr/mod.rs:1124
-#: src/formats/dicom/sr/mod.rs:1355
+#: src/formats/dicom/mod.rs:1602 src/formats/dicom/sr/mod.rs:1146
+#: src/formats/dicom/sr/mod.rs:1421
 msgid "annotation with non-finite coordinates"
 msgstr "adnotare cu coordonate nefinite"
 
@@ -1152,29 +1152,29 @@ msgstr ""
 "vizualizatoarele care afișează doar rapoarte despre un specimen (precum "
 "Slim) nu îl afișează."
 
-#: src/formats/dicom/sr/mod.rs:1110 src/formats/dicom/sr/mod.rs:1169
-#: src/formats/dicom/sr/mod.rs:1299 src/formats/dicom/sr/mod.rs:1331
-#: src/formats/dicom/sr/mod.rs:1632
+#: src/formats/dicom/sr/mod.rs:1132 src/formats/dicom/sr/mod.rs:1191
+#: src/formats/dicom/sr/mod.rs:1365 src/formats/dicom/sr/mod.rs:1397
+#: src/formats/dicom/sr/mod.rs:1691
 msgid "annotation with unusable coordinates"
 msgstr "adnotare cu coordonate inutilizabile"
 
 #. Translators: a reason why an annotation of an imported file was
 #. skipped; {} is a DICOM graphic type ("ELLIPSOID", "CIRCLE").
-#: src/formats/dicom/sr/mod.rs:1216
+#: src/formats/dicom/sr/mod.rs:1238
 msgid "annotation of graphic type {}"
 msgstr "adnotare de tipul grafic {}"
 
 #. Translators: a reason why an annotation of an imported file was
 #. skipped: its coordinates are relative to one tile of the image.
-#: src/formats/dicom/sr/mod.rs:1283
+#: src/formats/dicom/sr/mod.rs:1349
 msgid "annotation relative to a single frame (tile) of the image"
 msgstr "adnotare relativă la un singur cadru (dală) al imaginii"
 
-#: src/formats/dicom/sr/mod.rs:1502
+#: src/formats/dicom/sr/mod.rs:1568
 msgid "measurement group without spatial coordinates"
 msgstr "grup de măsurători fără coordonate spațiale"
 
-#: src/formats/dicom/sr/mod.rs:1666
+#: src/formats/dicom/sr/mod.rs:1725
 msgid ""
 "The structured report places its annotations in the slide coordinates "
 "(millimetres) of a DICOM slide, and this slide is not a DICOM image, so they "
@@ -1186,7 +1186,7 @@ msgstr ""
 
 #. Translators: {} is the name of a DICOM attribute, in English
 #. ("Image Orientation (Slide)").
-#: src/formats/dicom/sr/mod.rs:1671
+#: src/formats/dicom/sr/mod.rs:1730
 msgid ""
 "The structured report places its annotations in slide coordinates "
 "(millimetres), and this slide does not give a usable {}, which is needed to "
@@ -1196,17 +1196,17 @@ msgstr ""
 "(milimetri), iar această lamă nu oferă un atribut {} utilizabil, necesar "
 "pentru a le converti în pixeli."
 
-#: src/formats/dicom/sr/mod.rs:1687
+#: src/formats/dicom/sr/mod.rs:1746
 msgid ""
-"This DICOM structured report is of a kind that holds no image annotations "
-"(SOP class {}). eov reads measurement reports in Enhanced, Comprehensive, "
-"Comprehensive 3D and Extensible SR."
+"This DICOM structured report is of a kind eov does not read (SOP class {}). "
+"eov reads measurement reports in Enhanced, Comprehensive, Comprehensive 3D "
+"and Extensible SR."
 msgstr ""
-"Acest raport structurat DICOM este de un tip care nu conține adnotări de "
-"imagine (clasa SOP {}). eov citește rapoarte de măsurători Enhanced, "
-"Comprehensive, Comprehensive 3D și Extensible SR."
+"Acest raport structurat DICOM este de un tip pe care eov nu îl citește "
+"(clasa SOP {}). eov citește rapoarte de măsurători Enhanced, Comprehensive, "
+"Comprehensive 3D și Extensible SR."
 
-#: src/formats/dicom/sr/mod.rs:1695
+#: src/formats/dicom/sr/mod.rs:1754
 msgid ""
 "This structured report holds no measurement groups (it is not a TID 1500 "
 "measurement report), so it has no annotations eov can read."
@@ -1214,7 +1214,7 @@ msgstr ""
 "Acest raport structurat nu conține grupuri de măsurători (nu este un raport "
 "de măsurători TID 1500), deci nu are adnotări pe care eov să le poată citi."
 
-#: src/formats/dicom/sr/mod.rs:1707
+#: src/formats/dicom/sr/mod.rs:1766
 msgid ""
 "eov's private attributes in this report are unreadable; it was read from its "
 "DICOM content alone."
@@ -1222,7 +1222,7 @@ msgstr ""
 "Atributele private ale eov din acest raport sunt ilizibile; a fost citit "
 "numai din conținutul său DICOM."
 
-#: src/formats/dicom/sr/mod.rs:1749
+#: src/formats/dicom/sr/mod.rs:1808
 msgid ""
 "The structured report's measurement groups have no image regions (spatial "
 "coordinates), so there is nothing to draw."
@@ -1232,7 +1232,7 @@ msgstr ""
 
 #. Translators: a reason why an annotation of an imported file was
 #. skipped: its coordinates are millimetres on the glass slide.
-#: src/formats/dicom/sr/mod.rs:1763
+#: src/formats/dicom/sr/mod.rs:1822
 msgid ""
 "annotation in slide coordinates (millimetres), which cannot be placed on "
 "this slide"
@@ -1240,7 +1240,7 @@ msgstr ""
 "adnotare în coordonatele lamei (milimetri), care nu poate fi plasată pe "
 "această lamă"
 
-#: src/formats/dicom/sr/mod.rs:1770
+#: src/formats/dicom/sr/mod.rs:1829
 msgid ""
 "The structured report's annotations are in the slide coordinates of another "
 "DICOM slide (another frame of reference), so they cannot be placed on this "
@@ -1250,11 +1250,11 @@ msgstr ""
 "(un alt cadru de referință), deci nu pot fi plasate pe aceasta."
 
 #. Translators: a reason why an annotation of an imported file was skipped.
-#: src/formats/dicom/sr/mod.rs:1776
+#: src/formats/dicom/sr/mod.rs:1835
 msgid "annotation in the slide coordinates of another DICOM slide"
 msgstr "adnotare în coordonatele unei alte lame DICOM"
 
-#: src/formats/dicom/sr/mod.rs:1789
+#: src/formats/dicom/sr/mod.rs:1848
 msgid ""
 "Some annotations drawn on a whole slide image do not say whether their pixel "
 "coordinates are relative to the whole image or to one frame (Pixel Origin "
