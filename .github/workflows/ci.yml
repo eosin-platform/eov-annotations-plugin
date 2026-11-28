@@ -1,5 +1,10 @@
 name: CI
 
+# Formatting, Clippy, the tests and the surface check on every push and pull
+# request. Nothing is built for release here: release.yml builds the six
+# platform packages (build-eop.yml) and loads each library the way eov does
+# before packaging it.
+
 on:
   push:
     branches: [master]
@@ -63,7 +68,6 @@ jobs:
         with:
           workspaces: |
             . -> target
-            tools/load-check -> target
             tools/ui-check -> target
 
       - name: Install fontconfig (Slint)
@@ -92,18 +96,6 @@ jobs:
         working-directory: scripts
         run: python -m unittest -v test_release_infrastructure test_package_eop
 
-      - name: Build the plugin library
-        shell: bash
-        run: cargo build --release --locked
-
-      - name: Load the library the way eov does
-        shell: bash
-        run: cargo run --release --locked --manifest-path tools/load-check/Cargo.toml
-
       - name: Check the Slint surfaces against the plugin
         shell: bash
-        run: cargo run --release --locked --manifest-path tools/ui-check/Cargo.toml --bin annotations-ui-check
-
-      - name: Package
-        shell: bash
-        run: python scripts/package_eop.py --output dist/annotations-ci.eop
+        run: cargo run --locked --manifest-path tools/ui-check/Cargo.toml --bin annotations-ui-check

@@ -475,11 +475,11 @@ eov plugin install --force dist/annotations-v1.0.0-linux-x86_64.eop
 catalogs without a library. In an eov checkout, `scripts/run-with-plugins.sh` of eov
 starts a development build with the plugins in a separate eov home.
 
-CI (`.github/workflows/ci.yml`) runs formatting, clippy, the tests, the
-surface check, the load check and the packaging script against eov's
-`plugin_api` on Linux, macOS and Windows. Releases
-(`release.yml`, dispatched with `scripts/dispatch-release-workflow.sh
-<version>`) build the six platform packages, write `release.toml` with
+CI (`.github/workflows/ci.yml`) runs formatting, clippy, the tests and the
+surface check against eov's `plugin_api` on Linux, macOS and Windows; it
+builds no packages. Releases (`release.yml`, dispatched with
+`scripts/dispatch-release-workflow.sh <version>`) build the six platform
+packages, load each library the way eov does, write `release.toml` with
 their SHA-256 hashes and immutable URLs, and publish them.
 
 ## Limitations
