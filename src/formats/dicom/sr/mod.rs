@@ -775,9 +775,7 @@ pub fn export(
     // be read back is not written (bulk annotations hold millions).
     if part10::element_count(&ds) > part10::MAX_ELEMENTS {
         return Err(tr!(
-            "{n} annotation is too many for one DICOM structured report, which holds a measurement group for each. Export DICOM bulk annotations instead."
-                | "{n} annotations are too many for one DICOM structured report, which holds a measurement group for each. Export DICOM bulk annotations instead."
-                    % count
+            "There are too many annotations for one DICOM structured report, which holds a measurement group for each. Export DICOM bulk annotations instead."
         ));
     }
     let meta = part10::FileMeta {
@@ -1246,7 +1244,7 @@ struct Reader<'a> {
     reference: Reference,
     total: usize,
     rotated: usize,
-    poi_missing: usize,
+    poi_missing: bool,
     unknown_poi: Option<String>,
     other_slide: usize,
     unplaceable: usize,
@@ -1291,7 +1289,7 @@ impl<'a> Reader<'a> {
             // Without the attribute, coordinates are relative to frames
             // (C.18.6): clearly so when frames are named.
             "" if frames => return Err(frame_relative()),
-            "" => self.poi_missing += usize::from(wsi),
+            "" => self.poi_missing |= wsi,
             other => {
                 self.unknown_poi.get_or_insert_with(|| other.to_string());
             }
@@ -1686,7 +1684,7 @@ pub fn parse(
 ) -> Result<ImportDoc, String> {
     if !READ_SOP_CLASSES.contains(&sop_class) {
         return Err(tr!(
-            "This DICOM file is a structured report of a kind that holds no image annotations (SOP class {}). eov reads Enhanced, Comprehensive and Comprehensive 3D SR measurement reports.",
+            "This DICOM structured report is of a kind that holds no image annotations (SOP class {}). eov reads measurement reports in Enhanced, Comprehensive, Comprehensive 3D and Extensible SR.",
             isolate(sop_class)
         ));
     }
@@ -1734,7 +1732,7 @@ pub fn parse(
         reference: Reference::default(),
         total: 0,
         rotated: 0,
-        poi_missing: 0,
+        poi_missing: false,
         unknown_poi: None,
         other_slide: 0,
         unplaceable: 0,
@@ -1762,7 +1760,7 @@ pub fn parse(
                 .entry(tr!(
                     // Translators: a reason why an annotation of an imported file was
                     // skipped: its coordinates are millimetres on the glass slide.
-                    "annotation in slide coordinates (millimetres), which this slide cannot place"
+                    "annotation in slide coordinates (millimetres), which cannot be placed on this slide"
                 ))
                 .or_default() += reader.unplaceable;
         }
@@ -1786,11 +1784,9 @@ pub fn parse(
             isolate(other)
         ));
     }
-    if reader.poi_missing > 0 {
+    if reader.poi_missing {
         doc.warnings.push(tr!(
-            "{n} annotation drawn on a whole slide image does not say whether its pixel coordinates are relative to the whole image or to one frame (Pixel Origin Interpretation is missing); it was placed relative to the whole image."
-                | "{n} annotations drawn on a whole slide image do not say whether their pixel coordinates are relative to the whole image or to one frame (Pixel Origin Interpretation is missing); they were placed relative to the whole image."
-                % reader.poi_missing
+            "Some annotations drawn on a whole slide image do not say whether their pixel coordinates are relative to the whole image or to one frame (Pixel Origin Interpretation is missing); they were placed relative to the whole image."
         ));
     }
     if reader.rotated > 0 {

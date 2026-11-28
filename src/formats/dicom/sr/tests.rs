@@ -1922,7 +1922,7 @@ fn reports_that_cannot_be_placed_say_why() {
     assert!(
         doc.skipped
             .keys()
-            .any(|k| k.contains("this slide cannot place")),
+            .any(|k| k.contains("cannot be placed on this slide")),
         "{:?}",
         doc.skipped
     );
