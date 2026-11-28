@@ -63,7 +63,7 @@ jobs:
             echo "::error::Run this workflow on the tag $tag (scripts/dispatch-release-workflow.sh $version), not on $GITHUB_REF." >&2
             exit 1
           fi
-          tag_commit="$(gh api "repos/${GITHUB_REPOSITORY}/commits/tags/$tag" --jq .sha)"
+          tag_commit="$(gh api "repos/${GITHUB_REPOSITORY}/commits/refs/tags/$tag" --jq .sha)"
           if [[ "$tag_commit" != "$source_sha" ]]; then
             echo "tag $tag points at $tag_commit, but this run is for $source_sha" >&2
             exit 1
@@ -285,7 +285,7 @@ jobs:
             exit 1
           }
           # The tag still points at the commit this run built.
-          tag_commit="$(gh api "repos/${GITHUB_REPOSITORY}/commits/tags/$TAG" --jq .sha)"
+          tag_commit="$(gh api "repos/${GITHUB_REPOSITORY}/commits/refs/tags/$TAG" --jq .sha)"
           [[ "$tag_commit" == "$SOURCE_SHA" ]] || {
             echo "tag $TAG points at $tag_commit, expected $SOURCE_SHA" >&2
             exit 1
