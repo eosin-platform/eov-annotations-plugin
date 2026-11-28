@@ -839,6 +839,7 @@ fn slides_are_matched_by_their_dicom_references() {
         study: Some("1.2".into()),
         series: vec!["1.2.3".into()],
         instances: vec!["1.2.3.4".into()],
+        frame_of_reference: None,
     };
     let props = |series: &str, instance: &str| -> PropertyMap {
         [
@@ -1386,7 +1387,8 @@ fn unusable_objects_are_refused_with_a_reason() {
         assert!(error.contains(expected), "{expected}: {error}");
     }
     // Through the format detection: a .dcm that is not DICOM.
-    let error = super::super::parse(b"\xff\xfebinary", "slide.dcm").unwrap_err();
+    let error =
+        super::super::parse(b"\xff\xfebinary", "slide.dcm", &PropertyMap::new()).unwrap_err();
     assert!(error.contains("DICM"), "{error}");
 }
 

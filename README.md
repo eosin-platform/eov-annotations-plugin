@@ -10,7 +10,8 @@ counting with densities and indices, high-power fields, measurements in
 physical units, comment threads, blinded copies and reader comparison for
 multi-reader studies, and import and export in the formats other tools use
 (GeoJSON as QuPath writes it, ASAP and Aperio ImageScope XML, DICOM
-Microscopy Bulk Simple Annotations; Hamamatsu NDPA import).
+Microscopy Bulk Simple Annotations and structured reports; Hamamatsu NDPA
+import).
 
 Version 1.0 of the plugin is written for eov 1.x (plugin API 1.0).
 
@@ -221,6 +222,7 @@ or `⋯`):
 | Aperio ImageScope XML | ✓ | ✓ |
 | Hamamatsu NDPA (NDP.view) | ✓ | |
 | DICOM Microscopy Bulk Simple Annotations (`.dcm`) | ✓ (2D) | ✓ |
+| DICOM structured report, TID 1500 measurement report (`.dcm`) | ✓ (2D and 3D) | ✓ (DICOM slides) |
 | CSV measurements | | ✓ |
 
 **Importing** (Data → Import…, or `⋯` → Import annotations…) reads the file
@@ -313,7 +315,69 @@ names and texts are cut to the limits.
     open slide's series and instance. 3D annotations (millimetres in the
     slide's frame of reference) and coordinates relative to single frames
     are refused with the reason, as are DICOM files that hold no
-    annotations (slide images, structured reports).
+    annotations (slide images).
+- **DICOM structured reports** (SR, modality SR): measurement reports
+  (template TID 1500 of PS3.16), which Slim and highdicom write and read for
+  whole-slide images. The image regions of a report's measurement groups
+  are pixels of an image (SCOORD, 2D) or millimetres in the slide
+  coordinate system (SCOORD3D, 3D).
+  - *Exporting* writes a Comprehensive 3D SR of a DICOM slide, which joins
+    the slide's study and lists its image as evidence. Every annotation is a
+    measurement group (TID 1410): its name is the Tracking Identifier, its
+    Tracking Unique Identifier is the same in every export, its class is
+    the Finding (a code of eov's own scheme `99EOV` whose meaning is the
+    class name: eov classes are names rather than codes), and its shape is
+    an SCOORD3D in the slide's frame of reference. Points and the anchors
+    of text labels are POINTs (the text is the Tracking Identifier),
+    polygons (their outer ring) and rectangles POLYGONs and ellipses
+    ELLIPSEs (polygons of 64 vertices when the image is turned against its
+    slide coordinate system by other than quarter turns, because their axes
+    would not stay perpendicular in 32-bit floats; eov reads them back as
+    ellipses). The observer is the *Author* setting, with its organization,
+    and eov; the subject is the specimen when the slide describes exactly
+    one with its UID, identifier and container identifier (Slim shows only
+    reports about a specimen), else the patient.
+  - *What other viewers do not see.* In slide coordinates a TID 1410 region
+    cannot be a line, so **lines and arrows are left out** of a report for
+    other viewers, and so are holes, descriptions and statuses, which have
+    no place in it. eov keeps them, and the layers, class colours and kinds
+    of shape, in private attributes (creator `EOV ANNOTATIONS`) that it
+    reads back, so a round trip through eov loses nothing of them, and the
+    export's notice lists what other viewers will not see. Use DICOM bulk
+    annotations for viewers that read those, or eov JSON for everything.
+    Authors, comments, properties and times are not exported.
+  - *What is refused.* A report needs the attributes that place pixels in
+    slide coordinates (Frame of Reference UID, Image Orientation (Slide),
+    Total Pixel Matrix Origin Sequence and Pixel Spacing, as OpenSlide
+    publishes them), and the slide's study, series and instance. A slide
+    without them, or one that is not a DICOM image, gets no report: eov says
+    what is missing and points to bulk annotations, rather than writing an
+    object that is not valid. Reports of more annotations than eov could
+    read back (about 17 000 named and classified ones, since each is a
+    measurement group) are refused as well: bulk annotations are meant for
+    such numbers.
+  - *Importing* reads Enhanced, Comprehensive, Comprehensive 3D and
+    Extensible SR documents. Each measurement group gives annotations: its
+    image regions, or else the coordinates its measurements are inferred
+    from (TID 1501). The Tracking Identifier is the name and the Finding
+    (else the Finding category) the class; measurements, coded and text
+    evaluations (Finding Site among them) and the Tracking Unique Identifier
+    become properties, and annotations go to a layer per class (the file's
+    name for unclassified ones). POINT, MULTIPOINT (a point per location),
+    POLYLINE (in 2D a polygon when its last point is its first), POLYGON,
+    CIRCLE and ELLIPSE are read; ELLIPSOIDs and unknown types are skipped,
+    as are regions relative to single frames (tiles) of an image, whose
+    position in it eov does not know. 2D pixels are those of the image a
+    region is selected from, checked against the open slide like bulk
+    annotations. Millimetres are placed with the open DICOM slide's
+    geometry: those in another frame of reference are skipped, and when
+    nothing else is left, or the slide is not a DICOM image or lacks the
+    geometry, the preview says why and nothing is imported. Reports eov
+    wrote get their layers, classes, holes, lines, descriptions and statuses
+    back.
+  - The structure follows PS3.3 (C.17, C.18) and PS3.16 (TID 1500, 1410 and
+    1501), and what Slim and highdicom read was taken from their source
+    code; the reports have not been tried in another viewer yet.
 - **CSV**: one row per annotation with its layer, class, kind, status,
   author, timestamps, centre and measurements in µm and pixels, whether
   the slide was calibrated, and how many comments it has. Cells that a spreadsheet would run as formulas
@@ -325,12 +389,13 @@ comments and statuses (see [Second readers](#second-readers)).
 Exports never contain the slide's path. The file name is included only
 when *Include the slide's file name in exports* is set; the author,
 organization, project and license fields are written into eov JSON
-exports (DICOM exports use the author, organization and project as the
-content creator, institution and content description). DICOM exports of
-a DICOM slide carry the slide's patient and study attributes, as the
-objects of one DICOM study must. Files are written to a temporary file
-first and renamed into place, so an interrupted export never leaves a
-half-written file.
+exports (DICOM bulk annotations use the author, organization and project
+as the content creator, institution and content description; structured
+reports use the author and organization as the person observer and
+institution). DICOM exports of a DICOM slide carry the slide's patient and
+study attributes, as the objects of one DICOM study must. Files are written
+to a temporary file first and renamed into place, so an interrupted export
+never leaves a half-written file.
 
 ## Coordinates and units
 
@@ -341,7 +406,12 @@ QuPath, ASAP and ImageScope, and of eov's plugin API). DICOM's 2D image
 coordinates have the same convention: (0, 0) is the top-left corner of
 the top-left pixel, whose centre is (0.5, 0.5), and (columns, rows) the
 bottom-right corner of the image, so they are written and read
-unchanged. The OpenSlide bounds offset (`openslide.bounds-x/y`) is **not**
+unchanged. A DICOM structured report places shapes in millimetres in the
+slide coordinate system of its frame of reference: eov converts them with
+the slide's Total Pixel Matrix Origin, Image Orientation (Slide) and Pixel
+Spacing by PS3.3 Equation C.7.6.2.1-2 (the origin is the centre of the
+top-left pixel, so pixel corners are half a pixel away from it; highdicom
+and dicom-microscopy-viewer, which Slim uses, do the same). The OpenSlide bounds offset (`openslide.bounds-x/y`) is **not**
 subtracted: coordinates refer to the full level-0 image, and eov JSON
 exports record the bounds so that tools working in the bounds' frame can
 convert. Physical values use the slide's pixel size (µm per level-0 pixel,
@@ -506,9 +576,9 @@ This depends on what eov's plugin API offers today:
 - A region made of several separate parts is stored as several
   annotations (eov's shapes have no multipolygon).
 
-Not done yet: DICOM structured reports (SR) are neither read nor
-written, and DICOM bulk annotations in 3D slide coordinates or relative to
-single frames are refused (see [Formats](#formats)).
+Not done yet: DICOM bulk annotations in 3D slide coordinates or relative to
+single frames are refused, and structured reports have no lines or arrows
+for other viewers (see [Formats](#formats)).
 
 ## Repository layout
 
@@ -524,7 +594,8 @@ src/
   counting.rs stats.rs measure.rs geometry.rs
   compare.rs        comparing two readers
   formats/          GeoJSON, eov JSON, ASAP/ImageScope XML, NDPA, CSV,
-                    DICOM (with a small Part 10 reader and writer)
+                    DICOM bulk annotations and structured reports (with
+                    a small Part 10 reader and writer)
   db/               schema, migrations (also from before 1.0), queries
   tests.rs          end-to-end tests
 tests/language.rs   following eov's language (a test binary of its own)

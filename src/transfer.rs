@@ -446,12 +446,20 @@ pub fn import_file(core: &Arc<Core>, file_id: FileId, path: PathBuf) {
                 // Translators: the step of an import that reads the file.
                 job.update(None, Some(&tr!("Reading")));
             }
-            let doc = formats::parse(&bytes, &name)?;
+            let props = core.host.file_properties(file_id).unwrap_or_default();
+            let doc = formats::parse(&bytes, &name, &props)?;
             let mut doc = if doc.entries.is_empty() {
                 doc
             } else {
                 pick_archive_entry(doc, &info)?
             };
+            // A structured report in another slide's coordinates, say: the
+            // preview says why it cannot be placed on this one.
+            if let Some(reason) = doc.blocked.take() {
+                return Ok(Some(ImportPlan::blocked(
+                    file_id, slide_id, &name, doc.format, reason,
+                )));
+            }
             let ndpa = doc.units == formats::Units::NdpaNanometres;
             // NDPA coordinates are nanometres from the slide centre: they
             // need the slide's NDPI offsets, or the preview says why not.
@@ -476,7 +484,6 @@ pub fn import_file(core: &Arc<Core>, file_id: FileId, path: PathBuf) {
                 plan.mismatch = false;
             }
             if let Some(reference) = dicom {
-                let props = core.host.file_properties(file_id).unwrap_or_default();
                 (plan.match_text, plan.mismatch) = formats::dicom::match_slide(&reference, &props);
             }
             if let Some(expected) = legacy_sha {
@@ -769,6 +776,15 @@ pub fn start_export(core: &Arc<Core>, file_id: FileId, format: ExportFormat) {
     else {
         return;
     };
+    // A structured report needs a DICOM slide: say why not before asking
+    // where to write it.
+    if format == ExportFormat::DicomSr {
+        let props = core.host.file_properties(file_id).unwrap_or_default();
+        if let Err(reason) = formats::dicom::sr::check(&props) {
+            core.notify(NotifyLevel::Warning, reason);
+            return;
+        }
+    }
     let (default_name, filter) = match format {
         ExportFormat::GeoJson => (
             format!("{}.geojson", stem(&filename)),
@@ -809,6 +825,13 @@ pub fn start_export(core: &Arc<Core>, file_id: FileId, format: ExportFormat) {
             format!("{}.annotations.dcm", stem(&filename)),
             FileFilter {
                 name: tr!("DICOM bulk annotations"),
+                extensions: vec!["dcm".into()],
+            },
+        ),
+        ExportFormat::DicomSr => (
+            format!("{}.sr.dcm", stem(&filename)),
+            FileFilter {
+                name: tr!("DICOM structured report"),
                 extensions: vec!["dcm".into()],
             },
         ),
@@ -870,7 +893,8 @@ pub fn export_options(core: &Core, state: &State) -> eov::ExportOptions {
 pub fn export_file(core: &Arc<Core>, file_id: FileId, format: ExportFormat, path: PathBuf) {
     let props = core.host.file_properties(file_id).unwrap_or_default();
     let quickhash = props.get("openslide.quickhash-1").cloned();
-    // A DICOM slide is referred to by DICOM exports.
+    // A DICOM slide is referred to by DICOM exports (and a structured
+    // report needs one, with its coordinates).
     let source = formats::dicom::Source::of_slide(&props);
     let prepared = {
         let state = core.state();
@@ -923,6 +947,12 @@ pub fn export_file(core: &Arc<Core>, file_id: FileId, format: ExportFormat, path
                     export.bytes
                 })
             }
+            ExportFormat::DicomSr => formats::dicom::sr::export(&slide, &classes, &options, &props)
+                .map(|export| {
+                    count = export.count;
+                    note = Some(export.notes.join("\n"));
+                    export.bytes
+                }),
             ExportFormat::Blinded => {
                 let mut doc = eov::export(&slide, &classes, &options);
                 doc["metadata"]["blinded"] = serde_json::Value::Bool(true);
@@ -1055,12 +1085,16 @@ pub fn compare_file(core: &Arc<Core>, file_id: FileId, path: PathBuf) {
     core.io(move |core| {
         let result = (|| -> Result<crate::state::Comparison, String> {
             let bytes = fileio::read_limited(&path)?;
-            let doc = formats::parse(&bytes, &name)?;
+            let props = core.host.file_properties(file_id).unwrap_or_default();
+            let doc = formats::parse(&bytes, &name, &props)?;
             let mut doc = if doc.entries.is_empty() {
                 doc
             } else {
                 pick_archive_entry(doc, &info)?
             };
+            if let Some(reason) = doc.blocked.take() {
+                return Err(reason);
+            }
             place_ndpa(core, file_id, &info, &mut doc)?;
             let ndpa = doc.units == formats::Units::NdpaNanometres;
             let dicom = doc
@@ -1070,7 +1104,6 @@ pub fn compare_file(core: &Arc<Core>, file_id: FileId, path: PathBuf) {
                 .filter(|_| doc.slide.identity.is_none());
             let mut plan = prepare(doc, file_id, slide_id, &info, &existing, &name)?;
             if let Some(reference) = dicom {
-                let props = core.host.file_properties(file_id).unwrap_or_default();
                 (plan.match_text, plan.mismatch) = formats::dicom::match_slide(&reference, &props);
             }
             let theirs: Vec<crate::compare::Item> = plan

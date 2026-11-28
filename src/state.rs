@@ -435,6 +435,8 @@ pub enum ExportFormat {
     ImageScope,
     /// DICOM Microscopy Bulk Simple Annotations.
     Dicom,
+    /// DICOM structured report (TID 1500 measurement report).
+    DicomSr,
     /// eov JSON of the visible layers without authors, comments, statuses,
     /// descriptions or properties, for a second reader.
     Blinded,

@@ -491,6 +491,7 @@ export component AnnotationsSidebar inherits Rectangle {
         @tr("Export as ASAP XML…"),
         @tr("Export as ImageScope XML…"),
         @tr("Export as DICOM annotations…"),
+        @tr("Export as DICOM structured report…"),
         @tr("Export measurements (CSV)…"),
         @tr("Export a blinded copy…"),
         @tr("Compare with another reader…"),
@@ -505,6 +506,7 @@ export component AnnotationsSidebar inherits Rectangle {
         "export-asap",
         "export-imagescope",
         "export-dicom",
+        "export-dicom-sr",
         "export-csv",
         "export-blinded",
         "compare",
@@ -1925,7 +1927,7 @@ export component AnnotationsSidebar inherits Rectangle {
                         }
 
                         Hint {
-                            text: @tr("Imports: GeoJSON (QuPath and others), eov JSON, ASAP XML, Aperio ImageScope XML, Hamamatsu NDPA and DICOM bulk annotations. Coordinates are level-0 pixels with y pointing down.");
+                            text: @tr("Imports: GeoJSON (QuPath and others), eov JSON, ASAP XML, Aperio ImageScope XML, Hamamatsu NDPA, DICOM bulk annotations and DICOM structured reports. Coordinates are level-0 pixels with y pointing down.");
                         }
 
                         // Rows of buttons continue on a second line when the
@@ -1950,31 +1952,22 @@ export component AnnotationsSidebar inherits Rectangle {
                             }
                         }
 
-                        HorizontalLayout {
-                            spacing: 6px;
-                            alignment: start;
-
-                            TextButton {
-                                text: "ASAP XML…";
-                                enabled: root.has-slide;
-                                clicked => {
+                        ButtonFlow {
+                            buttons: [
+                                { text: "ASAP XML…", enabled: root.has-slide, primary: false, danger: false },
+                                { text: "ImageScope XML…", enabled: root.has-slide, primary: false, danger: false },
+                                { text: "DICOM…", enabled: root.has-slide, primary: false, danger: false },
+                                { text: "DICOM SR…", enabled: root.has-slide, primary: false, danger: false },
+                            ];
+                            clicked(index) => {
+                                if index == 0 {
                                     root.menu("export-asap");
-                                }
-                            }
-
-                            TextButton {
-                                text: "ImageScope XML…";
-                                enabled: root.has-slide;
-                                clicked => {
+                                } else if index == 1 {
                                     root.menu("export-imagescope");
-                                }
-                            }
-
-                            TextButton {
-                                text: "DICOM…";
-                                enabled: root.has-slide;
-                                clicked => {
+                                } else if index == 2 {
                                     root.menu("export-dicom");
+                                } else {
+                                    root.menu("export-dicom-sr");
                                 }
                             }
                         }

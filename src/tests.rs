@@ -2550,6 +2550,304 @@ fn dicom_annotations_of_other_programs_are_matched_by_the_image_they_refer_to() 
     assert_eq!(objects(&h, 1).len(), 2);
 }
 
+/// A DICOM slide with the geometry structured reports need: 0.25 µm
+/// columns and 0.5 µm rows, its rows along the slide's −y and its columns
+/// along its −x axis, the centre of the top-left pixel at (40, 20) mm.
+fn dicom_slide_properties() -> eov_plugin_api::protocol::PropertyMap {
+    let mut props = dicom_properties();
+    for (key, value) in [
+        (
+            "dicom.TotalPixelMatrixOriginSequence[0].XOffsetInSlideCoordinateSystem",
+            "40",
+        ),
+        (
+            "dicom.TotalPixelMatrixOriginSequence[0].YOffsetInSlideCoordinateSystem",
+            "20",
+        ),
+        (
+            "dicom.SharedFunctionalGroupsSequence[0].PixelMeasuresSequence[0].PixelSpacing[0]",
+            "0.0005",
+        ),
+        (
+            "dicom.SharedFunctionalGroupsSequence[0].PixelMeasuresSequence[0].PixelSpacing[1]",
+            "0.00025",
+        ),
+        (
+            "dicom.SpecimenDescriptionSequence[0].SpecimenUID",
+            "1.2.826.0.1.3680043.10.6",
+        ),
+    ] {
+        props.insert(key.to_string(), value.to_string());
+    }
+    for (i, value) in ["0", "-1", "0", "-1", "0", "0"].into_iter().enumerate() {
+        props.insert(
+            format!("dicom.ImageOrientationSlide[{i}]"),
+            value.to_string(),
+        );
+    }
+    props
+}
+
+#[test]
+fn dicom_structured_reports_go_out_and_come_back_on_the_slide() {
+    use crate::formats::dicom::part10::{self, Tag};
+    let (h, dir) = fresh();
+    open(&h, info(1, "wsi", &dir));
+    h.state().properties.insert(1, dicom_slide_properties());
+    let sidebar = open_sidebar(&h);
+    // A classified region with a hole, a point, a text label and an arrow.
+    draw(&h, POLYGON, 1, square(100.0, 100.0, 400.0));
+    callback(&h, &sidebar, "detail-class-chosen", vec![json!(1)]);
+    draw_with(
+        &h,
+        RECTANGLE,
+        1,
+        Shape::Rectangle {
+            x: 200.0,
+            y: 200.0,
+            width: 100.0,
+            height: 100.0,
+        },
+        Modifiers {
+            alt: true,
+            ..Default::default()
+        },
+    );
+    draw(&h, POINT, 1, Shape::Point { x: 5.5, y: 5.5 });
+    draw(&h, TEXT, 1, Shape::Point { x: 700.0, y: 700.0 });
+    draw(
+        &h,
+        ARROW,
+        1,
+        Shape::Polyline {
+            points: vec![[10.0, 10.0], [300.0, 300.0]],
+        },
+    );
+    let drawn = objects(&h, 1).len();
+    assert_eq!(drawn, 4);
+
+    // The report: modality SR, joining the slide's study.
+    let target = dir.join("wsi.sr.dcm");
+    callback(&h, &sidebar, "menu", vec![json!("export-dicom-sr")]);
+    answer_dialog(&h, &target);
+    assert!(
+        notified(&h, "Exported 4 annotations to wsi.sr.dcm."),
+        "{:?}",
+        notifications(&h)
+    );
+    assert!(notified(&h, "refers to this slide's DICOM image"));
+    assert!(notified(&h, "1 line or arrow"));
+    assert!(notified(&h, "1 hole in 1 region"));
+    let bytes = std::fs::read(&target).unwrap();
+    assert!(!String::from_utf8_lossy(&bytes).contains("wsi.svs"));
+    let file = part10::read(&bytes).unwrap();
+    assert_eq!(
+        file.dataset.text(Tag(0x0008, 0x0060)).as_deref(),
+        Some("SR")
+    );
+    assert_eq!(
+        file.dataset.text(Tag(0x0020, 0x000D)).as_deref(),
+        Some("1.2.826.0.1.3680043.10.1")
+    );
+
+    // Imported again, it is recognised and placed where it was.
+    callback(&h, &sidebar, "menu", vec![json!("import")]);
+    answer_dialog(&h, &target);
+    let (modal_id, props) = modal(&h).expect("the import dialog");
+    assert_eq!(
+        props["summary"],
+        "DICOM structured report · 4 annotations in 1 layer · 1 class"
+    );
+    assert_eq!(props["match-text"], "Made for this slide.");
+    assert_eq!(props["mismatch"], json!(false));
+    assert_eq!(props["blocked"], "");
+    let undo_before = h.state().undo.len();
+    h.ui_callback(&modal_id, "import-confirm", vec![json!(0)])
+        .unwrap();
+    settle(&h);
+    assert_eq!(h.state().undo.len(), undo_before + 1, "one undo step");
+    let shapes: Vec<String> = objects(&h, 1)
+        .into_iter()
+        .map(|(_, o)| format!("{:?}", o.shape))
+        .collect();
+    assert_eq!(shapes.len(), 2 * drawn);
+    // The hole, the text label and the arrow came back; the region and its
+    // copy overlap within a tenth of a pixel.
+    assert_eq!(
+        shapes.iter().filter(|s| s.contains("holes: [[")).count(),
+        2,
+        "{shapes:?}"
+    );
+    undo(&h);
+    assert_eq!(objects(&h, 1).len(), drawn);
+
+    // On a slide that is not DICOM there is no report, and no file dialog.
+    open(&h, info(2, "plain", &dir));
+    let before = h.ui_callback("", "__pending", vec![]).unwrap();
+    callback(&h, &sidebar, "menu", vec![json!("export-dicom-sr")]);
+    assert!(notified(&h, "this slide is not a DICOM image"));
+    assert_eq!(h.ui_callback("", "__pending", vec![]).unwrap(), before);
+    // There, the report's millimetres cannot be placed: the preview says
+    // so, without an Import button.
+    callback(&h, &sidebar, "menu", vec![json!("import")]);
+    answer_dialog(&h, &target);
+    let (modal_id, props) = modal(&h).expect("the import dialog");
+    assert!(
+        props["blocked"]
+            .as_str()
+            .unwrap()
+            .contains("not a DICOM image"),
+        "{props:?}"
+    );
+    assert_eq!(
+        props["summary"],
+        "DICOM structured report · cannot be placed on this slide"
+    );
+    h.ui_callback(&modal_id, "import-confirm", vec![json!(0)])
+        .unwrap();
+    settle(&h);
+    assert!(objects(&h, 2).is_empty());
+}
+
+#[test]
+fn dicom_structured_reports_of_other_programs_are_placed_by_their_frame_of_reference() {
+    use crate::formats::dicom::part10::{self, DataSet, Tag, Vr};
+    let (h, dir) = fresh();
+    open(&h, info(1, "wsi", &dir));
+    h.state().properties.insert(1, dicom_slide_properties());
+    // A minimal TID 1500 report in the shape Slim writes: one measurement
+    // group with a polygon in the slide's frame of reference, no eov
+    // attributes. Pixels (100.5, 200.5), (300.5, 200.5), (300.5, 400.5).
+    let report = |frame: &str| {
+        let code = |value: &str, scheme: &str, meaning: &str| {
+            let mut item = DataSet::new();
+            item.put_text(Tag(0x0008, 0x0100), Vr::SH, value);
+            item.put_text(Tag(0x0008, 0x0102), Vr::SH, scheme);
+            item.put_text(Tag(0x0008, 0x0104), Vr::LO, meaning);
+            item
+        };
+        let content = |relationship: &str, value_type: &str, concept: (&str, &str, &str)| {
+            let mut item = DataSet::new();
+            item.put_text(Tag(0x0040, 0xA010), Vr::CS, relationship);
+            item.put_text(Tag(0x0040, 0xA040), Vr::CS, value_type);
+            item.put_items(
+                Tag(0x0040, 0xA043),
+                vec![code(concept.0, concept.1, concept.2)],
+            );
+            item
+        };
+        let mut uid = content(
+            "HAS OBS CONTEXT",
+            "UIDREF",
+            ("112040", "DCM", "Tracking Unique Identifier"),
+        );
+        uid.put_text(Tag(0x0040, 0xA124), Vr::UI, "1.2.826.0.1.3680043.10.50");
+        let mut finding = content("CONTAINS", "CODE", ("121071", "DCM", "Finding"));
+        finding.put_items(Tag(0x0040, 0xA168), vec![code("108369006", "SCT", "Tumor")]);
+        let mut region = content("CONTAINS", "SCOORD3D", ("111030", "DCM", "Image Region"));
+        region.put_text(Tag(0x3006, 0x0024), Vr::UI, frame);
+        region.put_text(Tag(0x0070, 0x0023), Vr::CS, "POLYGON");
+        // (x, y) mm of the pixel corners' centres; the first repeated.
+        let at = |px: f64, py: f64| {
+            [
+                (40.0 - 0.0005 * (py - 0.5)) as f32,
+                (20.0 - 0.00025 * (px - 0.5)) as f32,
+                0.0,
+            ]
+        };
+        let points: Vec<f32> = [
+            at(100.5, 200.5),
+            at(300.5, 200.5),
+            at(300.5, 400.5),
+            at(100.5, 200.5),
+        ]
+        .into_iter()
+        .flatten()
+        .collect();
+        region.put_f32s(Tag(0x0070, 0x0022), Vr::FL, &points);
+        let mut group = content(
+            "CONTAINS",
+            "CONTAINER",
+            ("125007", "DCM", "Measurement Group"),
+        );
+        group.put_items(Tag(0x0040, 0xA730), vec![uid, finding, region]);
+        let mut measurements = content(
+            "CONTAINS",
+            "CONTAINER",
+            ("126010", "DCM", "Imaging Measurements"),
+        );
+        measurements.put_items(Tag(0x0040, 0xA730), vec![group]);
+        let mut ds = DataSet::new();
+        ds.put_text(
+            Tag(0x0008, 0x0016),
+            Vr::UI,
+            formats::dicom::sr::SOP_CLASS_UID,
+        );
+        ds.put_text(Tag(0x0008, 0x0018), Vr::UI, "1.2.3.4");
+        ds.put_text(Tag(0x0040, 0xA040), Vr::CS, "CONTAINER");
+        ds.put_items(
+            Tag(0x0040, 0xA043),
+            vec![code("126000", "DCM", "Imaging Measurement Report")],
+        );
+        ds.put_items(Tag(0x0040, 0xA730), vec![measurements]);
+        part10::write(
+            &part10::FileMeta {
+                sop_class_uid: formats::dicom::sr::SOP_CLASS_UID,
+                sop_instance_uid: "1.2.3.4",
+                implementation_class_uid: "1.2.3.4",
+                implementation_version_name: "OTHER",
+            },
+            &ds,
+        )
+        .unwrap()
+    };
+    let sidebar = open_sidebar(&h);
+    let path = dir.join("slim.dcm");
+    std::fs::write(&path, report("1.2.826.0.1.3680043.10.4")).unwrap();
+    callback(&h, &sidebar, "menu", vec![json!("import")]);
+    answer_dialog(&h, &path);
+    let (modal_id, props) = modal(&h).expect("the import dialog");
+    assert_eq!(
+        props["match-text"],
+        "Made for this slide (its DICOM frame of reference)."
+    );
+    assert_eq!(props["mismatch"], json!(false));
+    h.ui_callback(&modal_id, "import-confirm", vec![json!(0)])
+        .unwrap();
+    settle(&h);
+    let placed = objects(&h, 1);
+    assert_eq!(placed.len(), 1);
+    let Shape::Polygon { exterior, .. } = &placed[0].1.shape else {
+        panic!("{:?}", placed[0].1.shape)
+    };
+    let expected = [[100.5, 200.5], [300.5, 200.5], [300.5, 400.5]];
+    assert_eq!(exterior.len(), 3, "{exterior:?}");
+    for (p, q) in exterior.iter().zip(expected) {
+        assert!(
+            (p[0] - q[0]).abs() < 0.1 && (p[1] - q[1]).abs() < 0.1,
+            "{exterior:?}"
+        );
+    }
+    let classes = prop(&h, &sidebar, "class-names");
+    assert!(classes.as_array().unwrap().iter().any(|c| c == "Tumor"));
+
+    // Another slide's frame of reference cannot be placed, and says so.
+    std::fs::write(&path, report("1.2.826.0.1.3680043.10.99")).unwrap();
+    callback(&h, &sidebar, "menu", vec![json!("import")]);
+    answer_dialog(&h, &path);
+    let (modal_id, props) = modal(&h).expect("the import dialog");
+    assert!(
+        props["blocked"]
+            .as_str()
+            .unwrap()
+            .contains("another frame of reference"),
+        "{props:?}"
+    );
+    h.ui_callback(&modal_id, "import-cancel", vec![]).unwrap();
+    settle(&h);
+    assert_eq!(objects(&h, 1).len(), 1);
+}
+
 /// The `log` calls the plugin made: (level, message).
 fn logs(h: &H) -> Vec<(String, String)> {
     h.calls_to(methods::LOG)

@@ -63,8 +63,12 @@
 //! measurements annotation properties. 3D annotations (millimetres in the
 //! slide's frame of reference) and coordinates relative to single frames
 //! are refused with a reason.
+//!
+//! Structured reports (SR) with image annotations, TID 1500 measurement
+//! reports, are read and written by [`sr`].
 
 pub mod part10;
+pub mod sr;
 
 use super::eov::{ExportOptions, ExportSlide, coordinates, slide_json};
 use super::{ImportAnnotation, ImportDoc, ImportLayer};
@@ -83,7 +87,7 @@ use std::ops::Range;
 pub const SOP_CLASS_UID: &str = "1.2.840.10008.5.1.4.1.1.91.1";
 /// VL Whole Slide Microscopy Image Storage.
 const WSI_SOP_CLASS_UID: &str = "1.2.840.10008.5.1.4.1.1.77.1.6";
-/// The structured report storage classes.
+/// The structured report storage classes (read by [`sr`]).
 const SR_SOP_CLASS_PREFIX: &str = "1.2.840.10008.5.1.4.1.1.88.";
 /// The implementation that wrote a file (eov's, derived from a UUID).
 const IMPLEMENTATION_CLASS_UID: &str = "2.25.87798927157457428775379251802367988426";
@@ -126,15 +130,24 @@ mod tag {
     pub const CODE_VALUE: Tag = Tag(0x0008, 0x0100);
     pub const CODING_SCHEME_DESIGNATOR: Tag = Tag(0x0008, 0x0102);
     pub const CODE_MEANING: Tag = Tag(0x0008, 0x0104);
+    pub const MAPPING_RESOURCE: Tag = Tag(0x0008, 0x0105);
+    pub const CODING_SCHEME_IDENTIFICATION_SEQUENCE: Tag = Tag(0x0008, 0x0110);
+    pub const CODING_SCHEME_NAME: Tag = Tag(0x0008, 0x0115);
+    pub const CODING_SCHEME_RESPONSIBLE_ORGANIZATION: Tag = Tag(0x0008, 0x0116);
+    pub const LONG_CODE_VALUE: Tag = Tag(0x0008, 0x0119);
+    pub const URN_CODE_VALUE: Tag = Tag(0x0008, 0x0120);
     pub const TIMEZONE_OFFSET_FROM_UTC: Tag = Tag(0x0008, 0x0201);
     pub const STUDY_DESCRIPTION: Tag = Tag(0x0008, 0x1030);
     pub const SERIES_DESCRIPTION: Tag = Tag(0x0008, 0x103E);
     pub const MANUFACTURER_MODEL_NAME: Tag = Tag(0x0008, 0x1090);
+    pub const REFERENCED_PERFORMED_PROCEDURE_STEP_SEQUENCE: Tag = Tag(0x0008, 0x1111);
     pub const REFERENCED_SERIES_SEQUENCE: Tag = Tag(0x0008, 0x1115);
     pub const REFERENCED_IMAGE_SEQUENCE: Tag = Tag(0x0008, 0x1140);
     pub const REFERENCED_INSTANCE_SEQUENCE: Tag = Tag(0x0008, 0x114A);
     pub const REFERENCED_SOP_CLASS_UID: Tag = Tag(0x0008, 0x1150);
     pub const REFERENCED_SOP_INSTANCE_UID: Tag = Tag(0x0008, 0x1155);
+    pub const REFERENCED_FRAME_NUMBER: Tag = Tag(0x0008, 0x1160);
+    pub const REFERENCED_SOP_SEQUENCE: Tag = Tag(0x0008, 0x1199);
     pub const PATIENT_NAME: Tag = Tag(0x0010, 0x0010);
     pub const PATIENT_ID: Tag = Tag(0x0010, 0x0020);
     pub const PATIENT_BIRTH_DATE: Tag = Tag(0x0010, 0x0030);
@@ -149,8 +162,28 @@ mod tag {
     pub const FRAME_OF_REFERENCE_UID: Tag = Tag(0x0020, 0x0052);
     pub const POSITION_REFERENCE_INDICATOR: Tag = Tag(0x0020, 0x1040);
     pub const MEASUREMENT_UNITS_CODE_SEQUENCE: Tag = Tag(0x0040, 0x08EA);
+    pub const RELATIONSHIP_TYPE: Tag = Tag(0x0040, 0xA010);
+    pub const VALUE_TYPE: Tag = Tag(0x0040, 0xA040);
     pub const CONCEPT_NAME_CODE_SEQUENCE: Tag = Tag(0x0040, 0xA043);
+    pub const CONTINUITY_OF_CONTENT: Tag = Tag(0x0040, 0xA050);
+    pub const PERSON_NAME: Tag = Tag(0x0040, 0xA123);
+    pub const UID: Tag = Tag(0x0040, 0xA124);
+    pub const TEXT_VALUE: Tag = Tag(0x0040, 0xA160);
+    pub const FLOATING_POINT_VALUE: Tag = Tag(0x0040, 0xA161);
+    pub const CONCEPT_CODE_SEQUENCE: Tag = Tag(0x0040, 0xA168);
     pub const ANNOTATION_GROUP_NUMBER: Tag = Tag(0x0040, 0xA180);
+    pub const MEASURED_VALUE_SEQUENCE: Tag = Tag(0x0040, 0xA300);
+    pub const NUMERIC_VALUE: Tag = Tag(0x0040, 0xA30A);
+    pub const PERFORMED_PROCEDURE_CODE_SEQUENCE: Tag = Tag(0x0040, 0xA372);
+    pub const CURRENT_REQUESTED_PROCEDURE_EVIDENCE_SEQUENCE: Tag = Tag(0x0040, 0xA375);
+    pub const PERTINENT_OTHER_EVIDENCE_SEQUENCE: Tag = Tag(0x0040, 0xA385);
+    pub const COMPLETION_FLAG: Tag = Tag(0x0040, 0xA491);
+    pub const COMPLETION_FLAG_DESCRIPTION: Tag = Tag(0x0040, 0xA492);
+    pub const VERIFICATION_FLAG: Tag = Tag(0x0040, 0xA493);
+    pub const CONTENT_TEMPLATE_SEQUENCE: Tag = Tag(0x0040, 0xA504);
+    pub const CONTENT_SEQUENCE: Tag = Tag(0x0040, 0xA730);
+    pub const TEMPLATE_IDENTIFIER: Tag = Tag(0x0040, 0xDB00);
+    pub const REFERENCED_CONTENT_ITEM_IDENTIFIER: Tag = Tag(0x0040, 0xDB73);
     pub const PIXEL_ORIGIN_INTERPRETATION: Tag = Tag(0x0048, 0x0301);
     pub const RECOMMENDED_DISPLAY_CIELAB_VALUE: Tag = Tag(0x0062, 0x000D);
     pub const POINT_COORDINATES_DATA: Tag = Tag(0x0066, 0x0016);
@@ -170,10 +203,12 @@ mod tag {
     pub const NUMBER_OF_ANNOTATIONS: Tag = Tag(0x006A, 0x000C);
     pub const ANNOTATION_APPLIES_TO_ALL_OPTICAL_PATHS: Tag = Tag(0x006A, 0x000D);
     pub const ANNOTATION_INDEX_LIST: Tag = Tag(0x006A, 0x0011);
+    pub const GRAPHIC_DATA: Tag = Tag(0x0070, 0x0022);
     pub const GRAPHIC_TYPE: Tag = Tag(0x0070, 0x0023);
     pub const CONTENT_LABEL: Tag = Tag(0x0070, 0x0080);
     pub const CONTENT_DESCRIPTION: Tag = Tag(0x0070, 0x0081);
     pub const CONTENT_CREATOR_NAME: Tag = Tag(0x0070, 0x0084);
+    pub const REFERENCED_FRAME_OF_REFERENCE_UID: Tag = Tag(0x3006, 0x0024);
 }
 
 /// A coded concept.
@@ -959,7 +994,12 @@ fn join_and(items: &[String]) -> String {
 pub struct Reference {
     pub study: Option<String>,
     pub series: Vec<String>,
+    /// The images whose pixels coordinates are relative to.
     pub instances: Vec<String>,
+    /// The frame of reference of coordinates in millimetres (a structured
+    /// report's SCOORD3D), already checked against the slide's when they
+    /// were placed on it.
+    pub frame_of_reference: Option<String>,
 }
 
 /// Whether a file made for the DICOM objects in `reference` belongs to the
@@ -971,6 +1011,17 @@ pub fn match_slide(reference: &Reference, props: &PropertyMap) -> (String, bool)
             .map(|v| v.trim_matches(['\0', ' ']).to_string())
             .filter(|v| !v.is_empty())
     };
+    // Millimetres in the slide's frame of reference fit every image of it,
+    // whatever images the file lists.
+    if reference.instances.is_empty()
+        && reference.frame_of_reference.is_some()
+        && reference.frame_of_reference == get("dicom.FrameOfReferenceUID")
+    {
+        return (
+            tr!("Made for this slide (its DICOM frame of reference)."),
+            false,
+        );
+    }
     let (series, instance) = (get("dicom.SeriesInstanceUID"), get("dicom.SOPInstanceUID"));
     if series.is_none() && instance.is_none() {
         return (
@@ -1007,29 +1058,26 @@ pub fn match_slide(reference: &Reference, props: &PropertyMap) -> (String, bool)
     )
 }
 
-/// Why a DICOM file that is not a bulk annotation object is not imported.
+/// Why a DICOM file that is neither a bulk annotation object nor a
+/// structured report is not imported.
 fn not_annotations(sop_class: &str) -> String {
     if sop_class == WSI_SOP_CLASS_UID {
         tr!(
-            "This DICOM file is a slide image (VL Whole Slide Microscopy), not annotations: open it as a slide. Annotations are read from Microscopy Bulk Simple Annotations objects (modality ANN)."
-        )
-    } else if sop_class.starts_with(SR_SOP_CLASS_PREFIX) {
-        tr!(
-            "This DICOM file is a structured report (SR). eov reads DICOM annotations from Microscopy Bulk Simple Annotations objects (modality ANN), not from structured reports."
+            "This DICOM file is a slide image (VL Whole Slide Microscopy), not annotations: open it as a slide. Annotations are read from Microscopy Bulk Simple Annotations (modality ANN) and structured reports (modality SR)."
         )
     } else if sop_class.is_empty() {
         tr!("This DICOM file does not say what it holds (it has no SOP Class UID).")
     } else {
         tr!(
-            "This DICOM file is not an annotation object (SOP class {}); eov reads Microscopy Bulk Simple Annotations (modality ANN).",
+            "This DICOM file is not an annotation object (SOP class {}); eov reads Microscopy Bulk Simple Annotations (modality ANN) and structured reports (modality SR).",
             isolate(sop_class)
         )
     }
 }
 
-/// What a file says about its slide: eov's private slide description and
-/// the DICOM objects it refers to.
-fn slide_hint(ds: &DataSet, doc: &mut ImportDoc) {
+/// eov's private description of the slide a file was made for (its
+/// identity, quickhash, file name, size and pixel size), when it has one.
+fn private_slide_hint(ds: &DataSet, doc: &mut ImportDoc) {
     if let Some(text) = private_text(ds, PRIVATE_SLIDE) {
         match serde_json::from_str::<Value>(&text) {
             Ok(root) => {
@@ -1048,6 +1096,12 @@ fn slide_hint(ds: &DataSet, doc: &mut ImportDoc) {
             )),
         }
     }
+}
+
+/// What a bulk annotation file says about its slide: eov's private slide
+/// description and the DICOM objects it refers to.
+fn slide_hint(ds: &DataSet, doc: &mut ImportDoc) {
+    private_slide_hint(ds, doc);
     let uid = |item: &DataSet, tag: Tag| item.text(tag).filter(|u| is_uid(u));
     let mut reference = Reference {
         study: uid(ds, tag::STUDY_INSTANCE_UID),
@@ -1073,8 +1127,16 @@ fn slide_hint(ds: &DataSet, doc: &mut ImportDoc) {
     }
 }
 
-/// Reads a DICOM file of bulk annotations.
+/// Reads a DICOM file of bulk annotations, or a structured report (without
+/// a slide to place millimetres on: see [`parse_for`]).
 pub fn parse(bytes: &[u8], stem: &str) -> Result<ImportDoc, String> {
+    parse_for(bytes, stem, &PropertyMap::new())
+}
+
+/// Reads a DICOM file of bulk annotations or a structured report for the
+/// open slide, whose properties (`slide`) place the millimetres of a
+/// report's 3D coordinates in its pixels.
+pub fn parse_for(bytes: &[u8], stem: &str, slide: &PropertyMap) -> Result<ImportDoc, String> {
     let file = part10::read(bytes).map_err(|e| {
         // Translators: {} says what is wrong with the file, in English.
         tr!("The DICOM file cannot be read: {}.", e)
@@ -1085,6 +1147,9 @@ pub fn parse(bytes: &[u8], stem: &str) -> Result<ImportDoc, String> {
         .filter(|c| !c.is_empty())
         .or_else(|| file.meta.text(part10::MEDIA_STORAGE_SOP_CLASS_UID))
         .unwrap_or_default();
+    if sop_class.starts_with(SR_SOP_CLASS_PREFIX) {
+        return sr::parse(ds, &sop_class, stem, slide);
+    }
     if sop_class != SOP_CLASS_UID {
         return Err(not_annotations(&sop_class));
     }

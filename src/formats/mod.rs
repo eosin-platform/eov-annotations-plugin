@@ -9,6 +9,7 @@
 //! | Aperio ImageScope XML | ✓ | ✓ |
 //! | Hamamatsu NDPA | ✓ (placed with the slide's NDPI offsets) | |
 //! | DICOM Microscopy Bulk Simple Annotations | ✓ (2D) | ✓ |
+//! | DICOM structured report (TID 1500 measurement report) | ✓ | ✓ (DICOM slides) |
 //! | CSV measurements | | ✓ |
 //!
 //! All coordinates are level-0 pixels of the slide, origin at the top-left
@@ -58,6 +59,10 @@ pub struct ImportDoc {
     pub skipped: BTreeMap<String, usize>,
     /// The slides of an archive (each a complete document).
     pub entries: Vec<ImportDoc>,
+    /// Why the file cannot be placed on the open slide (a structured report
+    /// in another slide's coordinates): the preview says so instead of
+    /// offering to import.
+    pub blocked: Option<String>,
 }
 
 impl ImportDoc {
@@ -221,8 +226,14 @@ pub struct SlideHint {
     pub dicom: Option<dicom::Reference>,
 }
 
-/// Reads any supported format, recognised by content.
-pub fn parse(bytes: &[u8], file_name: &str) -> Result<ImportDoc, String> {
+/// Reads any supported format, recognised by content. `slide` is the open
+/// slide's property map (OpenSlide's): a DICOM structured report's
+/// millimetres are placed in its pixels with it.
+pub fn parse(
+    bytes: &[u8],
+    file_name: &str,
+    slide: &eov_plugin_api::protocol::PropertyMap,
+) -> Result<ImportDoc, String> {
     let path = std::path::Path::new(file_name);
     // Names layers: data, in English like other default names.
     let stem = path
@@ -230,7 +241,7 @@ pub fn parse(bytes: &[u8], file_name: &str) -> Result<ImportDoc, String> {
         .map(|s| s.to_string_lossy().into_owned())
         .unwrap_or_else(|| "Imported".to_string());
     if dicom::part10::is_part10(bytes) {
-        return dicom::parse(bytes, &stem);
+        return dicom::parse_for(bytes, &stem, slide);
     }
     let text = std::str::from_utf8(bytes).map_err(|_| {
         if path
@@ -260,7 +271,7 @@ pub fn parse(bytes: &[u8], file_name: &str) -> Result<ImportDoc, String> {
         }
         Some('<') => xml::parse(text, &stem),
         _ => Err(tr!(
-            "Unsupported file: expected GeoJSON, eov JSON, ASAP XML, ImageScope XML, NDPA or DICOM bulk annotations."
+            "Unsupported file: expected GeoJSON, eov JSON, ASAP XML, ImageScope XML, NDPA, DICOM bulk annotations or a DICOM structured report."
         )),
     }
 }
@@ -399,23 +410,24 @@ mod tests {
 
     #[test]
     fn unknown_content_is_rejected_with_a_message() {
+        let none = eov_plugin_api::protocol::PropertyMap::new();
         assert!(
-            parse(b"hello", "x.txt")
+            parse(b"hello", "x.txt", &none)
                 .unwrap_err()
                 .contains("Unsupported")
         );
         assert!(
-            parse(&[0xff, 0xfe, 0x00], "x.bin")
+            parse(&[0xff, 0xfe, 0x00], "x.bin", &none)
                 .unwrap_err()
                 .contains("UTF-8")
         );
         assert!(
-            parse(b"{\"a\": 1}", "x.json")
+            parse(b"{\"a\": 1}", "x.json", &none)
                 .unwrap_err()
                 .contains("neither")
         );
         assert!(
-            parse(b"{oops", "x.json")
+            parse(b"{oops", "x.json", &none)
                 .unwrap_err()
                 .contains("not valid JSON")
         );
