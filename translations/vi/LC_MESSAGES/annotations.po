@@ -21,18 +21,20 @@ msgstr "Chú thích"
 msgctxt "plugin.toml"
 msgid ""
 "Point, region, line and text annotations with reusable classes, cell "
-"counting, HPF fields and measurements; GeoJSON (QuPath) import and export, "
-"ASAP and Aperio ImageScope XML import."
+"counting, HPF fields and measurements; imports and exports GeoJSON (QuPath), "
+"ASAP and Aperio ImageScope XML and DICOM annotations (bulk annotations and "
+"structured reports), and imports Hamamatsu NDPA."
 msgstr ""
 "Chú thích dạng điểm, vùng, đường và văn bản với các loại dùng lại được, đếm "
-"tế bào, vi trường HPF và số đo; nhập và xuất GeoJSON (QuPath), nhập XML của "
-"ASAP và Aperio ImageScope."
+"tế bào, vi trường HPF và số đo; nhập và xuất GeoJSON (QuPath), XML của ASAP "
+"và Aperio ImageScope cùng chú thích DICOM (chú thích hàng loạt và báo cáo có "
+"cấu trúc), nhập Hamamatsu NDPA."
 
 #: src/actions.rs:23
 msgid "The annotations of this slide are still loading; try again in a moment."
 msgstr "Chú thích của tiêu bản này vẫn đang tải; hãy thử lại sau giây lát."
 
-#: src/actions.rs:27 src/sidebar.rs:1390 src/sidebar.rs:1474
+#: src/actions.rs:27 src/sidebar.rs:1393 src/sidebar.rs:1477
 msgid "That layer no longer exists."
 msgstr "Lớp đó không còn tồn tại."
 
@@ -40,11 +42,11 @@ msgstr "Lớp đó không còn tồn tại."
 msgid "That annotation no longer exists."
 msgstr "Chú thích đó không còn tồn tại."
 
-#: src/actions.rs:35 src/sidebar.rs:1605
+#: src/actions.rs:35 src/sidebar.rs:1608
 msgid "That class no longer exists."
 msgstr "Loại đó không còn tồn tại."
 
-#: src/actions.rs:39 src/transfer.rs:648 src/transfer.rs:658
+#: src/actions.rs:39 src/transfer.rs:655 src/transfer.rs:665
 msgid "Layer \"{}\" is locked."
 msgstr "Lớp “{}” đang bị khóa."
 
@@ -80,7 +82,7 @@ msgstr ""
 msgid "Count cell"
 msgstr "Đếm tế bào"
 
-#: src/actions.rs:218 src/lib.rs:613
+#: src/actions.rs:218 src/lib.rs:614
 msgid "Add point"
 msgstr "Thêm điểm"
 
@@ -301,7 +303,7 @@ msgstr "Đặt phím tắt cho loại"
 msgid "Change class colour"
 msgstr "Đổi màu loại"
 
-#: src/actions.rs:1190 src/sidebar.rs:1358
+#: src/actions.rs:1190 src/sidebar.rs:1361
 msgid "\"{}\" is not a colour."
 msgstr "“{}” không phải là màu."
 
@@ -313,7 +315,7 @@ msgstr "Xóa loại"
 msgid "Delete class \"{}\""
 msgstr "Xóa loại “{}”"
 
-#: src/actions.rs:1243 src/lib.rs:96 src/overlay.rs:164 src/sidebar.rs:151
+#: src/actions.rs:1243 src/lib.rs:97 src/overlay.rs:164 src/sidebar.rs:151
 #: src/sidebar.rs:384
 msgid "Unclassified"
 msgstr "Chưa phân loại"
@@ -617,7 +619,7 @@ msgstr[0] ""
 #. Translators: a number of annotations on its own, in two texts: {annotations} in
 #. "Upgraded the annotation database from the pre-1.0 format: {slides}, {annotations}, …"
 #. and {ours} in "This slide's visible layers ({ours}) against the {n} annotations in {name}, …".
-#: src/db/mod.rs:153 src/state.rs:516
+#: src/db/mod.rs:153 src/state.rs:518
 msgid "{n} annotation"
 msgid_plural "{n} annotations"
 msgstr[0] "{n} chú thích"
@@ -642,23 +644,23 @@ msgstr "không thể đọc {file}: {error}"
 msgid "{file} is {size} MB; imports are limited to {limit} MB"
 msgstr "{file} có dung lượng {size} MB; chỉ có thể nhập tệp tối đa {limit} MB"
 
-#: src/formats/dicom/mod.rs:605
+#: src/formats/dicom/mod.rs:640
 msgid "There are too many coordinates for one DICOM annotation group."
 msgstr "Có quá nhiều tọa độ cho một nhóm chú thích DICOM."
 
-#: src/formats/dicom/mod.rs:674
+#: src/formats/dicom/mod.rs:709
 msgid "There are too many annotation groups."
 msgstr "Có quá nhiều nhóm chú thích."
 
-#: src/formats/dicom/mod.rs:695
+#: src/formats/dicom/mod.rs:730
 msgid "There are too many annotations in one group."
 msgstr "Có quá nhiều chú thích trong một nhóm."
 
-#: src/formats/dicom/mod.rs:736
+#: src/formats/dicom/mod.rs:771 src/formats/dicom/sr/mod.rs:536
 msgid "The slide has no annotations to export."
 msgstr "Tiêu bản không có chú thích nào để xuất."
 
-#: src/formats/dicom/mod.rs:872
+#: src/formats/dicom/mod.rs:907 src/formats/dicom/sr/mod.rs:896
 msgid ""
 "It refers to this slide's DICOM image (series {}) and joins its study; the "
 "patient and study attributes are the slide's."
@@ -666,7 +668,7 @@ msgstr ""
 "Tệp tham chiếu đến ảnh DICOM của tiêu bản này (chuỗi {}) và thuộc cùng study "
 "DICOM với ảnh đó; các thuộc tính người bệnh và study lấy theo tiêu bản."
 
-#: src/formats/dicom/mod.rs:876
+#: src/formats/dicom/mod.rs:911
 msgid ""
 "This slide is not a DICOM image, so the file refers to no image: it is a "
 "study of its own with empty patient attributes, and DICOM viewers cannot "
@@ -679,38 +681,38 @@ msgstr ""
 #. Translators: an item of the list in "DICOM bulk annotations cannot
 #. hold {}: …"; {regions} is "in 1 region" or "in 2 regions"; "drawn
 #. without it/them": other viewers draw these regions without their holes.
-#: src/formats/dicom/mod.rs:886
+#: src/formats/dicom/mod.rs:921 src/formats/dicom/sr/mod.rs:905
 msgid "{n} hole {regions} (drawn without it)"
 msgid_plural "{n} holes {regions} (drawn without them)"
 msgstr[0] "{n} lỗ {regions} (vùng được vẽ không kèm lỗ)"
 
 #. Translators: in "{n} holes {regions} (drawn without them)".
-#: src/formats/dicom/mod.rs:890
+#: src/formats/dicom/mod.rs:925 src/formats/dicom/sr/mod.rs:909
 msgid "in {n} region"
 msgid_plural "in {n} regions"
 msgstr[0] "trong {n} vùng"
 
 #. Translators: an item of the list in "DICOM bulk annotations cannot hold {}: …".
-#: src/formats/dicom/mod.rs:897
+#: src/formats/dicom/mod.rs:932
 msgid "the text of {n} text label (written as points)"
 msgid_plural "the text of {n} text labels (written as points)"
 msgstr[0] "nội dung của {n} nhãn văn bản (được ghi thành điểm)"
 
 #. Translators: an item of the list in "DICOM bulk annotations cannot hold {}: …".
-#: src/formats/dicom/mod.rs:904
+#: src/formats/dicom/mod.rs:939
 msgid "the heads of {n} arrow (written as lines)"
 msgid_plural "the heads of {n} arrows (written as lines)"
 msgstr[0] "đầu của {n} mũi tên (được ghi thành đường)"
 
 #. Translators: an item of the list in "DICOM bulk annotations cannot hold {}: …".
-#: src/formats/dicom/mod.rs:911
+#: src/formats/dicom/mod.rs:946
 msgid "the names, descriptions and statuses of {n} annotation"
 msgid_plural "the names, descriptions and statuses of {n} annotations"
 msgstr[0] "tên, mô tả và trạng thái của {n} chú thích"
 
 #. Translators: {} lists what is lost, such as "the heads of 2 arrows (written
 #. as lines) and the text of 1 text label (written as points)".
-#: src/formats/dicom/mod.rs:919
+#: src/formats/dicom/mod.rs:954
 msgid ""
 "DICOM bulk annotations cannot hold {}: other viewers do not see them, but "
 "eov reads them back from its private attributes."
@@ -719,7 +721,7 @@ msgstr ""
 "những thông tin này, nhưng eov đọc lại chúng từ các thuộc tính riêng của "
 "mình."
 
-#: src/formats/dicom/mod.rs:924
+#: src/formats/dicom/mod.rs:959
 msgid ""
 "Each layer, class and kind of shape is a group labelled with its class (or "
 "its layer). Authors, comments, properties and times are not exported (eov "
@@ -729,7 +731,7 @@ msgstr ""
 "lớp) của nó. Tác giả, nhận xét, thuộc tính và thời gian không được xuất (eov "
 "JSON giữ lại tất cả)."
 
-#: src/formats/dicom/mod.rs:928
+#: src/formats/dicom/mod.rs:963 src/formats/dicom/sr/mod.rs:948
 msgid ""
 "{n} annotation with too few points or unusable coordinates was left out."
 msgid_plural ""
@@ -738,16 +740,20 @@ msgstr[0] ""
 "Đã bỏ qua {n} chú thích có quá ít điểm hoặc có tọa độ không dùng được."
 
 #. Translators: the end of a list, "a, b and c": {first} is "a, b".
-#: src/formats/dicom/mod.rs:943
+#: src/formats/dicom/mod.rs:978
 msgid "{first} and {last}"
 msgstr "{first} và {last}"
 
 #. Translators: between the items of a list ("a, b and c").
-#: src/formats/dicom/mod.rs:946
+#: src/formats/dicom/mod.rs:981
 msgid ", "
 msgstr ", "
 
-#: src/formats/dicom/mod.rs:978
+#: src/formats/dicom/mod.rs:1021
+msgid "Made for this slide (its DICOM frame of reference)."
+msgstr "Được tạo cho tiêu bản này (hệ quy chiếu DICOM của tiêu bản)."
+
+#: src/formats/dicom/mod.rs:1029
 msgid ""
 "Made for a DICOM slide; this one is not a DICOM image, so whether the "
 "annotations belong to it cannot be checked. Coordinates are taken as level-0 "
@@ -757,15 +763,15 @@ msgstr ""
 "không thể kiểm tra chú thích có thuộc về nó hay không. Tọa độ được hiểu là "
 "điểm ảnh mức 0 của tiêu bản này."
 
-#: src/formats/dicom/mod.rs:987
+#: src/formats/dicom/mod.rs:1038
 msgid "Made for this slide (its DICOM image)."
 msgstr "Được tạo cho tiêu bản này (ảnh DICOM của tiêu bản)."
 
-#: src/formats/dicom/mod.rs:994
+#: src/formats/dicom/mod.rs:1045
 msgid "Made for this slide (its DICOM series)."
 msgstr "Được tạo cho tiêu bản này (chuỗi DICOM của tiêu bản)."
 
-#: src/formats/dicom/mod.rs:998
+#: src/formats/dicom/mod.rs:1049
 msgid ""
 "Made for another image of this slide's DICOM series (another resolution "
 "level?), whose pixels may not be level-0 pixels."
@@ -773,53 +779,45 @@ msgstr ""
 "Được tạo cho một ảnh khác trong chuỗi DICOM của tiêu bản này (một mức độ "
 "phân giải khác?), điểm ảnh của ảnh đó có thể không phải là điểm ảnh mức 0."
 
-#: src/formats/dicom/mod.rs:1005
+#: src/formats/dicom/mod.rs:1056
 msgid "Made for a different DICOM slide (it refers to other images)."
 msgstr ""
 "Được tạo cho một tiêu bản DICOM khác (tệp tham chiếu đến các ảnh khác)."
 
-#: src/formats/dicom/mod.rs:1014
+#: src/formats/dicom/mod.rs:1066
 msgid ""
 "This DICOM file is a slide image (VL Whole Slide Microscopy), not "
 "annotations: open it as a slide. Annotations are read from Microscopy Bulk "
-"Simple Annotations objects (modality ANN)."
+"Simple Annotations (modality ANN) and structured reports (modality SR)."
 msgstr ""
 "Tệp DICOM này là ảnh tiêu bản (VL Whole Slide Microscopy), không phải chú "
-"thích: hãy mở tệp như một tiêu bản. Chú thích được đọc từ các đối tượng "
-"Microscopy Bulk Simple Annotations (modality ANN)."
+"thích: hãy mở tệp như một tiêu bản. Chú thích được đọc từ Microscopy Bulk "
+"Simple Annotations (modality ANN) và báo cáo có cấu trúc (modality SR)."
 
-#: src/formats/dicom/mod.rs:1018
-msgid ""
-"This DICOM file is a structured report (SR). eov reads DICOM annotations "
-"from Microscopy Bulk Simple Annotations objects (modality ANN), not from "
-"structured reports."
-msgstr ""
-"Tệp DICOM này là một báo cáo có cấu trúc (SR). eov đọc chú thích DICOM từ "
-"các đối tượng Microscopy Bulk Simple Annotations (modality ANN), không đọc "
-"từ báo cáo có cấu trúc."
-
-#: src/formats/dicom/mod.rs:1021
+#: src/formats/dicom/mod.rs:1069
 msgid "This DICOM file does not say what it holds (it has no SOP Class UID)."
 msgstr "Tệp DICOM này không cho biết nó chứa gì (không có SOP Class UID)."
 
-#: src/formats/dicom/mod.rs:1024
+#: src/formats/dicom/mod.rs:1072
 msgid ""
 "This DICOM file is not an annotation object (SOP class {}); eov reads "
-"Microscopy Bulk Simple Annotations (modality ANN)."
+"Microscopy Bulk Simple Annotations (modality ANN) and structured reports "
+"(modality SR)."
 msgstr ""
 "Tệp DICOM này không phải là đối tượng chú thích (SOP class {}); eov đọc "
-"Microscopy Bulk Simple Annotations (modality ANN)."
+"Microscopy Bulk Simple Annotations (modality ANN) và báo cáo có cấu trúc "
+"(modality SR)."
 
-#: src/formats/dicom/mod.rs:1047
+#: src/formats/dicom/mod.rs:1095
 msgid "eov's private description of the slide is unreadable and was ignored."
 msgstr "Không đọc được phần mô tả tiêu bản riêng của eov nên đã bỏ qua."
 
 #. Translators: {} says what is wrong with the file, in English.
-#: src/formats/dicom/mod.rs:1080
+#: src/formats/dicom/mod.rs:1142
 msgid "The DICOM file cannot be read: {}."
 msgstr "Không thể đọc tệp DICOM: {}."
 
-#: src/formats/dicom/mod.rs:1099
+#: src/formats/dicom/mod.rs:1164
 msgid ""
 "This file holds 3D annotations: their coordinates are millimetres in the "
 "slide's frame of reference (DICOM SCOORD3D), and eov places annotations by "
@@ -829,14 +827,14 @@ msgstr ""
 "chiếu của tiêu bản (DICOM SCOORD3D), còn eov đặt chú thích theo điểm ảnh mức "
 "0. Chỉ có thể nhập chú thích 2D (theo điểm ảnh)."
 
-#: src/formats/dicom/mod.rs:1104
+#: src/formats/dicom/mod.rs:1169
 msgid ""
 "The file does not say whether its coordinates are 2D or 3D (Annotation "
 "Coordinate Type is missing)."
 msgstr ""
 "Tệp không cho biết tọa độ là 2D hay 3D (thiếu Annotation Coordinate Type)."
 
-#: src/formats/dicom/mod.rs:1109
+#: src/formats/dicom/mod.rs:1174
 msgid ""
 "The file's coordinates are of an unknown type (\"{}\"); 2D annotations can "
 "be imported."
@@ -844,7 +842,7 @@ msgstr ""
 "Tọa độ của tệp thuộc loại không xác định (“{}”); chỉ có thể nhập chú thích "
 "2D."
 
-#: src/formats/dicom/mod.rs:1126
+#: src/formats/dicom/mod.rs:1191
 msgid ""
 "The annotations' pixel coordinates are relative to single frames (tiles) of "
 "the image (Pixel Origin Interpretation FRAME), which eov cannot place; "
@@ -854,7 +852,7 @@ msgstr ""
 "ảnh (Pixel Origin Interpretation FRAME), eov không thể định vị theo cách "
 "này; có thể nhập tọa độ tính theo toàn bộ ảnh (VOLUME)."
 
-#: src/formats/dicom/mod.rs:1130
+#: src/formats/dicom/mod.rs:1195 src/formats/dicom/sr/mod.rs:1783
 msgid ""
 "Unknown pixel origin interpretation \"{}\"; coordinates are taken relative "
 "to the whole image."
@@ -862,11 +860,11 @@ msgstr ""
 "Giá trị Pixel Origin Interpretation không xác định (“{}”); tọa độ được hiểu "
 "là tính theo toàn bộ ảnh."
 
-#: src/formats/dicom/mod.rs:1136
+#: src/formats/dicom/mod.rs:1201
 msgid "The DICOM file has no annotation groups."
 msgstr "Tệp DICOM không có nhóm chú thích nào."
 
-#: src/formats/dicom/mod.rs:1146
+#: src/formats/dicom/mod.rs:1211 src/formats/dicom/sr/mod.rs:1794
 msgid ""
 "{n} rectangle or ellipse not aligned with the image axes became a polygon."
 msgid_plural ""
@@ -875,20 +873,20 @@ msgstr[0] ""
 "{n} hình chữ nhật hoặc hình elip lệch so với các trục của ảnh đã được chuyển "
 "thành đa giác."
 
-#: src/formats/dicom/mod.rs:1178
+#: src/formats/dicom/mod.rs:1243
 msgid "annotation group with lines or polygons without a point index list"
 msgstr ""
 "nhóm chú thích có đường hoặc đa giác nhưng không có danh sách chỉ số điểm"
 
-#: src/formats/dicom/mod.rs:1182
+#: src/formats/dicom/mod.rs:1247
 msgid "annotation group with an unreadable point index list"
 msgstr "nhóm chú thích có danh sách chỉ số điểm không đọc được"
 
-#: src/formats/dicom/mod.rs:1197
+#: src/formats/dicom/mod.rs:1262
 msgid "annotation group with lines or polygons with an empty point index list"
 msgstr "nhóm chú thích có đường hoặc đa giác với danh sách chỉ số điểm trống"
 
-#: src/formats/dicom/mod.rs:1211
+#: src/formats/dicom/mod.rs:1276
 msgid ""
 "The point index list of \"{}\" counts points rather than coordinate values; "
 "it was read that way."
@@ -896,50 +894,50 @@ msgstr ""
 "Danh sách chỉ số điểm của “{}” đếm theo điểm thay vì theo giá trị tọa độ; "
 "danh sách đã được đọc theo cách đó."
 
-#: src/formats/dicom/mod.rs:1217
+#: src/formats/dicom/mod.rs:1282
 msgid ""
 "annotation group with a point index list that does not fit its coordinates"
 msgstr "nhóm chú thích có danh sách chỉ số điểm không khớp với tọa độ"
 
 #. Translators: a reason why a measurement of an imported file was skipped.
-#: src/formats/dicom/mod.rs:1333
+#: src/formats/dicom/mod.rs:1398
 msgid "measurement without values"
 msgstr "số đo không có giá trị"
 
-#: src/formats/dicom/mod.rs:1340
+#: src/formats/dicom/mod.rs:1405
 msgid "measurement with unreadable values"
 msgstr "số đo có giá trị không đọc được"
 
-#: src/formats/dicom/mod.rs:1352
+#: src/formats/dicom/mod.rs:1417
 msgid "measurement that does not match its annotations"
 msgstr "số đo không khớp với các chú thích của nó"
 
 #. Translators: a reason why a group of an imported file was skipped.
-#: src/formats/dicom/mod.rs:1398
+#: src/formats/dicom/mod.rs:1463
 msgid "annotation group without coordinates"
 msgstr "nhóm chú thích không có tọa độ"
 
-#: src/formats/dicom/mod.rs:1402
+#: src/formats/dicom/mod.rs:1467
 msgid "annotation group with unreadable coordinates"
 msgstr "nhóm chú thích có tọa độ không đọc được"
 
-#: src/formats/dicom/mod.rs:1408
+#: src/formats/dicom/mod.rs:1473
 msgid "annotation group whose coordinates are not (column, row) pairs"
 msgstr "nhóm chú thích có tọa độ không phải là các cặp (cột; hàng)"
 
-#: src/formats/dicom/mod.rs:1426
+#: src/formats/dicom/mod.rs:1491
 msgid "rectangles or ellipses without four points each"
 msgstr "hình chữ nhật hoặc hình elip không có đủ bốn điểm"
 
-#: src/formats/dicom/mod.rs:1439
+#: src/formats/dicom/mod.rs:1504
 msgid "annotation group without a graphic type"
 msgstr "nhóm chú thích không có kiểu đồ họa"
 
-#: src/formats/dicom/mod.rs:1443
+#: src/formats/dicom/mod.rs:1508
 msgid "annotation group of graphic type {}"
 msgstr "nhóm chú thích có kiểu đồ họa {}"
 
-#: src/formats/dicom/mod.rs:1451
+#: src/formats/dicom/mod.rs:1516
 msgid ""
 "\"{name}\" says it has {n} annotation, but its coordinates hold {held}; the "
 "coordinates were read."
@@ -950,7 +948,7 @@ msgstr[0] ""
 "“{name}” ghi là có {n} chú thích nhưng tọa độ chứa {held}; đã đọc theo tọa "
 "độ."
 
-#: src/formats/dicom/mod.rs:1463
+#: src/formats/dicom/mod.rs:1528
 msgid ""
 "eov's private attributes of \"{}\" are unreadable; the group was read from "
 "its DICOM attributes alone."
@@ -958,13 +956,211 @@ msgstr ""
 "Không đọc được các thuộc tính riêng của eov trong “{}”; nhóm đã được đọc chỉ "
 "từ các thuộc tính DICOM."
 
-#: src/formats/dicom/mod.rs:1529
+#: src/formats/dicom/mod.rs:1594 src/formats/dicom/sr/mod.rs:1412
 msgid "annotations beyond the limit of {} per file"
 msgstr "chú thích vượt quá giới hạn {} chú thích mỗi tệp"
 
-#: src/formats/dicom/mod.rs:1537
+#: src/formats/dicom/mod.rs:1602 src/formats/dicom/sr/mod.rs:1124
+#: src/formats/dicom/sr/mod.rs:1355
 msgid "annotation with non-finite coordinates"
 msgstr "chú thích có tọa độ không hữu hạn"
+
+#: src/formats/dicom/sr/mod.rs:346
+msgid ""
+"A DICOM structured report places annotations in the slide coordinates "
+"(millimetres) of a DICOM slide, and this slide is not a DICOM image. Export "
+"DICOM bulk annotations or eov JSON instead."
+msgstr ""
+"Báo cáo có cấu trúc DICOM đặt chú thích theo tọa độ lam kính (milimet) của "
+"một tiêu bản DICOM, nhưng tiêu bản này không phải là ảnh DICOM. Hãy xuất chú "
+"thích hàng loạt DICOM hoặc eov JSON thay thế."
+
+#. Translators: {} is the name of a DICOM attribute, in English
+#. ("Image Orientation (Slide)").
+#: src/formats/dicom/sr/mod.rs:351
+msgid ""
+"A DICOM structured report places annotations in the slide coordinates "
+"(millimetres) of a DICOM slide, and this slide does not give a usable {}. "
+"Export DICOM bulk annotations instead."
+msgstr ""
+"Báo cáo có cấu trúc DICOM đặt chú thích theo tọa độ lam kính (milimet) của "
+"một tiêu bản DICOM, nhưng tiêu bản này không cung cấp {} dùng được. Hãy xuất "
+"chú thích hàng loạt DICOM thay thế."
+
+#: src/formats/dicom/sr/mod.rs:650
+msgid ""
+"None of the slide's annotations can be a region of a DICOM structured report "
+"(lines and arrows cannot). Export DICOM bulk annotations instead."
+msgstr ""
+"Không chú thích nào của tiêu bản có thể là vùng của báo cáo có cấu trúc "
+"DICOM (đường và mũi tên thì không thể). Hãy xuất chú thích hàng loạt DICOM "
+"thay thế."
+
+#: src/formats/dicom/sr/mod.rs:778
+msgid ""
+"There are too many annotations for one DICOM structured report, which holds "
+"a measurement group for each. Export DICOM bulk annotations instead."
+msgstr ""
+"Có quá nhiều chú thích cho một báo cáo có cấu trúc DICOM, vốn chứa một nhóm "
+"đo lường cho mỗi chú thích. Hãy xuất chú thích hàng loạt DICOM thay thế."
+
+#. Translators: an item of the list in "A DICOM structured report cannot
+#. hold {}: …" (lines and arrows are annotations drawn on the slide).
+#: src/formats/dicom/sr/mod.rs:917
+msgid "{n} line or arrow"
+msgid_plural "{n} lines and arrows"
+msgstr[0] "{n} đường hoặc mũi tên"
+
+#. Translators: an item of the list in "A DICOM structured report cannot
+#. hold {}: …"; statuses are review statuses (draft, verified, rejected).
+#: src/formats/dicom/sr/mod.rs:924
+msgid "the descriptions and statuses of {n} annotation"
+msgid_plural "the descriptions and statuses of {n} annotations"
+msgstr[0] "mô tả và trạng thái của {n} chú thích"
+
+#. Translators: {} lists what is lost, such as "2 holes in 1 region (drawn
+#. without them) and 1 line or arrow".
+#: src/formats/dicom/sr/mod.rs:932
+msgid ""
+"A DICOM structured report cannot hold {}: other viewers do not see them, but "
+"eov reads them back from its private attributes."
+msgstr ""
+"Báo cáo có cấu trúc DICOM không thể chứa {}: các trình xem khác không thấy "
+"những thông tin này, nhưng eov đọc lại chúng từ các thuộc tính riêng của "
+"mình."
+
+#. Translators: "measurement group", "tracking identifier" and "finding" are
+#. the names DICOM gives these parts of a structured report.
+#: src/formats/dicom/sr/mod.rs:939
+msgid ""
+"Each annotation is a measurement group in the slide's coordinates, with its "
+"name as tracking identifier and its class as finding. Authors, comments, "
+"properties and times are not exported (eov JSON keeps everything)."
+msgstr ""
+"Mỗi chú thích là một nhóm đo lường theo tọa độ lam kính, với tên làm mã định "
+"danh theo dõi và loại làm phát hiện. Tác giả, nhận xét, thuộc tính và thời "
+"gian không được xuất (eov JSON giữ lại tất cả)."
+
+#: src/formats/dicom/sr/mod.rs:943
+msgid ""
+"The slide does not describe exactly one specimen, so the report is about the "
+"patient; viewers that show only reports about a specimen (such as Slim) do "
+"not show it."
+msgstr ""
+"Tiêu bản không mô tả đúng một mẫu bệnh phẩm, nên báo cáo nói về người bệnh; "
+"các trình xem chỉ hiển thị báo cáo về mẫu bệnh phẩm (như Slim) sẽ không hiển "
+"thị báo cáo này."
+
+#: src/formats/dicom/sr/mod.rs:1110 src/formats/dicom/sr/mod.rs:1169
+#: src/formats/dicom/sr/mod.rs:1299 src/formats/dicom/sr/mod.rs:1331
+#: src/formats/dicom/sr/mod.rs:1632
+msgid "annotation with unusable coordinates"
+msgstr "chú thích có tọa độ không dùng được"
+
+#. Translators: a reason why an annotation of an imported file was
+#. skipped; {} is a DICOM graphic type ("ELLIPSOID", "CIRCLE").
+#: src/formats/dicom/sr/mod.rs:1216
+msgid "annotation of graphic type {}"
+msgstr "chú thích có kiểu đồ họa {}"
+
+#. Translators: a reason why an annotation of an imported file was
+#. skipped: its coordinates are relative to one tile of the image.
+#: src/formats/dicom/sr/mod.rs:1283
+msgid "annotation relative to a single frame (tile) of the image"
+msgstr "chú thích theo một khung (ô ảnh) duy nhất của ảnh"
+
+#: src/formats/dicom/sr/mod.rs:1502
+msgid "measurement group without spatial coordinates"
+msgstr "nhóm đo lường không có tọa độ không gian"
+
+#: src/formats/dicom/sr/mod.rs:1666
+msgid ""
+"The structured report places its annotations in the slide coordinates "
+"(millimetres) of a DICOM slide, and this slide is not a DICOM image, so they "
+"cannot be placed on it."
+msgstr ""
+"Báo cáo có cấu trúc đặt chú thích theo tọa độ lam kính (milimet) của một "
+"tiêu bản DICOM, nhưng tiêu bản này không phải là ảnh DICOM, nên không thể "
+"đặt chúng lên đó."
+
+#. Translators: {} is the name of a DICOM attribute, in English
+#. ("Image Orientation (Slide)").
+#: src/formats/dicom/sr/mod.rs:1671
+msgid ""
+"The structured report places its annotations in slide coordinates "
+"(millimetres), and this slide does not give a usable {}, which is needed to "
+"convert them to pixels."
+msgstr ""
+"Báo cáo có cấu trúc đặt chú thích theo tọa độ lam kính (milimet), nhưng tiêu "
+"bản này không cung cấp {} dùng được, cần thiết để chuyển chúng thành điểm "
+"ảnh."
+
+#: src/formats/dicom/sr/mod.rs:1687
+msgid ""
+"This DICOM structured report is of a kind that holds no image annotations "
+"(SOP class {}). eov reads measurement reports in Enhanced, Comprehensive, "
+"Comprehensive 3D and Extensible SR."
+msgstr ""
+"Báo cáo có cấu trúc DICOM này thuộc loại không chứa chú thích ảnh (SOP class "
+"{}). eov đọc báo cáo đo lường dạng Enhanced, Comprehensive, Comprehensive 3D "
+"và Extensible SR."
+
+#: src/formats/dicom/sr/mod.rs:1695
+msgid ""
+"This structured report holds no measurement groups (it is not a TID 1500 "
+"measurement report), so it has no annotations eov can read."
+msgstr ""
+"Báo cáo có cấu trúc này không chứa nhóm đo lường nào (không phải báo cáo đo "
+"lường TID 1500), nên không có chú thích mà eov đọc được."
+
+#: src/formats/dicom/sr/mod.rs:1707
+msgid ""
+"eov's private attributes in this report are unreadable; it was read from its "
+"DICOM content alone."
+msgstr ""
+"Không đọc được các thuộc tính riêng của eov trong báo cáo này; báo cáo chỉ "
+"được đọc từ nội dung DICOM của nó."
+
+#: src/formats/dicom/sr/mod.rs:1749
+msgid ""
+"The structured report's measurement groups have no image regions (spatial "
+"coordinates), so there is nothing to draw."
+msgstr ""
+"Các nhóm đo lường của báo cáo có cấu trúc không có vùng ảnh (tọa độ không "
+"gian), nên không có gì để vẽ."
+
+#. Translators: a reason why an annotation of an imported file was
+#. skipped: its coordinates are millimetres on the glass slide.
+#: src/formats/dicom/sr/mod.rs:1763
+msgid ""
+"annotation in slide coordinates (millimetres), which cannot be placed on "
+"this slide"
+msgstr ""
+"chú thích theo tọa độ lam kính (milimet) không thể đặt lên tiêu bản này"
+
+#: src/formats/dicom/sr/mod.rs:1770
+msgid ""
+"The structured report's annotations are in the slide coordinates of another "
+"DICOM slide (another frame of reference), so they cannot be placed on this "
+"one."
+msgstr ""
+"Chú thích của báo cáo có cấu trúc nằm trong tọa độ lam kính của một tiêu bản "
+"DICOM khác (hệ quy chiếu khác), nên không thể đặt chúng lên tiêu bản này."
+
+#. Translators: a reason why an annotation of an imported file was skipped.
+#: src/formats/dicom/sr/mod.rs:1776
+msgid "annotation in the slide coordinates of another DICOM slide"
+msgstr "chú thích theo tọa độ lam kính của một tiêu bản DICOM khác"
+
+#: src/formats/dicom/sr/mod.rs:1789
+msgid ""
+"Some annotations drawn on a whole slide image do not say whether their pixel "
+"coordinates are relative to the whole image or to one frame (Pixel Origin "
+"Interpretation is missing); they were placed relative to the whole image."
+msgstr ""
+"Một số chú thích vẽ trên ảnh toàn bộ tiêu bản không cho biết tọa độ điểm ảnh "
+"của chúng tính theo toàn ảnh hay theo một khung (thiếu Pixel Origin "
+"Interpretation); chúng được đặt theo toàn ảnh."
 
 #: src/formats/eov.rs:209
 msgid ""
@@ -1074,11 +1270,11 @@ msgstr "thuộc tính vượt quá giới hạn {} thuộc tính mỗi chú thí
 msgid "The GeoJSON file contains no features."
 msgstr "Tệp GeoJSON không chứa đối tượng nào."
 
-#: src/formats/mod.rs:240
+#: src/formats/mod.rs:251
 msgid "This .dcm file is not a DICOM file (\"DICM\" is missing at byte 128)."
 msgstr "Tệp .dcm này không phải là tệp DICOM (thiếu “DICM” tại byte 128)."
 
-#: src/formats/mod.rs:242
+#: src/formats/mod.rs:253
 msgid ""
 "The file is not UTF-8 text or DICOM, so it is not a supported annotation "
 "file."
@@ -1086,23 +1282,23 @@ msgstr ""
 "Tệp không phải là văn bản UTF-8 hay DICOM nên không phải là tệp chú thích "
 "được hỗ trợ."
 
-#: src/formats/mod.rs:250
+#: src/formats/mod.rs:261
 msgid "The file is not valid JSON: {}"
 msgstr "Tệp không phải là JSON hợp lệ: {}"
 
-#: src/formats/mod.rs:257
+#: src/formats/mod.rs:268
 msgid "This JSON file is neither GeoJSON nor an eov annotation export."
 msgstr ""
 "Tệp JSON này không phải là GeoJSON và cũng không phải là bản xuất chú thích "
 "của eov."
 
-#: src/formats/mod.rs:263
+#: src/formats/mod.rs:274
 msgid ""
-"Unsupported file: expected GeoJSON, eov JSON, ASAP XML, ImageScope XML, NDPA "
-"or DICOM bulk annotations."
+"Unsupported file: expected GeoJSON, eov JSON, ASAP XML, ImageScope XML, "
+"NDPA, DICOM bulk annotations or a DICOM structured report."
 msgstr ""
 "Tệp không được hỗ trợ: cần tệp GeoJSON, eov JSON, ASAP XML, ImageScope XML, "
-"NDPA hoặc chú thích hàng loạt DICOM."
+"NDPA, chú thích hàng loạt DICOM hoặc báo cáo có cấu trúc DICOM."
 
 #: src/formats/ndpa.rs:62
 msgid ""
@@ -1247,32 +1443,32 @@ msgstr "Đa giác không bao quanh diện tích nào."
 msgid "The polygon is outside the slide."
 msgstr "Đa giác nằm ngoài tiêu bản."
 
-#: src/lib.rs:80 src/lib.rs:202
+#: src/lib.rs:81 src/lib.rs:203
 msgid "Annotations"
 msgstr "Chú thích"
 
-#: src/lib.rs:85
+#: src/lib.rs:86
 msgid "Show or hide annotations on this slide"
 msgstr "Hiện hoặc ẩn chú thích trên tiêu bản này"
 
-#: src/lib.rs:102
+#: src/lib.rs:103
 msgid "Counting {}"
 msgstr "Đang đếm {}"
 
-#: src/lib.rs:104
+#: src/lib.rs:105
 msgid "Counting {class}, Shift+click: {alternate}"
 msgstr "Đang đếm {class}, Shift+nhấp: {alternate}"
 
-#: src/lib.rs:109
+#: src/lib.rs:110
 msgid "Counting {class}, Alt+click: {immune}"
 msgstr "Đang đếm {class}, Alt+nhấp: {immune}"
 
-#: src/lib.rs:114
+#: src/lib.rs:115
 msgid "Counting {class}, Shift+click: {alternate}, Alt+click: {immune}"
 msgstr "Đang đếm {class}, Shift+nhấp: {alternate}, Alt+nhấp: {immune}"
 
 #. Translators: HPF is a high-power field.
-#: src/lib.rs:123
+#: src/lib.rs:124
 msgid ""
 "The dashed circle is one HPF: click to place a field, drag to pan, Esc to "
 "leave"
@@ -1280,85 +1476,85 @@ msgstr ""
 "Vòng tròn nét đứt là một HPF: nhấp để đặt vi trường, kéo để di chuyển khung "
 "nhìn, Esc để thoát"
 
-#: src/lib.rs:125
+#: src/lib.rs:126
 msgid "Click to select, drag to select several; drag handles to edit"
 msgstr "Nhấp để chọn, kéo để chọn nhiều; kéo các điểm điều khiển để chỉnh sửa"
 
-#: src/lib.rs:127
+#: src/lib.rs:128
 msgid "Drawing {}"
 msgstr "Đang vẽ {}"
 
 #. Translators: {} is the name of a file format ("GeoJSON").
-#: src/lib.rs:441
+#: src/lib.rs:442
 msgid "{} · cannot be placed on this slide"
 msgstr "{} · không thể đặt lên tiêu bản này"
 
 #. Translators: {format} is the name of a file format ("GeoJSON");
 #. {layers} is "in 1 layer" or "in 3 layers" (translated on its own).
-#: src/lib.rs:448
+#: src/lib.rs:449
 msgid "{format} · {n} annotation {layers}"
 msgid_plural "{format} · {n} annotations {layers}"
 msgstr[0] "{format} · {n} chú thích {layers}"
 
-#: src/lib.rs:455
+#: src/lib.rs:456
 msgid "{n} class"
 msgid_plural "{n} classes"
 msgstr[0] "{n} loại"
 
-#: src/lib.rs:465
+#: src/lib.rs:466
 msgid "Layers with the same name already exist: {}"
 msgstr "Đã có lớp cùng tên: {}"
 
-#: src/lib.rs:497 src/transfer.rs:373
+#: src/lib.rs:498 src/transfer.rs:373
 msgid "Import annotations"
 msgstr "Nhập chú thích"
 
-#: src/lib.rs:507
+#: src/lib.rs:508
 msgid "Cannot show the import dialog"
 msgstr "Không thể hiện hộp thoại nhập"
 
-#: src/lib.rs:641 src/sidebar.rs:1490
+#: src/lib.rs:642 src/sidebar.rs:1493
 msgid "Lock"
 msgstr "Khóa"
 
-#: src/lib.rs:643 src/sidebar.rs:1492
+#: src/lib.rs:644 src/sidebar.rs:1495
 msgid "Unlock"
 msgstr "Mở khóa"
 
-#: src/lib.rs:789
+#: src/lib.rs:790
 msgid "Could not save the annotation settings"
 msgstr "Không thể lưu cài đặt chú thích"
 
-#: src/lib.rs:1063
+#: src/lib.rs:1064
 msgid "Show in annotations panel"
 msgstr "Hiện trong bảng Chú thích"
 
-#: src/lib.rs:1064
+#: src/lib.rs:1065
 msgid "Copy measurements"
 msgstr "Sao chép số đo"
 
-#: src/lib.rs:1066
+#: src/lib.rs:1067
 msgid "Unlock annotation"
 msgstr "Mở khóa chú thích"
 
-#: src/lib.rs:1068
+#: src/lib.rs:1069
 msgid "Lock annotation"
 msgstr "Khóa chú thích"
 
-#: src/lib.rs:1077
+#: src/lib.rs:1078
 msgctxt "Context menu"
 msgid "Delete annotation"
 msgstr "Xóa chú thích"
 
-#: src/lib.rs:1083
+#: src/lib.rs:1084
 msgid "Add point here"
 msgstr "Thêm điểm tại đây"
 
-#: src/lib.rs:1084
+#: src/lib.rs:1085
 msgid "Place HPF field here"
 msgstr "Đặt vi trường HPF tại đây"
 
-#: src/lib.rs:1085
+#: src/lib.rs:1086
 msgid "Annotations panel"
 msgstr "Bảng Chú thích"
 
@@ -1398,19 +1594,19 @@ msgstr "Không có kích thước điểm ảnh: giá trị tính bằng điểm
 msgid "One pixel axis missing; assumed square pixels"
 msgstr "Thiếu kích thước điểm ảnh theo một trục; giả định điểm ảnh hình vuông"
 
-#: src/model.rs:49 ui/annotations-sidebar.slint:515
+#: src/model.rs:49 ui/annotations-sidebar.slint:517
 msgctxt "Review status"
 msgid "Draft"
 msgstr "Nháp"
 
 #: src/model.rs:50 ui/annotations-sidebar.slint:284
-#: ui/annotations-sidebar.slint:515
+#: ui/annotations-sidebar.slint:517
 msgctxt "Review status"
 msgid "Verified"
 msgstr "Đã xác minh"
 
 #: src/model.rs:51 ui/annotations-sidebar.slint:284
-#: ui/annotations-sidebar.slint:515
+#: ui/annotations-sidebar.slint:517
 msgctxt "Review status"
 msgid "Rejected"
 msgstr "Bị từ chối"
@@ -1765,67 +1961,67 @@ msgstr "Không thể yêu cầu xác nhận"
 msgid "Open a slide first."
 msgstr "Hãy mở một tiêu bản trước."
 
-#: src/sidebar.rs:1213
+#: src/sidebar.rs:1216
 msgid "Compare with another reader's file first."
 msgstr "Hãy so sánh với tệp của người đọc khác trước."
 
-#: src/sidebar.rs:1219
+#: src/sidebar.rs:1222
 msgid "Export all annotations"
 msgstr "Xuất tất cả chú thích"
 
-#: src/sidebar.rs:1222
+#: src/sidebar.rs:1225
 msgid "eov annotation archive"
 msgstr "Tệp lưu trữ chú thích eov"
 
-#: src/sidebar.rs:1229
+#: src/sidebar.rs:1232
 msgid "Back up the annotation database"
 msgstr "Sao lưu cơ sở dữ liệu chú thích"
 
-#: src/sidebar.rs:1232 src/sidebar.rs:1242
+#: src/sidebar.rs:1235 src/sidebar.rs:1245
 msgid "SQLite database"
 msgstr "Cơ sở dữ liệu SQLite"
 
-#: src/sidebar.rs:1239
+#: src/sidebar.rs:1242
 msgid ""
 "Merge an annotation database (a backup, or annotations.db of eov before 1.0)"
 msgstr ""
 "Hợp nhất một cơ sở dữ liệu chú thích (bản sao lưu, hoặc annotations.db của "
 "eov trước phiên bản 1.0)"
 
-#: src/sidebar.rs:1308
+#: src/sidebar.rs:1311
 msgid "Show or hide layer"
 msgstr "Hiện hoặc ẩn lớp"
 
-#: src/sidebar.rs:1322
+#: src/sidebar.rs:1325
 msgid "Layer opacity"
 msgstr "Độ mờ đục của lớp"
 
-#: src/sidebar.rs:1337
+#: src/sidebar.rs:1340
 msgid "Lock layer"
 msgstr "Khóa lớp"
 
-#: src/sidebar.rs:1339
+#: src/sidebar.rs:1342
 msgid "Unlock layer"
 msgstr "Mở khóa lớp"
 
-#: src/sidebar.rs:1354
+#: src/sidebar.rs:1357
 msgid "Change layer colour"
 msgstr "Đổi màu lớp"
 
-#: src/sidebar.rs:1370
+#: src/sidebar.rs:1373
 msgid "Edit layer notes"
 msgstr "Chỉnh sửa ghi chú của lớp"
 
-#: src/sidebar.rs:1387
+#: src/sidebar.rs:1390
 msgid "The slide is still loading."
 msgstr "Tiêu bản vẫn đang tải."
 
-#: src/sidebar.rs:1396
+#: src/sidebar.rs:1399
 msgctxt "Dialog title"
 msgid "Delete layer"
 msgstr "Xóa lớp"
 
-#: src/sidebar.rs:1398
+#: src/sidebar.rs:1401
 msgid ""
 "Delete layer \"{name}\" and its {n} annotation? You can undo this with "
 "Ctrl+Z (⌘Z)."
@@ -1836,69 +2032,69 @@ msgstr[0] ""
 "Xóa lớp “{name}” và {n} chú thích trong lớp? Bạn có thể hoàn tác bằng Ctrl+Z "
 "(⌘Z)."
 
-#: src/sidebar.rs:1403 src/sidebar.rs:1620
+#: src/sidebar.rs:1406 src/sidebar.rs:1623
 msgid "Delete"
 msgstr "Xóa"
 
-#: src/sidebar.rs:1404 src/sidebar.rs:1621 src/sidebar.rs:1679
-#: src/sidebar.rs:1772
+#: src/sidebar.rs:1407 src/sidebar.rs:1624 src/sidebar.rs:1682
+#: src/sidebar.rs:1775
 msgid "Cancel"
 msgstr "Hủy"
 
-#: src/sidebar.rs:1420
+#: src/sidebar.rs:1423
 msgid "Rename annotation"
 msgstr "Đổi tên chú thích"
 
-#: src/sidebar.rs:1432
+#: src/sidebar.rs:1435
 msgid "Edit description"
 msgstr "Chỉnh sửa mô tả"
 
-#: src/sidebar.rs:1444
+#: src/sidebar.rs:1447
 msgid "Set class"
 msgstr "Đặt loại"
 
-#: src/sidebar.rs:1458
+#: src/sidebar.rs:1461
 msgid "Mark draft"
 msgstr "Đánh dấu là nháp"
 
-#: src/sidebar.rs:1459
+#: src/sidebar.rs:1462
 msgid "Mark verified"
 msgstr "Đánh dấu là đã xác minh"
 
-#: src/sidebar.rs:1460
+#: src/sidebar.rs:1463
 msgid "Mark rejected"
 msgstr "Đánh dấu là bị từ chối"
 
-#: src/sidebar.rs:1476
+#: src/sidebar.rs:1479
 msgid "Move to layer"
 msgstr "Chuyển sang lớp"
 
-#: src/sidebar.rs:1529
+#: src/sidebar.rs:1532
 msgid "Edit properties"
 msgstr "Chỉnh sửa thuộc tính"
 
-#: src/sidebar.rs:1553
+#: src/sidebar.rs:1556
 msgid "Select one annotation to comment on."
 msgstr "Hãy chọn một chú thích để nhận xét."
 
-#: src/sidebar.rs:1566
+#: src/sidebar.rs:1569
 msgid "Measurements copied."
 msgstr "Đã sao chép số đo."
 
-#: src/sidebar.rs:1578
+#: src/sidebar.rs:1581
 msgid "Show or hide class"
 msgstr "Hiện hoặc ẩn loại"
 
-#: src/sidebar.rs:1591
+#: src/sidebar.rs:1594
 msgid "Class opacity"
 msgstr "Độ mờ đục của loại"
 
-#: src/sidebar.rs:1611
+#: src/sidebar.rs:1614
 msgctxt "Dialog title"
 msgid "Delete class"
 msgstr "Xóa loại"
 
-#: src/sidebar.rs:1613
+#: src/sidebar.rs:1616
 msgid ""
 "Delete class \"{name}\"? {n} annotation on open slides uses it; it will show "
 "as unclassified. You can undo this."
@@ -1909,14 +2105,14 @@ msgstr[0] ""
 "Xóa loại “{name}”? {n} chú thích trên các tiêu bản đang mở dùng loại này và "
 "sẽ hiển thị là chưa phân loại. Bạn có thể hoàn tác thao tác này."
 
-#: src/sidebar.rs:1668
+#: src/sidebar.rs:1671
 msgctxt "Dialog title"
 msgid "Clear counts"
 msgstr "Xóa hết điểm đếm"
 
 #. Translators: the question of the "Clear counts" dialog, whose
 #. button is "Clear": use the same verb.
-#: src/sidebar.rs:1672
+#: src/sidebar.rs:1675
 msgid "Clear the {n} count point of this slide? You can undo this."
 msgid_plural "Clear all {n} count points of this slide? You can undo this."
 msgstr[0] ""
@@ -1924,35 +2120,35 @@ msgstr[0] ""
 
 #. Translators: the button that removes the count points, in the
 #. "Clear counts" dialog.
-#: src/sidebar.rs:1678
+#: src/sidebar.rs:1681
 msgid "Clear"
 msgstr "Xóa hết"
 
-#: src/sidebar.rs:1694
+#: src/sidebar.rs:1697
 msgid "Enter the field area in mm², e.g. {}."
 msgstr "Hãy nhập diện tích vi trường tính bằng mm², ví dụ {}."
 
-#: src/sidebar.rs:1702
+#: src/sidebar.rs:1705
 msgid "Enter the field number in mm, e.g. 22."
 msgstr "Hãy nhập số trường tính bằng mm, ví dụ 22."
 
-#: src/sidebar.rs:1704
+#: src/sidebar.rs:1707
 msgid "Enter the objective magnification, e.g. 40."
 msgstr "Hãy nhập độ phóng đại vật kính, ví dụ 40."
 
-#: src/sidebar.rs:1708
+#: src/sidebar.rs:1711
 msgid "That field size is not usable."
 msgstr "Không dùng được kích thước vi trường đó."
 
-#: src/sidebar.rs:1720
+#: src/sidebar.rs:1723
 msgid "There is no database from before eov 1.0 to merge."
 msgstr "Không có cơ sở dữ liệu nào từ trước eov 1.0 để hợp nhất."
 
-#: src/sidebar.rs:1737
+#: src/sidebar.rs:1740
 msgid "That slide is not listed any more."
 msgstr "Tiêu bản đó không còn trong danh sách."
 
-#: src/sidebar.rs:1748
+#: src/sidebar.rs:1751
 msgid ""
 "Attach the annotations of an older slide to the open slide? Use this when "
 "the slide file was re-saved, converted or de-identified. You can undo this."
@@ -1961,7 +2157,7 @@ msgstr ""
 "năng này khi tệp tiêu bản đã được lưu lại, chuyển đổi hoặc khử định danh. "
 "Bạn có thể hoàn tác thao tác này."
 
-#: src/sidebar.rs:1753
+#: src/sidebar.rs:1756
 msgid ""
 "Attach the annotations of \"{}\" to the open slide? Use this when the slide "
 "file was re-saved, converted or de-identified. You can undo this."
@@ -1970,7 +2166,7 @@ msgstr ""
 "tiêu bản đã được lưu lại, chuyển đổi hoặc khử định danh. Bạn có thể hoàn tác "
 "thao tác này."
 
-#: src/sidebar.rs:1762
+#: src/sidebar.rs:1765
 msgid ""
 "Warning: the two slides have different sizes, so the annotations may not "
 "line up."
@@ -1978,20 +2174,20 @@ msgstr ""
 "Cảnh báo: hai tiêu bản có kích thước khác nhau nên chú thích có thể không "
 "khớp vị trí."
 
-#: src/sidebar.rs:1769
+#: src/sidebar.rs:1772
 msgid "Attach annotations"
 msgstr "Gắn chú thích"
 
-#: src/sidebar.rs:1771
+#: src/sidebar.rs:1774
 msgid "Attach"
 msgstr "Gắn"
 
-#: src/state.rs:501
+#: src/state.rs:503
 msgid "Compared with {}"
 msgstr "Đã so sánh với {}"
 
 #. Translators: {ours} is "1 annotation" or "5 annotations" (translated on its own).
-#: src/state.rs:509
+#: src/state.rs:511
 msgid ""
 "This slide's visible layers ({ours}) against the {n} annotation in {name}, "
 "without HPF fields; counts are this slide's, then the other reader's. Points "
@@ -2009,19 +2205,19 @@ msgstr[0] ""
 "{radius} (F1 = 2 · số cặp khớp / tổng hai số đếm); các vùng được so theo "
 "phần chồng lấn (Dice = 2 · diện tích chung / tổng hai diện tích)."
 
-#: src/state.rs:522
+#: src/state.rs:524
 msgid "Check the file: {}"
 msgstr "Hãy kiểm tra tệp: {}"
 
-#: src/state.rs:664
+#: src/state.rs:666
 msgid "The annotation database is read-only."
 msgstr "Cơ sở dữ liệu chú thích ở chế độ chỉ đọc."
 
-#: src/state.rs:665
+#: src/state.rs:667
 msgid "The annotation database is still opening."
 msgstr "Cơ sở dữ liệu chú thích vẫn đang được mở."
 
-#: src/state.rs:667
+#: src/state.rs:669
 msgid "The annotation database is unavailable: {}"
 msgstr "Không dùng được cơ sở dữ liệu chú thích: {}"
 
@@ -2162,7 +2358,7 @@ msgstr "Chú thích (GeoJSON, eov JSON, ASAP / ImageScope XML, NDPA, DICOM)"
 msgid "All files"
 msgstr "Tất cả các tệp"
 
-#: src/transfer.rs:398 src/transfer.rs:853 src/transfer.rs:1007
+#: src/transfer.rs:398 src/transfer.rs:876 src/transfer.rs:1037
 msgid "Cannot show the file dialog"
 msgstr "Không thể hiện hộp thoại chọn tệp"
 
@@ -2179,7 +2375,7 @@ msgstr "Đang nhập {}"
 msgid "Reading"
 msgstr "Đang đọc"
 
-#: src/transfer.rs:474
+#: src/transfer.rs:482
 msgid ""
 "NDP.view annotations, placed with this slide's offsets from the slide centre "
 "and its pixel size."
@@ -2187,33 +2383,33 @@ msgstr ""
 "Chú thích NDP.view, được đặt theo độ lệch so với tâm tiêu bản và kích thước "
 "điểm ảnh của tiêu bản này."
 
-#: src/transfer.rs:486
+#: src/transfer.rs:493
 msgid "Checking the slide"
 msgstr "Đang kiểm tra tiêu bản"
 
-#: src/transfer.rs:489
+#: src/transfer.rs:496
 msgid "cannot read the slide to check the import: {}"
 msgstr "không thể đọc tiêu bản để kiểm tra dữ liệu nhập: {}"
 
-#: src/transfer.rs:494
+#: src/transfer.rs:501
 msgid "Made for this slide (checked by content)."
 msgstr "Được tạo cho tiêu bản này (đã kiểm tra theo nội dung)."
 
-#: src/transfer.rs:497
+#: src/transfer.rs:504
 msgid "Made for a different slide (its checksum does not match)."
 msgstr "Được tạo cho một tiêu bản khác (tổng kiểm không khớp)."
 
-#: src/transfer.rs:521
+#: src/transfer.rs:528
 msgid "Import cancelled."
 msgstr "Đã hủy nhập."
 
-#: src/transfer.rs:522
+#: src/transfer.rs:529
 msgid "Could not import {}"
 msgstr "Không thể nhập {}"
 
 #. Translators: "Merge a database…" is the item of the Import and export
 #. menu: quote it as it is translated there.
-#: src/transfer.rs:560
+#: src/transfer.rs:567
 msgid ""
 "This archive has no annotations for the current slide. Restore whole backups "
 "with \"Merge a database…\"."
@@ -2221,96 +2417,100 @@ msgstr ""
 "Tệp lưu trữ này không có chú thích cho tiêu bản hiện tại. Để khôi phục toàn "
 "bộ bản sao lưu, hãy dùng “Hợp nhất cơ sở dữ liệu…”."
 
-#: src/transfer.rs:574
+#: src/transfer.rs:581
 msgid "Import {n} annotation"
 msgid_plural "Import {n} annotations"
 msgstr[0] "Nhập {n} chú thích"
 
-#: src/transfer.rs:581
+#: src/transfer.rs:588
 msgid "The slide this import was started on is not open any more."
 msgstr "Tiêu bản được dùng khi bắt đầu nhập không còn mở nữa."
 
-#: src/transfer.rs:737
+#: src/transfer.rs:744
 msgid "Imported {n} annotation from {file}."
 msgid_plural "Imported {n} annotations from {file}."
 msgstr[0] "Đã nhập {n} chú thích từ {file}."
 
-#: src/transfer.rs:783 src/transfer.rs:818
+#: src/transfer.rs:799 src/transfer.rs:841
 msgid "eov annotations"
 msgstr "Chú thích eov"
 
-#: src/transfer.rs:811
+#: src/transfer.rs:827
 msgid "DICOM bulk annotations"
 msgstr "Chú thích hàng loạt DICOM"
 
-#: src/transfer.rs:824
+#: src/transfer.rs:834
+msgid "DICOM structured report"
+msgstr "Báo cáo có cấu trúc DICOM"
+
+#: src/transfer.rs:847
 msgid "Export a blinded copy for another reader"
 msgstr "Xuất bản sao làm mù cho người đọc khác"
 
-#: src/transfer.rs:825
+#: src/transfer.rs:848
 msgid "Export annotations"
 msgstr "Xuất chú thích"
 
-#: src/transfer.rs:942
+#: src/transfer.rs:972
 msgid "Exported {n} annotation to {file}."
 msgid_plural "Exported {n} annotations to {file}."
 msgstr[0] "Đã xuất {n} chú thích sang {file}."
 
-#: src/transfer.rs:948
+#: src/transfer.rs:978
 msgid "Could not export to {}"
 msgstr "Không thể xuất sang {}"
 
-#: src/transfer.rs:988
+#: src/transfer.rs:1018
 msgid "Compare with another reader's annotations"
 msgstr "So sánh với chú thích của người đọc khác"
 
-#: src/transfer.rs:990
+#: src/transfer.rs:1020
 msgid "Annotations (eov JSON, GeoJSON, ASAP / ImageScope XML, NDPA, DICOM)"
 msgstr "Chú thích (eov JSON, GeoJSON, ASAP / ImageScope XML, NDPA, DICOM)"
 
-#: src/transfer.rs:1114
+#: src/transfer.rs:1147
 msgid "Could not compare with {}"
 msgstr "Không thể so sánh với {}"
 
-#: src/transfer.rs:1123
+#: src/transfer.rs:1156
 msgid "Exporting all annotations"
 msgstr "Đang xuất tất cả chú thích"
 
-#: src/transfer.rs:1176
+#: src/transfer.rs:1209
 msgid "Exported the annotations of {n} slide."
 msgid_plural "Exported the annotations of {n} slides."
 msgstr[0] "Đã xuất chú thích của {n} tiêu bản."
 
-#: src/transfer.rs:1184
+#: src/transfer.rs:1217
 msgid "Could not export all annotations"
 msgstr "Không thể xuất tất cả chú thích"
 
-#: src/transfer.rs:1201
+#: src/transfer.rs:1234
 msgid "Annotation database backed up."
 msgstr "Đã sao lưu cơ sở dữ liệu chú thích."
 
-#: src/transfer.rs:1203
+#: src/transfer.rs:1236
 msgid "Could not back up the annotation database"
 msgstr "Không thể sao lưu cơ sở dữ liệu chú thích"
 
-#: src/transfer.rs:1217
+#: src/transfer.rs:1250
 msgid "Merging annotation database"
 msgstr "Đang hợp nhất cơ sở dữ liệu chú thích"
 
 #. Translators: {layers} is "in 1 layer" or "in 3 layers", {slides}
 #. is "1 new slide" or "3 new slides" (each translated on its own).
-#: src/transfer.rs:1232
+#: src/transfer.rs:1265
 msgid "Merged {n} annotation {layers} ({slides})."
 msgid_plural "Merged {n} annotations {layers} ({slides})."
 msgstr[0] "Đã hợp nhất {n} chú thích {layers} ({slides})."
 
 #. Translators: {slides} in "Merged {n} annotations {layers} ({slides})."
-#: src/transfer.rs:1237
+#: src/transfer.rs:1270
 msgid "{n} new slide"
 msgid_plural "{n} new slides"
 msgstr[0] "{n} tiêu bản mới"
 
-#: src/transfer.rs:1249
+#: src/transfer.rs:1282
 msgid "Could not merge the database"
 msgstr "Không thể hợp nhất cơ sở dữ liệu"
 
@@ -2403,295 +2603,300 @@ msgstr "Xuất dạng chú thích DICOM…"
 
 #: ui/annotations-sidebar.slint:494
 msgctxt "AnnotationsSidebar"
+msgid "Export as DICOM structured report…"
+msgstr "Xuất dạng báo cáo có cấu trúc DICOM…"
+
+#: ui/annotations-sidebar.slint:495
+msgctxt "AnnotationsSidebar"
 msgid "Export measurements (CSV)…"
 msgstr "Xuất số đo (CSV)…"
 
-#: ui/annotations-sidebar.slint:495
+#: ui/annotations-sidebar.slint:496
 msgctxt "AnnotationsSidebar"
 msgid "Export a blinded copy…"
 msgstr "Xuất bản sao làm mù…"
 
-#: ui/annotations-sidebar.slint:496
+#: ui/annotations-sidebar.slint:497
 msgctxt "AnnotationsSidebar"
 msgid "Compare with another reader…"
 msgstr "So sánh với người đọc khác…"
 
 #. Translators: exports the annotations of every slide in the database to one
 #. annotation archive (a JSON file), not the slide images.
-#: ui/annotations-sidebar.slint:497 ui/annotations-sidebar.slint:1986
+#: ui/annotations-sidebar.slint:498 ui/annotations-sidebar.slint:1979
 msgctxt "AnnotationsSidebar"
 msgid "Export all slides…"
 msgstr "Xuất tất cả tiêu bản…"
 
-#: ui/annotations-sidebar.slint:498
+#: ui/annotations-sidebar.slint:499
 msgctxt "AnnotationsSidebar"
 msgid "Back up the database…"
 msgstr "Sao lưu cơ sở dữ liệu…"
 
-#: ui/annotations-sidebar.slint:499
+#: ui/annotations-sidebar.slint:500
 msgctxt "AnnotationsSidebar"
 msgid "Merge a database…"
 msgstr "Hợp nhất cơ sở dữ liệu…"
 
-#: ui/annotations-sidebar.slint:516
+#: ui/annotations-sidebar.slint:518
 msgctxt "AnnotationsSidebar"
 msgid "Field area"
 msgstr "Diện tích vi trường"
 
-#: ui/annotations-sidebar.slint:516
+#: ui/annotations-sidebar.slint:518
 msgctxt "AnnotationsSidebar"
 msgid "Field number and objective"
 msgstr "Số trường và vật kính"
 
-#: ui/annotations-sidebar.slint:600
+#: ui/annotations-sidebar.slint:602
 msgctxt "AnnotationsSidebar"
 msgid "Annotations"
 msgstr "Chú thích"
 
-#: ui/annotations-sidebar.slint:635
+#: ui/annotations-sidebar.slint:637
 msgctxt "AnnotationsSidebar"
 msgid "Import and export"
 msgstr "Nhập và xuất"
 
-#: ui/annotations-sidebar.slint:668
+#: ui/annotations-sidebar.slint:670
 msgctxt "AnnotationsSidebar"
 msgid "Retry"
 msgstr "Thử lại"
 
-#: ui/annotations-sidebar.slint:683
+#: ui/annotations-sidebar.slint:685
 msgctxt "AnnotationsSidebar"
 msgid "Layers"
 msgstr "Lớp"
 
-#: ui/annotations-sidebar.slint:691
+#: ui/annotations-sidebar.slint:693
 msgctxt "AnnotationsSidebar"
 msgid "Classes"
 msgstr "Loại"
 
 #. Translators: the tab for counting cells.
-#: ui/annotations-sidebar.slint:700
+#: ui/annotations-sidebar.slint:702
 msgctxt "AnnotationsSidebar"
 msgid "Count"
 msgstr "Đếm"
 
-#: ui/annotations-sidebar.slint:708
+#: ui/annotations-sidebar.slint:710
 msgctxt "AnnotationsSidebar"
 msgid "Data"
 msgstr "Dữ liệu"
 
-#: ui/annotations-sidebar.slint:747
+#: ui/annotations-sidebar.slint:749
 msgctxt "AnnotationsSidebar"
 msgid "Filter by name, class, kind or status"
 msgstr "Lọc theo tên, loại, kiểu hoặc trạng thái"
 
-#: ui/annotations-sidebar.slint:769
+#: ui/annotations-sidebar.slint:771
 msgctxt "AnnotationsSidebar"
 msgid "Filter annotations"
 msgstr "Lọc chú thích"
 
-#: ui/annotations-sidebar.slint:786
+#: ui/annotations-sidebar.slint:788
 msgctxt "AnnotationsSidebar"
 msgid "New layer"
 msgstr "Lớp mới"
 
-#: ui/annotations-sidebar.slint:870 ui/annotations-sidebar.slint:1079
-#: ui/annotations-sidebar.slint:1500
+#: ui/annotations-sidebar.slint:872 ui/annotations-sidebar.slint:1081
+#: ui/annotations-sidebar.slint:1502
 msgctxt "AnnotationsSidebar"
 msgid "Name"
 msgstr "Tên"
 
-#: ui/annotations-sidebar.slint:876 ui/annotations-sidebar.slint:878
+#: ui/annotations-sidebar.slint:878 ui/annotations-sidebar.slint:880
 msgctxt "AnnotationsSidebar"
 msgid "Layer name"
 msgstr "Tên lớp"
 
-#: ui/annotations-sidebar.slint:889
+#: ui/annotations-sidebar.slint:891
 msgctxt "AnnotationsSidebar"
 msgid "Colour"
 msgstr "Màu"
 
-#: ui/annotations-sidebar.slint:898
+#: ui/annotations-sidebar.slint:900
 msgctxt "AnnotationsSidebar"
 msgid "Layer colour"
 msgstr "Màu lớp"
 
-#: ui/annotations-sidebar.slint:906 ui/annotations-sidebar.slint:1518
+#: ui/annotations-sidebar.slint:908 ui/annotations-sidebar.slint:1520
 msgctxt "AnnotationsSidebar"
 msgid "Opacity"
 msgstr "Độ mờ đục"
 
-#: ui/annotations-sidebar.slint:912
+#: ui/annotations-sidebar.slint:914
 msgctxt "AnnotationsSidebar"
 msgid "Layer opacity"
 msgstr "Độ mờ đục của lớp"
 
-#: ui/annotations-sidebar.slint:923 ui/annotations-sidebar.slint:1162
+#: ui/annotations-sidebar.slint:925 ui/annotations-sidebar.slint:1164
 msgctxt "AnnotationsSidebar"
 msgid "Notes"
 msgstr "Ghi chú"
 
-#: ui/annotations-sidebar.slint:931
+#: ui/annotations-sidebar.slint:933
 msgctxt "AnnotationsSidebar"
 msgid "Notes about this layer"
 msgstr "Ghi chú về lớp này"
 
-#: ui/annotations-sidebar.slint:933
+#: ui/annotations-sidebar.slint:935
 msgctxt "AnnotationsSidebar"
 msgid "Layer notes"
 msgstr "Ghi chú của lớp"
 
-#: ui/annotations-sidebar.slint:941
+#: ui/annotations-sidebar.slint:943
 msgctxt "AnnotationsSidebar"
 msgid "Draw into this layer"
 msgstr "Vẽ vào lớp này"
 
-#: ui/annotations-sidebar.slint:942
+#: ui/annotations-sidebar.slint:944
 msgctxt "AnnotationsSidebar"
 msgid "Delete layer…"
 msgstr "Xóa lớp…"
 
-#: ui/annotations-sidebar.slint:1020
+#: ui/annotations-sidebar.slint:1022
 msgctxt "AnnotationsSidebar"
 msgid "Zoom to the annotation"
 msgstr "Thu phóng đến chú thích"
 
-#: ui/annotations-sidebar.slint:1028
+#: ui/annotations-sidebar.slint:1030
 msgctxt "AnnotationsSidebar"
 msgid "Copy measurements"
 msgstr "Sao chép số đo"
 
-#: ui/annotations-sidebar.slint:1036
+#: ui/annotations-sidebar.slint:1038
 msgctxt "AnnotationsSidebar"
 msgid "Delete the annotation"
 msgstr "Xóa chú thích"
 
-#: ui/annotations-sidebar.slint:1036
+#: ui/annotations-sidebar.slint:1038
 msgctxt "AnnotationsSidebar"
 msgid "Delete the selected annotations"
 msgstr "Xóa các chú thích đã chọn"
 
-#: ui/annotations-sidebar.slint:1065
+#: ui/annotations-sidebar.slint:1067
 msgctxt "AnnotationsSidebar"
 msgid "Repair"
 msgstr "Sửa"
 
-#: ui/annotations-sidebar.slint:1085
+#: ui/annotations-sidebar.slint:1087
 msgctxt "AnnotationsSidebar"
 msgid "Unnamed"
 msgstr "Chưa đặt tên"
 
-#: ui/annotations-sidebar.slint:1087
+#: ui/annotations-sidebar.slint:1089
 msgctxt "AnnotationsSidebar"
 msgid "Annotation name"
 msgstr "Tên chú thích"
 
-#: ui/annotations-sidebar.slint:1098
+#: ui/annotations-sidebar.slint:1100
 msgctxt "AnnotationsSidebar"
 msgid "Class"
 msgstr "Loại"
 
-#: ui/annotations-sidebar.slint:1104
+#: ui/annotations-sidebar.slint:1106
 msgctxt "AnnotationsSidebar"
 msgid "Annotation class"
 msgstr "Loại chú thích"
 
-#: ui/annotations-sidebar.slint:1115
+#: ui/annotations-sidebar.slint:1117
 msgctxt "AnnotationsSidebar"
 msgid "Status"
 msgstr "Trạng thái"
 
-#: ui/annotations-sidebar.slint:1121
+#: ui/annotations-sidebar.slint:1123
 msgctxt "AnnotationsSidebar"
 msgid "Review status"
 msgstr "Trạng thái duyệt"
 
-#: ui/annotations-sidebar.slint:1132
+#: ui/annotations-sidebar.slint:1134
 msgctxt "AnnotationsSidebar"
 msgid "Layer"
 msgstr "Lớp"
 
-#: ui/annotations-sidebar.slint:1138
+#: ui/annotations-sidebar.slint:1140
 msgctxt "AnnotationsSidebar"
 msgid "Annotation layer"
 msgstr "Lớp chú thích"
 
-#: ui/annotations-sidebar.slint:1149
+#: ui/annotations-sidebar.slint:1151
 msgctxt "AnnotationsSidebar"
 msgid "Locked"
 msgstr "Đã khóa"
 
-#: ui/annotations-sidebar.slint:1170 ui/annotations-sidebar.slint:1172
+#: ui/annotations-sidebar.slint:1172 ui/annotations-sidebar.slint:1174
 msgctxt "AnnotationsSidebar"
 msgid "Description"
 msgstr "Mô tả"
 
-#: ui/annotations-sidebar.slint:1183
+#: ui/annotations-sidebar.slint:1185
 msgctxt "AnnotationsSidebar"
 msgid "MEASUREMENTS"
 msgstr "SỐ ĐO"
 
-#: ui/annotations-sidebar.slint:1213
+#: ui/annotations-sidebar.slint:1215
 msgctxt "AnnotationsSidebar"
 msgid "PROPERTIES"
 msgstr "THUỘC TÍNH"
 
-#: ui/annotations-sidebar.slint:1224
+#: ui/annotations-sidebar.slint:1226
 msgctxt "AnnotationsSidebar"
 msgid "Property name"
 msgstr "Tên thuộc tính"
 
-#: ui/annotations-sidebar.slint:1233
+#: ui/annotations-sidebar.slint:1235
 msgctxt "AnnotationsSidebar"
 msgid "Value"
 msgstr "Giá trị"
 
-#: ui/annotations-sidebar.slint:1235
+#: ui/annotations-sidebar.slint:1237
 msgctxt "AnnotationsSidebar"
 msgid "Property value"
 msgstr "Giá trị thuộc tính"
 
-#: ui/annotations-sidebar.slint:1243
+#: ui/annotations-sidebar.slint:1245
 msgctxt "AnnotationsSidebar"
 msgid "Remove property"
 msgstr "Xóa thuộc tính"
 
-#: ui/annotations-sidebar.slint:1255
+#: ui/annotations-sidebar.slint:1257
 msgctxt "AnnotationsSidebar"
 msgid "Add property"
 msgstr "Thêm thuộc tính"
 
-#: ui/annotations-sidebar.slint:1268
+#: ui/annotations-sidebar.slint:1270
 msgctxt "AnnotationsSidebar"
 msgid "COMMENTS"
 msgstr "NHẬN XÉT"
 
-#: ui/annotations-sidebar.slint:1268
+#: ui/annotations-sidebar.slint:1270
 msgctxt "AnnotationsSidebar"
 msgid "COMMENTS ({})"
 msgstr "NHẬN XÉT ({})"
 
-#: ui/annotations-sidebar.slint:1294
+#: ui/annotations-sidebar.slint:1296
 msgctxt "AnnotationsSidebar"
 msgid "Delete comment"
 msgstr "Xóa nhận xét"
 
-#: ui/annotations-sidebar.slint:1314
+#: ui/annotations-sidebar.slint:1316
 msgctxt "AnnotationsSidebar"
 msgid "Add a comment"
 msgstr "Thêm nhận xét"
 
-#: ui/annotations-sidebar.slint:1316
+#: ui/annotations-sidebar.slint:1318
 msgctxt "AnnotationsSidebar"
 msgid "New comment"
 msgstr "Nhận xét mới"
 
 #. Translators: a button that adds the comment typed above.
-#: ui/annotations-sidebar.slint:1324
+#: ui/annotations-sidebar.slint:1326
 msgctxt "AnnotationsSidebar"
 msgid "Comment"
 msgstr "Nhận xét"
 
-#: ui/annotations-sidebar.slint:1358
+#: ui/annotations-sidebar.slint:1360
 msgctxt "AnnotationsSidebar"
 msgid ""
 "Select an annotation on the slide or in the list to see its details. Double-"
@@ -2700,7 +2905,7 @@ msgstr ""
 "Hãy chọn một chú thích trên tiêu bản hoặc trong danh sách để xem chi tiết. "
 "Nhấp đúp vào một hàng để thu phóng đến chú thích đó; Ctrl+nhấp để chọn nhiều."
 
-#: ui/annotations-sidebar.slint:1379
+#: ui/annotations-sidebar.slint:1381
 msgctxt "AnnotationsSidebar"
 msgid ""
 "New annotations get the active class (●), and the Count tool counts it; "
@@ -2711,57 +2916,57 @@ msgstr ""
 "Shift+nhấp đếm loại thứ hai (◐). Nhấn phím tắt của một loại để chọn loại đó "
 "làm loại đang dùng."
 
-#: ui/annotations-sidebar.slint:1418
+#: ui/annotations-sidebar.slint:1420
 msgctxt "AnnotationsSidebar"
 msgid "Colour of {}"
 msgstr "Màu của {}"
 
-#: ui/annotations-sidebar.slint:1457
+#: ui/annotations-sidebar.slint:1459
 msgctxt "AnnotationsSidebar"
 msgid "Hide {}"
 msgstr "Ẩn {}"
 
-#: ui/annotations-sidebar.slint:1457
+#: ui/annotations-sidebar.slint:1459
 msgctxt "AnnotationsSidebar"
 msgid "Show {}"
 msgstr "Hiện {}"
 
-#: ui/annotations-sidebar.slint:1466
+#: ui/annotations-sidebar.slint:1468
 msgctxt "AnnotationsSidebar"
 msgid "Class settings"
 msgstr "Cài đặt loại"
 
-#: ui/annotations-sidebar.slint:1506 ui/annotations-sidebar.slint:1507
+#: ui/annotations-sidebar.slint:1508 ui/annotations-sidebar.slint:1509
 msgctxt "AnnotationsSidebar"
 msgid "Class name"
 msgstr "Tên loại"
 
-#: ui/annotations-sidebar.slint:1523
+#: ui/annotations-sidebar.slint:1525
 msgctxt "AnnotationsSidebar"
 msgid "Class opacity"
 msgstr "Độ mờ đục của loại"
 
-#: ui/annotations-sidebar.slint:1534
+#: ui/annotations-sidebar.slint:1536
 msgctxt "AnnotationsSidebar"
 msgid "Count with Shift+click"
 msgstr "Đếm bằng Shift+nhấp"
 
-#: ui/annotations-sidebar.slint:1534
+#: ui/annotations-sidebar.slint:1536
 msgctxt "AnnotationsSidebar"
 msgid "Stop counting with Shift+click"
 msgstr "Ngừng đếm bằng Shift+nhấp"
 
-#: ui/annotations-sidebar.slint:1539
+#: ui/annotations-sidebar.slint:1541
 msgctxt "AnnotationsSidebar"
 msgid "Delete…"
 msgstr "Xóa…"
 
-#: ui/annotations-sidebar.slint:1558
+#: ui/annotations-sidebar.slint:1560
 msgctxt "AnnotationsSidebar"
 msgid "New class"
 msgstr "Loại mới"
 
-#: ui/annotations-sidebar.slint:1596
+#: ui/annotations-sidebar.slint:1598
 msgctxt "AnnotationsSidebar"
 msgid ""
 "Pick the Count tool (C) and click cells; Shift+click and Alt+click count the "
@@ -2770,53 +2975,53 @@ msgstr ""
 "Hãy chọn công cụ Đếm (C) rồi nhấp vào tế bào; Shift+nhấp và Alt+nhấp để đếm "
 "loại thứ hai và thứ ba. Chọn vùng hoặc vi trường HPF để đếm bên trong chúng."
 
-#: ui/annotations-sidebar.slint:1601
+#: ui/annotations-sidebar.slint:1603
 msgctxt "AnnotationsSidebar"
 msgid "Count tool (C)"
 msgstr "Công cụ Đếm (C)"
 
-#: ui/annotations-sidebar.slint:1602
+#: ui/annotations-sidebar.slint:1604
 msgctxt "AnnotationsSidebar"
 msgid "HPF field (H)"
 msgstr "Vi trường HPF (H)"
 
 #. Translators: the class a click with the Count tool counts.
-#: ui/annotations-sidebar.slint:1614
+#: ui/annotations-sidebar.slint:1616
 msgctxt "AnnotationsSidebar"
 msgid "Click"
 msgstr "Nhấp"
 
-#: ui/annotations-sidebar.slint:1620
+#: ui/annotations-sidebar.slint:1622
 msgctxt "AnnotationsSidebar"
 msgid "Class counted by a click"
 msgstr "Loại được đếm khi nhấp"
 
-#: ui/annotations-sidebar.slint:1631
+#: ui/annotations-sidebar.slint:1633
 msgctxt "AnnotationsSidebar"
 msgid "Shift+click"
 msgstr "Shift+nhấp"
 
-#: ui/annotations-sidebar.slint:1636
+#: ui/annotations-sidebar.slint:1638
 msgctxt "AnnotationsSidebar"
 msgid "(same as click)"
 msgstr "(như khi nhấp)"
 
-#: ui/annotations-sidebar.slint:1637
+#: ui/annotations-sidebar.slint:1639
 msgctxt "AnnotationsSidebar"
 msgid "Class counted by Shift+click"
 msgstr "Loại được đếm khi Shift+nhấp"
 
-#: ui/annotations-sidebar.slint:1648
+#: ui/annotations-sidebar.slint:1650
 msgctxt "AnnotationsSidebar"
 msgid "Alt+click"
 msgstr "Alt+nhấp"
 
-#: ui/annotations-sidebar.slint:1653
+#: ui/annotations-sidebar.slint:1655
 msgctxt "AnnotationsSidebar"
 msgid "(none)"
 msgstr "(không có)"
 
-#: ui/annotations-sidebar.slint:1654
+#: ui/annotations-sidebar.slint:1656
 msgctxt "AnnotationsSidebar"
 msgid ""
 "Class counted by Alt+click: PD-L1-positive immune cells for the combined "
@@ -2825,7 +3030,7 @@ msgstr ""
 "Loại được đếm khi Alt+nhấp: tế bào miễn dịch dương tính PD-L1 cho điểm dương "
 "tính kết hợp"
 
-#: ui/annotations-sidebar.slint:1662
+#: ui/annotations-sidebar.slint:1664
 msgctxt "AnnotationsSidebar"
 msgid ""
 "Combined positive score: the click and Alt+click classes (PD-L1-positive "
@@ -2836,107 +3041,107 @@ msgstr ""
 "PD-L1 và tế bào miễn dịch dương tính PD-L1) trên 100 tế bào u (các loại khi "
 "nhấp và Shift+nhấp)."
 
-#: ui/annotations-sidebar.slint:1677
+#: ui/annotations-sidebar.slint:1679
 msgctxt "AnnotationsSidebar"
 msgid "Nothing counted here yet."
 msgstr "Chưa đếm gì ở đây."
 
-#: ui/annotations-sidebar.slint:1748
+#: ui/annotations-sidebar.slint:1750
 msgctxt "AnnotationsSidebar"
 msgid "Count points in hidden layers"
 msgstr "Tính cả điểm trong các lớp đang ẩn"
 
-#: ui/annotations-sidebar.slint:1759
+#: ui/annotations-sidebar.slint:1761
 msgctxt "AnnotationsSidebar"
 msgid "Clear counts…"
 msgstr "Xóa hết điểm đếm…"
 
-#: ui/annotations-sidebar.slint:1771
+#: ui/annotations-sidebar.slint:1773
 msgctxt "AnnotationsSidebar"
 msgid "HIGH-POWER FIELDS"
 msgstr "VI TRƯỜNG ĐỘ PHÓNG ĐẠI LỚN"
 
-#: ui/annotations-sidebar.slint:1785
+#: ui/annotations-sidebar.slint:1787
 msgctxt "AnnotationsSidebar"
 msgid "How the field size is given"
 msgstr "Cách nhập kích thước vi trường"
 
 #. Translators: FN is the eyepiece's field number, the diameter of the field
 #. of view.
-#: ui/annotations-sidebar.slint:1796
+#: ui/annotations-sidebar.slint:1798
 msgctxt "AnnotationsSidebar"
 msgid "FN (mm)"
 msgstr "FN (mm)"
 
-#: ui/annotations-sidebar.slint:1803
+#: ui/annotations-sidebar.slint:1805
 msgctxt "AnnotationsSidebar"
 msgid "Field number in mm"
 msgstr "Số trường (FN) tính bằng mm"
 
 #. Translators: the magnification of the objective, as in 40×.
-#: ui/annotations-sidebar.slint:1811
+#: ui/annotations-sidebar.slint:1813
 msgctxt "AnnotationsSidebar"
 msgid "Objective ×"
 msgstr "Vật kính ×"
 
-#: ui/annotations-sidebar.slint:1821
+#: ui/annotations-sidebar.slint:1823
 msgctxt "AnnotationsSidebar"
 msgid "Objective magnification"
 msgstr "Độ phóng đại vật kính"
 
-#: ui/annotations-sidebar.slint:1828 ui/annotations-sidebar.slint:1853
+#: ui/annotations-sidebar.slint:1830 ui/annotations-sidebar.slint:1855
 msgctxt "AnnotationsSidebar"
 msgid "Apply"
 msgstr "Áp dụng"
 
-#: ui/annotations-sidebar.slint:1839
+#: ui/annotations-sidebar.slint:1841
 msgctxt "AnnotationsSidebar"
 msgid "Area (mm²)"
 msgstr "Diện tích (mm²)"
 
-#: ui/annotations-sidebar.slint:1846
+#: ui/annotations-sidebar.slint:1848
 msgctxt "AnnotationsSidebar"
 msgid "Field area in square millimetres"
 msgstr "Diện tích vi trường tính bằng milimet vuông"
 
-#: ui/annotations-sidebar.slint:1873
+#: ui/annotations-sidebar.slint:1875
 msgctxt "AnnotationsSidebar"
 msgid "{n} field placed on this slide."
 msgid_plural "{n} fields placed on this slide."
 msgstr[0] "Đã đặt {n} vi trường trên tiêu bản này."
 
-#: ui/annotations-sidebar.slint:1885
+#: ui/annotations-sidebar.slint:1887
 msgctxt "AnnotationsSidebar"
 msgid "Select all fields"
 msgstr "Chọn tất cả vi trường"
 
-#: ui/annotations-sidebar.slint:1924
+#: ui/annotations-sidebar.slint:1926
 msgctxt "AnnotationsSidebar"
 msgid "IMPORT AND EXPORT"
 msgstr "NHẬP VÀ XUẤT"
 
-#: ui/annotations-sidebar.slint:1928
+#: ui/annotations-sidebar.slint:1930
 msgctxt "AnnotationsSidebar"
 msgid ""
 "Imports: GeoJSON (QuPath and others), eov JSON, ASAP XML, Aperio ImageScope "
-"XML, Hamamatsu NDPA and DICOM bulk annotations. Coordinates are level-0 "
-"pixels with y pointing down."
+"XML, Hamamatsu NDPA, DICOM bulk annotations and DICOM structured reports. "
+"Coordinates are level-0 pixels with y pointing down."
 msgstr ""
 "Có thể nhập: GeoJSON (QuPath và các phần mềm khác), eov JSON, ASAP XML, "
-"Aperio ImageScope XML, Hamamatsu NDPA và chú thích hàng loạt DICOM. Tọa độ "
-"là điểm ảnh mức 0, trục y hướng xuống."
+"Aperio ImageScope XML, Hamamatsu NDPA, chú thích hàng loạt DICOM và báo cáo "
+"có cấu trúc DICOM. Tọa độ là điểm ảnh mức 0, trục y hướng xuống."
 
-#: ui/annotations-sidebar.slint:1935
+#: ui/annotations-sidebar.slint:1937
 msgctxt "AnnotationsSidebar"
 msgid "Import…"
 msgstr "Nhập…"
 
-#: ui/annotations-sidebar.slint:1991
+#: ui/annotations-sidebar.slint:1984
 msgctxt "AnnotationsSidebar"
 msgid "Back up…"
 msgstr "Sao lưu…"
 
-#: ui/annotations-sidebar.slint:1992
+#: ui/annotations-sidebar.slint:1985
 msgctxt "AnnotationsSidebar"
 msgid "Merge…"
 msgstr "Hợp nhất…"
@@ -2945,12 +3150,12 @@ msgstr "Hợp nhất…"
 #. annotates a blinded copy independently so two readers can be compared (as
 #. in a reader study); use the word for an observer or annotator, not the
 #. clinical term for a second diagnostic opinion.
-#: ui/annotations-sidebar.slint:2009
+#: ui/annotations-sidebar.slint:2002
 msgctxt "AnnotationsSidebar"
 msgid "SECOND READER"
 msgstr "NGƯỜI ĐỌC THỨ HAI"
 
-#: ui/annotations-sidebar.slint:2013
+#: ui/annotations-sidebar.slint:2006
 msgctxt "AnnotationsSidebar"
 msgid ""
 "A blinded copy holds the visible layers' shapes, classes and names, without "
@@ -2963,46 +3168,46 @@ msgstr ""
 "của một người đọc khác và so với các lớp đang hiển thị: số đếm theo loại, "
 "các điểm khớp và các vùng chồng lấn."
 
-#: ui/annotations-sidebar.slint:2018
+#: ui/annotations-sidebar.slint:2011
 msgctxt "AnnotationsSidebar"
 msgid "Blinded copy…"
 msgstr "Bản sao làm mù…"
 
-#: ui/annotations-sidebar.slint:2019
+#: ui/annotations-sidebar.slint:2012
 msgctxt "AnnotationsSidebar"
 msgid "Compare…"
 msgstr "So sánh…"
 
 #. Translators: a button: compare with the same file again.
-#: ui/annotations-sidebar.slint:2022
+#: ui/annotations-sidebar.slint:2015
 msgctxt "AnnotationsSidebar"
 msgid "Again"
 msgstr "So sánh lại"
 
 #. Translators: a button: remove the comparison.
-#: ui/annotations-sidebar.slint:2029
+#: ui/annotations-sidebar.slint:2022
 msgctxt "AnnotationsSidebar"
 msgid "Clear"
 msgstr "Bỏ so sánh"
 
-#: ui/annotations-sidebar.slint:2066
+#: ui/annotations-sidebar.slint:2059
 msgctxt "AnnotationsSidebar"
 msgid "Neither reader has points or regions in the compared layers."
 msgstr ""
 "Cả hai người đọc đều không có điểm hay vùng nào trong các lớp được so sánh."
 
-#: ui/annotations-sidebar.slint:2126
+#: ui/annotations-sidebar.slint:2119
 msgctxt "AnnotationsSidebar"
 msgid "DATABASE"
 msgstr "CƠ SỞ DỮ LIỆU"
 
-#: ui/annotations-sidebar.slint:2150
+#: ui/annotations-sidebar.slint:2143
 msgctxt "AnnotationsSidebar"
 msgid "Database file"
 msgstr "Tệp cơ sở dữ liệu"
 
 #. Translators: {} is the path of the old database file.
-#: ui/annotations-sidebar.slint:2167
+#: ui/annotations-sidebar.slint:2160
 msgctxt "AnnotationsSidebar"
 msgid ""
 "Annotations made with eov before 1.0 are in {}. Bring them into this "
@@ -3011,112 +3216,112 @@ msgstr ""
 "Chú thích tạo bằng eov trước phiên bản 1.0 nằm trong {}. Đưa chúng vào cơ sở "
 "dữ liệu này (tệp cũ không bị thay đổi):"
 
-#: ui/annotations-sidebar.slint:2179
+#: ui/annotations-sidebar.slint:2172
 msgctxt "AnnotationsSidebar"
 msgid "Bring them in"
 msgstr "Đưa vào"
 
-#: ui/annotations-sidebar.slint:2195
+#: ui/annotations-sidebar.slint:2188
 msgctxt "AnnotationsSidebar"
 msgid "OTHER SLIDES"
 msgstr "TIÊU BẢN KHÁC"
 
 #. Translators: a button that lists the other slides in the database.
-#: ui/annotations-sidebar.slint:2202
+#: ui/annotations-sidebar.slint:2195
 msgctxt "AnnotationsSidebar"
 msgid "List"
 msgstr "Liệt kê"
 
 #. Translators: a button: attach the annotations of this slide to the open
 #. slide.
-#: ui/annotations-sidebar.slint:2236
+#: ui/annotations-sidebar.slint:2229
 msgctxt "AnnotationsSidebar"
 msgid "Attach"
 msgstr "Gắn"
 
-#: ui/annotations-sidebar.slint:2258
+#: ui/annotations-sidebar.slint:2251
 msgctxt "AnnotationsSidebar"
 msgid "AUTHOR AND EXPORTS"
 msgstr "TÁC GIẢ VÀ BẢN XUẤT"
 
-#: ui/annotations-sidebar.slint:2265 ui/annotations-sidebar.slint:2273
+#: ui/annotations-sidebar.slint:2258 ui/annotations-sidebar.slint:2266
 msgctxt "AnnotationsSidebar"
 msgid "Author"
 msgstr "Tác giả"
 
-#: ui/annotations-sidebar.slint:2272
+#: ui/annotations-sidebar.slint:2265
 msgctxt "AnnotationsSidebar"
 msgid "Your name or initials"
 msgstr "Tên hoặc tên viết tắt của bạn"
 
-#: ui/annotations-sidebar.slint:2284 ui/annotations-sidebar.slint:2291
+#: ui/annotations-sidebar.slint:2277 ui/annotations-sidebar.slint:2284
 msgctxt "AnnotationsSidebar"
 msgid "Organization"
 msgstr "Tổ chức"
 
-#: ui/annotations-sidebar.slint:2302 ui/annotations-sidebar.slint:2309
+#: ui/annotations-sidebar.slint:2295 ui/annotations-sidebar.slint:2302
 msgctxt "AnnotationsSidebar"
 msgid "Project"
 msgstr "Dự án"
 
-#: ui/annotations-sidebar.slint:2320 ui/annotations-sidebar.slint:2328
+#: ui/annotations-sidebar.slint:2313 ui/annotations-sidebar.slint:2321
 msgctxt "AnnotationsSidebar"
 msgid "License"
 msgstr "Giấy phép"
 
-#: ui/annotations-sidebar.slint:2327
+#: ui/annotations-sidebar.slint:2320
 msgctxt "AnnotationsSidebar"
 msgid "e.g. CC-BY-4.0"
 msgstr "ví dụ: CC-BY-4.0"
 
-#: ui/annotations-sidebar.slint:2336
+#: ui/annotations-sidebar.slint:2329
 msgctxt "AnnotationsSidebar"
 msgid "Include the slide's file name in exports"
 msgstr "Đưa tên tệp tiêu bản vào bản xuất"
 
-#: ui/annotations-sidebar.slint:2346
+#: ui/annotations-sidebar.slint:2339
 msgctxt "AnnotationsSidebar"
 msgid "DISPLAY"
 msgstr "HIỂN THỊ"
 
-#: ui/annotations-sidebar.slint:2350
+#: ui/annotations-sidebar.slint:2343
 msgctxt "AnnotationsSidebar"
 msgid "Show names on the slide"
 msgstr "Hiện tên trên tiêu bản"
 
-#: ui/annotations-sidebar.slint:2361 ui/annotations-sidebar.slint:2369
+#: ui/annotations-sidebar.slint:2354 ui/annotations-sidebar.slint:2362
 msgctxt "AnnotationsSidebar"
 msgid "Point size"
 msgstr "Kích thước điểm"
 
-#: ui/annotations-sidebar.slint:2380 ui/annotations-sidebar.slint:2386
+#: ui/annotations-sidebar.slint:2373 ui/annotations-sidebar.slint:2379
 msgctxt "AnnotationsSidebar"
 msgid "Fill opacity"
 msgstr "Độ mờ đục của phần tô"
 
 #. Translators: S is the brush tool's key.
-#: ui/annotations-sidebar.slint:2397
+#: ui/annotations-sidebar.slint:2390
 msgctxt "AnnotationsSidebar"
 msgid "BRUSH (S)"
 msgstr "CỌ (S)"
 
 #. Translators: the size of the brush.
-#: ui/annotations-sidebar.slint:2405
+#: ui/annotations-sidebar.slint:2398
 msgctxt "AnnotationsSidebar"
 msgid "Size"
 msgstr "Kích thước"
 
-#: ui/annotations-sidebar.slint:2413
+#: ui/annotations-sidebar.slint:2406
 msgctxt "AnnotationsSidebar"
 msgid "Brush size"
 msgstr "Kích thước cọ"
 
-#: ui/annotations-sidebar.slint:2429
+#: ui/annotations-sidebar.slint:2422
 msgctxt "AnnotationsSidebar"
 msgid "Erase from the selected region"
 msgstr "Tẩy khỏi vùng đã chọn"
 
-#: ui/annotations-sidebar.slint:2437
+#: ui/annotations-sidebar.slint:2430
 msgctxt "AnnotationsSidebar"
 msgid ""
 "Paint over a selected region to extend it, elsewhere to make a new one. Hold "
@@ -3125,7 +3330,7 @@ msgstr ""
 "Tô lên vùng đã chọn để mở rộng vùng đó, tô ở chỗ khác để tạo vùng mới. Giữ "
 "Alt để tẩy; [ và ] để đổi kích thước."
 
-#: ui/annotations-sidebar.slint:2557
+#: ui/annotations-sidebar.slint:2550
 msgctxt "AnnotationsSidebar"
 msgid "Colours"
 msgstr "Màu"

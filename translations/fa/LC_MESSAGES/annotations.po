@@ -21,12 +21,14 @@ msgstr "حاشیه‌نویسی‌ها"
 msgctxt "plugin.toml"
 msgid ""
 "Point, region, line and text annotations with reusable classes, cell "
-"counting, HPF fields and measurements; GeoJSON (QuPath) import and export, "
-"ASAP and Aperio ImageScope XML import."
+"counting, HPF fields and measurements; imports and exports GeoJSON (QuPath), "
+"ASAP and Aperio ImageScope XML and DICOM annotations (bulk annotations and "
+"structured reports), and imports Hamamatsu NDPA."
 msgstr ""
 "حاشیه‌نویسی‌های نقطه‌ای، ناحیه‌ای، خطی و متنی با کلاس‌های قابل استفادهٔ دوباره، "
 "شمارش سلول، میدان‌های HPF و اندازه‌گیری‌ها؛ وارد کردن و صدور GeoJSON (QuPath)، "
-"و وارد کردن XML از ASAP و Aperio ImageScope."
+"XML از ASAP و Aperio ImageScope، و حاشیه‌نویسی‌های DICOM (حاشیه‌نویسی‌های انبوه "
+"و گزارش‌های ساختاریافته)، و وارد کردن Hamamatsu NDPA."
 
 #: src/actions.rs:23
 msgid "The annotations of this slide are still loading; try again in a moment."
@@ -34,7 +36,7 @@ msgstr ""
 "حاشیه‌نویسی‌های این لام هنوز در حال بارگذاری هستند؛ لحظه‌ای بعد دوباره امتحان "
 "کنید."
 
-#: src/actions.rs:27 src/sidebar.rs:1390 src/sidebar.rs:1474
+#: src/actions.rs:27 src/sidebar.rs:1393 src/sidebar.rs:1477
 msgid "That layer no longer exists."
 msgstr "آن لایه دیگر وجود ندارد."
 
@@ -42,11 +44,11 @@ msgstr "آن لایه دیگر وجود ندارد."
 msgid "That annotation no longer exists."
 msgstr "آن حاشیه‌نویسی دیگر وجود ندارد."
 
-#: src/actions.rs:35 src/sidebar.rs:1605
+#: src/actions.rs:35 src/sidebar.rs:1608
 msgid "That class no longer exists."
 msgstr "آن کلاس دیگر وجود ندارد."
 
-#: src/actions.rs:39 src/transfer.rs:648 src/transfer.rs:658
+#: src/actions.rs:39 src/transfer.rs:655 src/transfer.rs:665
 msgid "Layer \"{}\" is locked."
 msgstr "لایهٔ «{}» قفل است."
 
@@ -83,7 +85,7 @@ msgstr ""
 msgid "Count cell"
 msgstr "شمارش سلول"
 
-#: src/actions.rs:218 src/lib.rs:613
+#: src/actions.rs:218 src/lib.rs:614
 msgid "Add point"
 msgstr "افزودن نقطه"
 
@@ -305,7 +307,7 @@ msgstr "تعیین کلید میان‌بر کلاس"
 msgid "Change class colour"
 msgstr "تغییر رنگ کلاس"
 
-#: src/actions.rs:1190 src/sidebar.rs:1358
+#: src/actions.rs:1190 src/sidebar.rs:1361
 msgid "\"{}\" is not a colour."
 msgstr "مقدار «{}» یک رنگ نیست."
 
@@ -317,7 +319,7 @@ msgstr "حذف کلاس"
 msgid "Delete class \"{}\""
 msgstr "حذف کلاس «{}»"
 
-#: src/actions.rs:1243 src/lib.rs:96 src/overlay.rs:164 src/sidebar.rs:151
+#: src/actions.rs:1243 src/lib.rs:97 src/overlay.rs:164 src/sidebar.rs:151
 #: src/sidebar.rs:384
 msgid "Unclassified"
 msgstr "بدون کلاس"
@@ -636,7 +638,7 @@ msgstr[1] ""
 #. Translators: a number of annotations on its own, in two texts: {annotations} in
 #. "Upgraded the annotation database from the pre-1.0 format: {slides}, {annotations}, …"
 #. and {ours} in "This slide's visible layers ({ours}) against the {n} annotations in {name}, …".
-#: src/db/mod.rs:153 src/state.rs:516
+#: src/db/mod.rs:153 src/state.rs:518
 msgid "{n} annotation"
 msgid_plural "{n} annotations"
 msgstr[0] "‏{n} حاشیه‌نویسی"
@@ -662,23 +664,23 @@ msgstr "خواندن {file} ممکن نیست: {error}"
 msgid "{file} is {size} MB; imports are limited to {limit} MB"
 msgstr "حجم {file} برابر ⁨{size} MB⁩ است؛ سقف وارد کردن ⁨{limit} MB⁩ است"
 
-#: src/formats/dicom/mod.rs:605
+#: src/formats/dicom/mod.rs:640
 msgid "There are too many coordinates for one DICOM annotation group."
 msgstr "تعداد مختصات برای یک گروه حاشیه‌نویسی DICOM بیش از حد است."
 
-#: src/formats/dicom/mod.rs:674
+#: src/formats/dicom/mod.rs:709
 msgid "There are too many annotation groups."
 msgstr "تعداد گروه‌های حاشیه‌نویسی بیش از حد است."
 
-#: src/formats/dicom/mod.rs:695
+#: src/formats/dicom/mod.rs:730
 msgid "There are too many annotations in one group."
 msgstr "تعداد حاشیه‌نویسی‌های یک گروه بیش از حد است."
 
-#: src/formats/dicom/mod.rs:736
+#: src/formats/dicom/mod.rs:771 src/formats/dicom/sr/mod.rs:536
 msgid "The slide has no annotations to export."
 msgstr "این لام حاشیه‌نویسی‌ای برای صدور ندارد."
 
-#: src/formats/dicom/mod.rs:872
+#: src/formats/dicom/mod.rs:907 src/formats/dicom/sr/mod.rs:896
 msgid ""
 "It refers to this slide's DICOM image (series {}) and joins its study; the "
 "patient and study attributes are the slide's."
@@ -686,7 +688,7 @@ msgstr ""
 "این فایل به تصویر DICOM این لام (سری {}) ارجاع می‌دهد و به مطالعهٔ آن "
 "می‌پیوندد؛ مشخصه‌های بیمار و مطالعه همان مشخصه‌های لام هستند."
 
-#: src/formats/dicom/mod.rs:876
+#: src/formats/dicom/mod.rs:911
 msgid ""
 "This slide is not a DICOM image, so the file refers to no image: it is a "
 "study of its own with empty patient attributes, and DICOM viewers cannot "
@@ -699,35 +701,35 @@ msgstr ""
 #. Translators: an item of the list in "DICOM bulk annotations cannot
 #. hold {}: …"; {regions} is "in 1 region" or "in 2 regions"; "drawn
 #. without it/them": other viewers draw these regions without their holes.
-#: src/formats/dicom/mod.rs:886
+#: src/formats/dicom/mod.rs:921 src/formats/dicom/sr/mod.rs:905
 msgid "{n} hole {regions} (drawn without it)"
 msgid_plural "{n} holes {regions} (drawn without them)"
 msgstr[0] "‏{n} حفره {regions} (بدون حفره رسم می‌شود)"
 msgstr[1] "‏{n} حفره {regions} (بدون حفره‌ها رسم می‌شود)"
 
 #. Translators: in "{n} holes {regions} (drawn without them)".
-#: src/formats/dicom/mod.rs:890
+#: src/formats/dicom/mod.rs:925 src/formats/dicom/sr/mod.rs:909
 msgid "in {n} region"
 msgid_plural "in {n} regions"
 msgstr[0] "در {n} ناحیه"
 msgstr[1] "در {n} ناحیه"
 
 #. Translators: an item of the list in "DICOM bulk annotations cannot hold {}: …".
-#: src/formats/dicom/mod.rs:897
+#: src/formats/dicom/mod.rs:932
 msgid "the text of {n} text label (written as points)"
 msgid_plural "the text of {n} text labels (written as points)"
 msgstr[0] "متن {n} برچسب متنی (به‌صورت نقطه نوشته می‌شوند)"
 msgstr[1] "متن {n} برچسب متنی (به‌صورت نقطه نوشته می‌شوند)"
 
 #. Translators: an item of the list in "DICOM bulk annotations cannot hold {}: …".
-#: src/formats/dicom/mod.rs:904
+#: src/formats/dicom/mod.rs:939
 msgid "the heads of {n} arrow (written as lines)"
 msgid_plural "the heads of {n} arrows (written as lines)"
 msgstr[0] "سر {n} پیکان (به‌صورت خط نوشته می‌شوند)"
 msgstr[1] "سر {n} پیکان (به‌صورت خط نوشته می‌شوند)"
 
 #. Translators: an item of the list in "DICOM bulk annotations cannot hold {}: …".
-#: src/formats/dicom/mod.rs:911
+#: src/formats/dicom/mod.rs:946
 msgid "the names, descriptions and statuses of {n} annotation"
 msgid_plural "the names, descriptions and statuses of {n} annotations"
 msgstr[0] "نام، توضیحات و وضعیت {n} حاشیه‌نویسی"
@@ -735,7 +737,7 @@ msgstr[1] "نام، توضیحات و وضعیت {n} حاشیه‌نویسی"
 
 #. Translators: {} lists what is lost, such as "the heads of 2 arrows (written
 #. as lines) and the text of 1 text label (written as points)".
-#: src/formats/dicom/mod.rs:919
+#: src/formats/dicom/mod.rs:954
 msgid ""
 "DICOM bulk annotations cannot hold {}: other viewers do not see them, but "
 "eov reads them back from its private attributes."
@@ -744,7 +746,7 @@ msgstr ""
 "نمایشگرهای دیگر آن‌ها را نمی‌بینند، اما eov آن‌ها را از مشخصه‌های خصوصی خود "
 "بازمی‌خواند."
 
-#: src/formats/dicom/mod.rs:924
+#: src/formats/dicom/mod.rs:959
 msgid ""
 "Each layer, class and kind of shape is a group labelled with its class (or "
 "its layer). Authors, comments, properties and times are not exported (eov "
@@ -754,7 +756,7 @@ msgstr ""
 "نویسندگان، نظرها، ویژگی‌ها و زمان‌ها صادر نمی‌شوند (قالب JSON برنامهٔ eov همه‌چیز "
 "را نگه می‌دارد)."
 
-#: src/formats/dicom/mod.rs:928
+#: src/formats/dicom/mod.rs:963 src/formats/dicom/sr/mod.rs:948
 msgid ""
 "{n} annotation with too few points or unusable coordinates was left out."
 msgid_plural ""
@@ -765,16 +767,20 @@ msgstr[1] ""
 "‏{n} حاشیه‌نویسی با نقاط بسیار کم یا مختصات غیرقابل‌استفاده کنار گذاشته شد."
 
 #. Translators: the end of a list, "a, b and c": {first} is "a, b".
-#: src/formats/dicom/mod.rs:943
+#: src/formats/dicom/mod.rs:978
 msgid "{first} and {last}"
 msgstr "‏{first} و {last}"
 
 #. Translators: between the items of a list ("a, b and c").
-#: src/formats/dicom/mod.rs:946
+#: src/formats/dicom/mod.rs:981
 msgid ", "
 msgstr "، "
 
-#: src/formats/dicom/mod.rs:978
+#: src/formats/dicom/mod.rs:1021
+msgid "Made for this slide (its DICOM frame of reference)."
+msgstr "برای همین لام ساخته شده است (چارچوب مرجع DICOM آن)."
+
+#: src/formats/dicom/mod.rs:1029
 msgid ""
 "Made for a DICOM slide; this one is not a DICOM image, so whether the "
 "annotations belong to it cannot be checked. Coordinates are taken as level-0 "
@@ -784,15 +790,15 @@ msgstr ""
 "بررسی کرد که حاشیه‌نویسی‌ها به آن تعلق دارند یا نه. مختصات به‌عنوان پیکسل‌های "
 "سطح 0 این لام در نظر گرفته می‌شوند."
 
-#: src/formats/dicom/mod.rs:987
+#: src/formats/dicom/mod.rs:1038
 msgid "Made for this slide (its DICOM image)."
 msgstr "برای همین لام ساخته شده است (تصویر DICOM آن)."
 
-#: src/formats/dicom/mod.rs:994
+#: src/formats/dicom/mod.rs:1045
 msgid "Made for this slide (its DICOM series)."
 msgstr "برای همین لام ساخته شده است (سری DICOM آن)."
 
-#: src/formats/dicom/mod.rs:998
+#: src/formats/dicom/mod.rs:1049
 msgid ""
 "Made for another image of this slide's DICOM series (another resolution "
 "level?), whose pixels may not be level-0 pixels."
@@ -800,52 +806,44 @@ msgstr ""
 "برای تصویر دیگری از سری DICOM این لام ساخته شده است (سطح وضوح دیگری؟) که "
 "ممکن است پیکسل‌هایش پیکسل‌های سطح 0 نباشند."
 
-#: src/formats/dicom/mod.rs:1005
+#: src/formats/dicom/mod.rs:1056
 msgid "Made for a different DICOM slide (it refers to other images)."
 msgstr "برای لام DICOM دیگری ساخته شده است (به تصاویر دیگری ارجاع می‌دهد)."
 
-#: src/formats/dicom/mod.rs:1014
+#: src/formats/dicom/mod.rs:1066
 msgid ""
 "This DICOM file is a slide image (VL Whole Slide Microscopy), not "
 "annotations: open it as a slide. Annotations are read from Microscopy Bulk "
-"Simple Annotations objects (modality ANN)."
+"Simple Annotations (modality ANN) and structured reports (modality SR)."
 msgstr ""
 "این فایل DICOM تصویر یک لام است (VL Whole Slide Microscopy)، نه حاشیه‌نویسی: "
 "آن را به‌عنوان لام باز کنید. حاشیه‌نویسی‌ها از اشیای Microscopy Bulk Simple "
-"Annotations (مدالیتهٔ ANN) خوانده می‌شوند."
+"Annotations (مدالیتهٔ ANN) و گزارش‌های ساختاریافته (مدالیتهٔ SR) خوانده می‌شوند."
 
-#: src/formats/dicom/mod.rs:1018
-msgid ""
-"This DICOM file is a structured report (SR). eov reads DICOM annotations "
-"from Microscopy Bulk Simple Annotations objects (modality ANN), not from "
-"structured reports."
-msgstr ""
-"این فایل DICOM یک گزارش ساختاریافته (SR) است. برنامهٔ eov حاشیه‌نویسی‌های DICOM "
-"را از اشیای Microscopy Bulk Simple Annotations (مدالیتهٔ ANN) می‌خواند، نه از "
-"گزارش‌های ساختاریافته."
-
-#: src/formats/dicom/mod.rs:1021
+#: src/formats/dicom/mod.rs:1069
 msgid "This DICOM file does not say what it holds (it has no SOP Class UID)."
 msgstr "این فایل DICOM مشخص نمی‌کند چه چیزی در خود دارد (SOP Class UID ندارد)."
 
-#: src/formats/dicom/mod.rs:1024
+#: src/formats/dicom/mod.rs:1072
 msgid ""
 "This DICOM file is not an annotation object (SOP class {}); eov reads "
-"Microscopy Bulk Simple Annotations (modality ANN)."
+"Microscopy Bulk Simple Annotations (modality ANN) and structured reports "
+"(modality SR)."
 msgstr ""
 "این فایل DICOM شیء حاشیه‌نویسی نیست (SOP class {})؛ برنامهٔ eov اشیای "
-"Microscopy Bulk Simple Annotations (مدالیتهٔ ANN) را می‌خواند."
+"Microscopy Bulk Simple Annotations (مدالیتهٔ ANN) و گزارش‌های ساختاریافته "
+"(مدالیتهٔ SR) را می‌خواند."
 
-#: src/formats/dicom/mod.rs:1047
+#: src/formats/dicom/mod.rs:1095
 msgid "eov's private description of the slide is unreadable and was ignored."
 msgstr "توضیحات خصوصی eov دربارهٔ لام خوانا نیست و نادیده گرفته شد."
 
 #. Translators: {} says what is wrong with the file, in English.
-#: src/formats/dicom/mod.rs:1080
+#: src/formats/dicom/mod.rs:1142
 msgid "The DICOM file cannot be read: {}."
 msgstr "فایل DICOM خوانده نمی‌شود: {}."
 
-#: src/formats/dicom/mod.rs:1099
+#: src/formats/dicom/mod.rs:1164
 msgid ""
 "This file holds 3D annotations: their coordinates are millimetres in the "
 "slide's frame of reference (DICOM SCOORD3D), and eov places annotations by "
@@ -856,7 +854,7 @@ msgstr ""
 "پیکسل‌های سطح 0 قرار می‌دهد. فقط حاشیه‌نویسی‌های دوبعدی (پیکسلی) را می‌توان وارد "
 "کرد."
 
-#: src/formats/dicom/mod.rs:1104
+#: src/formats/dicom/mod.rs:1169
 msgid ""
 "The file does not say whether its coordinates are 2D or 3D (Annotation "
 "Coordinate Type is missing)."
@@ -864,14 +862,14 @@ msgstr ""
 "فایل مشخص نمی‌کند که مختصاتش دوبعدی است یا سه‌بعدی (Annotation Coordinate Type "
 "وجود ندارد)."
 
-#: src/formats/dicom/mod.rs:1109
+#: src/formats/dicom/mod.rs:1174
 msgid ""
 "The file's coordinates are of an unknown type (\"{}\"); 2D annotations can "
 "be imported."
 msgstr ""
 "نوع مختصات فایل نامعلوم است («{}»)؛ حاشیه‌نویسی‌های دوبعدی را می‌توان وارد کرد."
 
-#: src/formats/dicom/mod.rs:1126
+#: src/formats/dicom/mod.rs:1191
 msgid ""
 "The annotations' pixel coordinates are relative to single frames (tiles) of "
 "the image (Pixel Origin Interpretation FRAME), which eov cannot place; "
@@ -881,7 +879,7 @@ msgstr ""
 "Origin Interpretation FRAME) که eov نمی‌تواند آن‌ها را جای‌گذاری کند؛ مختصات "
 "نسبت به کل تصویر (VOLUME) را می‌توان وارد کرد."
 
-#: src/formats/dicom/mod.rs:1130
+#: src/formats/dicom/mod.rs:1195 src/formats/dicom/sr/mod.rs:1783
 msgid ""
 "Unknown pixel origin interpretation \"{}\"; coordinates are taken relative "
 "to the whole image."
@@ -889,11 +887,11 @@ msgstr ""
 "تفسیر مبدأ پیکسل «{}» نامعلوم است؛ مختصات نسبت به کل تصویر در نظر گرفته "
 "می‌شوند."
 
-#: src/formats/dicom/mod.rs:1136
+#: src/formats/dicom/mod.rs:1201
 msgid "The DICOM file has no annotation groups."
 msgstr "فایل DICOM هیچ گروه حاشیه‌نویسی‌ای ندارد."
 
-#: src/formats/dicom/mod.rs:1146
+#: src/formats/dicom/mod.rs:1211 src/formats/dicom/sr/mod.rs:1794
 msgid ""
 "{n} rectangle or ellipse not aligned with the image axes became a polygon."
 msgid_plural ""
@@ -903,19 +901,19 @@ msgstr[0] ""
 msgstr[1] ""
 "‏{n} مستطیل و بیضی که با محورهای تصویر هم‌راستا نبودند به چندضلعی تبدیل شدند."
 
-#: src/formats/dicom/mod.rs:1178
+#: src/formats/dicom/mod.rs:1243
 msgid "annotation group with lines or polygons without a point index list"
 msgstr "گروه حاشیه‌نویسی دارای خط یا چندضلعی بدون فهرست اندیس نقاط"
 
-#: src/formats/dicom/mod.rs:1182
+#: src/formats/dicom/mod.rs:1247
 msgid "annotation group with an unreadable point index list"
 msgstr "گروه حاشیه‌نویسی با فهرست اندیس نقاط ناخوانا"
 
-#: src/formats/dicom/mod.rs:1197
+#: src/formats/dicom/mod.rs:1262
 msgid "annotation group with lines or polygons with an empty point index list"
 msgstr "گروه حاشیه‌نویسی دارای خط یا چندضلعی با فهرست اندیس نقاط خالی"
 
-#: src/formats/dicom/mod.rs:1211
+#: src/formats/dicom/mod.rs:1276
 msgid ""
 "The point index list of \"{}\" counts points rather than coordinate values; "
 "it was read that way."
@@ -923,50 +921,50 @@ msgstr ""
 "فهرست اندیس نقاط «{}» به‌جای مقادیر مختصات، نقاط را می‌شمارد؛ به همین صورت "
 "خوانده شد."
 
-#: src/formats/dicom/mod.rs:1217
+#: src/formats/dicom/mod.rs:1282
 msgid ""
 "annotation group with a point index list that does not fit its coordinates"
 msgstr "گروه حاشیه‌نویسی با فهرست اندیس نقاطی که با مختصاتش جور درنمی‌آید"
 
 #. Translators: a reason why a measurement of an imported file was skipped.
-#: src/formats/dicom/mod.rs:1333
+#: src/formats/dicom/mod.rs:1398
 msgid "measurement without values"
 msgstr "اندازه‌گیری بدون مقدار"
 
-#: src/formats/dicom/mod.rs:1340
+#: src/formats/dicom/mod.rs:1405
 msgid "measurement with unreadable values"
 msgstr "اندازه‌گیری با مقادیر ناخوانا"
 
-#: src/formats/dicom/mod.rs:1352
+#: src/formats/dicom/mod.rs:1417
 msgid "measurement that does not match its annotations"
 msgstr "اندازه‌گیری‌ای که با حاشیه‌نویسی‌هایش مطابقت ندارد"
 
 #. Translators: a reason why a group of an imported file was skipped.
-#: src/formats/dicom/mod.rs:1398
+#: src/formats/dicom/mod.rs:1463
 msgid "annotation group without coordinates"
 msgstr "گروه حاشیه‌نویسی بدون مختصات"
 
-#: src/formats/dicom/mod.rs:1402
+#: src/formats/dicom/mod.rs:1467
 msgid "annotation group with unreadable coordinates"
 msgstr "گروه حاشیه‌نویسی با مختصات ناخوانا"
 
-#: src/formats/dicom/mod.rs:1408
+#: src/formats/dicom/mod.rs:1473
 msgid "annotation group whose coordinates are not (column, row) pairs"
 msgstr "گروه حاشیه‌نویسی‌ای که مختصاتش زوج‌های (ستون، سطر) نیست"
 
-#: src/formats/dicom/mod.rs:1426
+#: src/formats/dicom/mod.rs:1491
 msgid "rectangles or ellipses without four points each"
 msgstr "مستطیل‌ها یا بیضی‌هایی که هرکدام چهار نقطه ندارند"
 
-#: src/formats/dicom/mod.rs:1439
+#: src/formats/dicom/mod.rs:1504
 msgid "annotation group without a graphic type"
 msgstr "گروه حاشیه‌نویسی بدون نوع گرافیکی"
 
-#: src/formats/dicom/mod.rs:1443
+#: src/formats/dicom/mod.rs:1508
 msgid "annotation group of graphic type {}"
 msgstr "گروه حاشیه‌نویسی با نوع گرافیکی {}"
 
-#: src/formats/dicom/mod.rs:1451
+#: src/formats/dicom/mod.rs:1516
 msgid ""
 "\"{name}\" says it has {n} annotation, but its coordinates hold {held}; the "
 "coordinates were read."
@@ -980,7 +978,7 @@ msgstr[1] ""
 "گروه «{name}» اعلام می‌کند {n} حاشیه‌نویسی دارد، اما مختصاتش {held} حاشیه‌نویسی "
 "را در بر دارد؛ مختصات خوانده شد."
 
-#: src/formats/dicom/mod.rs:1463
+#: src/formats/dicom/mod.rs:1528
 msgid ""
 "eov's private attributes of \"{}\" are unreadable; the group was read from "
 "its DICOM attributes alone."
@@ -988,13 +986,212 @@ msgstr ""
 "مشخصه‌های خصوصی eov در «{}» خوانا نیستند؛ گروه فقط از روی مشخصه‌های DICOM آن "
 "خوانده شد."
 
-#: src/formats/dicom/mod.rs:1529
+#: src/formats/dicom/mod.rs:1594 src/formats/dicom/sr/mod.rs:1412
 msgid "annotations beyond the limit of {} per file"
 msgstr "حاشیه‌نویسی‌های فراتر از سقف {} در هر فایل"
 
-#: src/formats/dicom/mod.rs:1537
+#: src/formats/dicom/mod.rs:1602 src/formats/dicom/sr/mod.rs:1124
+#: src/formats/dicom/sr/mod.rs:1355
 msgid "annotation with non-finite coordinates"
 msgstr "حاشیه‌نویسی با مختصات نامتناهی"
+
+#: src/formats/dicom/sr/mod.rs:346
+msgid ""
+"A DICOM structured report places annotations in the slide coordinates "
+"(millimetres) of a DICOM slide, and this slide is not a DICOM image. Export "
+"DICOM bulk annotations or eov JSON instead."
+msgstr ""
+"گزارش ساختاریافتهٔ DICOM حاشیه‌نویسی‌ها را در مختصات لام (میلی‌متر) یک لام DICOM "
+"قرار می‌دهد، اما این لام تصویر DICOM نیست. به‌جای آن حاشیه‌نویسی‌های انبوه DICOM "
+"یا eov JSON را صادر کنید."
+
+#. Translators: {} is the name of a DICOM attribute, in English
+#. ("Image Orientation (Slide)").
+#: src/formats/dicom/sr/mod.rs:351
+msgid ""
+"A DICOM structured report places annotations in the slide coordinates "
+"(millimetres) of a DICOM slide, and this slide does not give a usable {}. "
+"Export DICOM bulk annotations instead."
+msgstr ""
+"گزارش ساختاریافتهٔ DICOM حاشیه‌نویسی‌ها را در مختصات لام (میلی‌متر) یک لام DICOM "
+"قرار می‌دهد، اما این لام {} قابل استفاده‌ای ندارد. به‌جای آن حاشیه‌نویسی‌های "
+"انبوه DICOM را صادر کنید."
+
+#: src/formats/dicom/sr/mod.rs:650
+msgid ""
+"None of the slide's annotations can be a region of a DICOM structured report "
+"(lines and arrows cannot). Export DICOM bulk annotations instead."
+msgstr ""
+"هیچ‌یک از حاشیه‌نویسی‌های لام نمی‌تواند ناحیه‌ای از یک گزارش ساختاریافتهٔ DICOM "
+"باشد (خط‌ها و پیکان‌ها نمی‌توانند). به‌جای آن حاشیه‌نویسی‌های انبوه DICOM را صادر "
+"کنید."
+
+#: src/formats/dicom/sr/mod.rs:778
+msgid ""
+"There are too many annotations for one DICOM structured report, which holds "
+"a measurement group for each. Export DICOM bulk annotations instead."
+msgstr ""
+"تعداد حاشیه‌نویسی‌ها برای یک گزارش ساختاریافتهٔ DICOM، که برای هر کدام یک گروه "
+"اندازه‌گیری دارد، بیش از حد است. به‌جای آن حاشیه‌نویسی‌های انبوه DICOM را صادر "
+"کنید."
+
+#. Translators: an item of the list in "A DICOM structured report cannot
+#. hold {}: …" (lines and arrows are annotations drawn on the slide).
+#: src/formats/dicom/sr/mod.rs:917
+msgid "{n} line or arrow"
+msgid_plural "{n} lines and arrows"
+msgstr[0] "‏{n} خط یا پیکان"
+msgstr[1] "‏{n} خط و پیکان"
+
+#. Translators: an item of the list in "A DICOM structured report cannot
+#. hold {}: …"; statuses are review statuses (draft, verified, rejected).
+#: src/formats/dicom/sr/mod.rs:924
+msgid "the descriptions and statuses of {n} annotation"
+msgid_plural "the descriptions and statuses of {n} annotations"
+msgstr[0] "توضیحات و وضعیت {n} حاشیه‌نویسی"
+msgstr[1] "توضیحات و وضعیت {n} حاشیه‌نویسی"
+
+#. Translators: {} lists what is lost, such as "2 holes in 1 region (drawn
+#. without them) and 1 line or arrow".
+#: src/formats/dicom/sr/mod.rs:932
+msgid ""
+"A DICOM structured report cannot hold {}: other viewers do not see them, but "
+"eov reads them back from its private attributes."
+msgstr ""
+"گزارش ساختاریافتهٔ DICOM نمی‌تواند این موارد را در خود نگه دارد: {}. "
+"نمایشگرهای دیگر آن‌ها را نمی‌بینند، اما eov آن‌ها را از مشخصه‌های خصوصی خود "
+"بازمی‌خواند."
+
+#. Translators: "measurement group", "tracking identifier" and "finding" are
+#. the names DICOM gives these parts of a structured report.
+#: src/formats/dicom/sr/mod.rs:939
+msgid ""
+"Each annotation is a measurement group in the slide's coordinates, with its "
+"name as tracking identifier and its class as finding. Authors, comments, "
+"properties and times are not exported (eov JSON keeps everything)."
+msgstr ""
+"هر حاشیه‌نویسی یک گروه اندازه‌گیری در مختصات لام است؛ نام آن شناسهٔ ردیابی و "
+"کلاس آن یافته است. نویسندگان، نظرها، ویژگی‌ها و زمان‌ها صادر نمی‌شوند (قالب "
+"JSON برنامهٔ eov همه‌چیز را نگه می‌دارد)."
+
+#: src/formats/dicom/sr/mod.rs:943
+msgid ""
+"The slide does not describe exactly one specimen, so the report is about the "
+"patient; viewers that show only reports about a specimen (such as Slim) do "
+"not show it."
+msgstr ""
+"این لام دقیقاً یک نمونه را توصیف نمی‌کند، بنابراین گزارش دربارهٔ بیمار است؛ "
+"نمایشگرهایی که فقط گزارش‌های دربارهٔ یک نمونه را نشان می‌دهند (مانند Slim) آن "
+"را نشان نمی‌دهند."
+
+#: src/formats/dicom/sr/mod.rs:1110 src/formats/dicom/sr/mod.rs:1169
+#: src/formats/dicom/sr/mod.rs:1299 src/formats/dicom/sr/mod.rs:1331
+#: src/formats/dicom/sr/mod.rs:1632
+msgid "annotation with unusable coordinates"
+msgstr "حاشیه‌نویسی با مختصات غیرقابل استفاده"
+
+#. Translators: a reason why an annotation of an imported file was
+#. skipped; {} is a DICOM graphic type ("ELLIPSOID", "CIRCLE").
+#: src/formats/dicom/sr/mod.rs:1216
+msgid "annotation of graphic type {}"
+msgstr "حاشیه‌نویسی با نوع گرافیکی {}"
+
+#. Translators: a reason why an annotation of an imported file was
+#. skipped: its coordinates are relative to one tile of the image.
+#: src/formats/dicom/sr/mod.rs:1283
+msgid "annotation relative to a single frame (tile) of the image"
+msgstr "حاشیه‌نویسی نسبت به یک فریم (کاشی) از تصویر"
+
+#: src/formats/dicom/sr/mod.rs:1502
+msgid "measurement group without spatial coordinates"
+msgstr "گروه اندازه‌گیری بدون مختصات مکانی"
+
+#: src/formats/dicom/sr/mod.rs:1666
+msgid ""
+"The structured report places its annotations in the slide coordinates "
+"(millimetres) of a DICOM slide, and this slide is not a DICOM image, so they "
+"cannot be placed on it."
+msgstr ""
+"گزارش ساختاریافته حاشیه‌نویسی‌هایش را در مختصات لام (میلی‌متر) یک لام DICOM "
+"قرار می‌دهد، اما این لام تصویر DICOM نیست، بنابراین نمی‌توان آن‌ها را روی آن "
+"قرار داد."
+
+#. Translators: {} is the name of a DICOM attribute, in English
+#. ("Image Orientation (Slide)").
+#: src/formats/dicom/sr/mod.rs:1671
+msgid ""
+"The structured report places its annotations in slide coordinates "
+"(millimetres), and this slide does not give a usable {}, which is needed to "
+"convert them to pixels."
+msgstr ""
+"گزارش ساختاریافته حاشیه‌نویسی‌هایش را در مختصات لام (میلی‌متر) قرار می‌دهد، اما "
+"این لام {} قابل استفاده‌ای ندارد که برای تبدیل آن‌ها به پیکسل لازم است."
+
+#: src/formats/dicom/sr/mod.rs:1687
+msgid ""
+"This DICOM structured report is of a kind that holds no image annotations "
+"(SOP class {}). eov reads measurement reports in Enhanced, Comprehensive, "
+"Comprehensive 3D and Extensible SR."
+msgstr ""
+"این گزارش ساختاریافتهٔ DICOM از نوعی است که حاشیه‌نویسی تصویر ندارد (SOP class "
+"{}). برنامهٔ eov گزارش‌های اندازه‌گیری Enhanced، Comprehensive، Comprehensive "
+"3D و Extensible SR را می‌خواند."
+
+#: src/formats/dicom/sr/mod.rs:1695
+msgid ""
+"This structured report holds no measurement groups (it is not a TID 1500 "
+"measurement report), so it has no annotations eov can read."
+msgstr ""
+"این گزارش ساختاریافته هیچ گروه اندازه‌گیری ندارد (گزارش اندازه‌گیری TID 1500 "
+"نیست)، بنابراین حاشیه‌نویسی‌ای ندارد که eov بتواند بخواند."
+
+#: src/formats/dicom/sr/mod.rs:1707
+msgid ""
+"eov's private attributes in this report are unreadable; it was read from its "
+"DICOM content alone."
+msgstr ""
+"مشخصه‌های خصوصی eov در این گزارش خوانا نیستند؛ گزارش فقط از محتوای DICOM آن "
+"خوانده شد."
+
+#: src/formats/dicom/sr/mod.rs:1749
+msgid ""
+"The structured report's measurement groups have no image regions (spatial "
+"coordinates), so there is nothing to draw."
+msgstr ""
+"گروه‌های اندازه‌گیری گزارش ساختاریافته ناحیهٔ تصویر (مختصات مکانی) ندارند، "
+"بنابراین چیزی برای رسم نیست."
+
+#. Translators: a reason why an annotation of an imported file was
+#. skipped: its coordinates are millimetres on the glass slide.
+#: src/formats/dicom/sr/mod.rs:1763
+msgid ""
+"annotation in slide coordinates (millimetres), which cannot be placed on "
+"this slide"
+msgstr "حاشیه‌نویسی در مختصات لام (میلی‌متر) که نمی‌توان روی این لام قرار داد"
+
+#: src/formats/dicom/sr/mod.rs:1770
+msgid ""
+"The structured report's annotations are in the slide coordinates of another "
+"DICOM slide (another frame of reference), so they cannot be placed on this "
+"one."
+msgstr ""
+"حاشیه‌نویسی‌های گزارش ساختاریافته در مختصات لام DICOM دیگری (چارچوب مرجع دیگر) "
+"هستند، بنابراین نمی‌توان آن‌ها را روی این لام قرار داد."
+
+#. Translators: a reason why an annotation of an imported file was skipped.
+#: src/formats/dicom/sr/mod.rs:1776
+msgid "annotation in the slide coordinates of another DICOM slide"
+msgstr "حاشیه‌نویسی در مختصات لام DICOM دیگر"
+
+#: src/formats/dicom/sr/mod.rs:1789
+msgid ""
+"Some annotations drawn on a whole slide image do not say whether their pixel "
+"coordinates are relative to the whole image or to one frame (Pixel Origin "
+"Interpretation is missing); they were placed relative to the whole image."
+msgstr ""
+"برخی از حاشیه‌نویسی‌هایی که روی تصویر کل لام رسم شده‌اند مشخص نمی‌کنند مختصات "
+"پیکسلی آن‌ها نسبت به کل تصویر است یا یک فریم (Pixel Origin Interpretation "
+"موجود نیست)؛ نسبت به کل تصویر قرار داده شدند."
 
 #: src/formats/eov.rs:209
 msgid ""
@@ -1104,12 +1301,12 @@ msgstr "ویژگی‌های فراتر از سقف {} برای هر حاشیه�
 msgid "The GeoJSON file contains no features."
 msgstr "فایل GeoJSON هیچ عارضه‌ای (feature) ندارد."
 
-#: src/formats/mod.rs:240
+#: src/formats/mod.rs:251
 msgid "This .dcm file is not a DICOM file (\"DICM\" is missing at byte 128)."
 msgstr ""
 "این فایل ⁨.dcm⁩ یک فایل DICOM نیست (عبارت «DICM» در بایت 128 وجود ندارد)."
 
-#: src/formats/mod.rs:242
+#: src/formats/mod.rs:253
 msgid ""
 "The file is not UTF-8 text or DICOM, so it is not a supported annotation "
 "file."
@@ -1117,21 +1314,22 @@ msgstr ""
 "این فایل نه متن UTF-8 است و نه DICOM، بنابراین فایل حاشیه‌نویسی پشتیبانی‌شده‌ای "
 "نیست."
 
-#: src/formats/mod.rs:250
+#: src/formats/mod.rs:261
 msgid "The file is not valid JSON: {}"
 msgstr "این فایل JSON معتبر نیست: {}"
 
-#: src/formats/mod.rs:257
+#: src/formats/mod.rs:268
 msgid "This JSON file is neither GeoJSON nor an eov annotation export."
 msgstr "این فایل JSON نه GeoJSON است و نه فایل صادرشدهٔ حاشیه‌نویسی eov."
 
-#: src/formats/mod.rs:263
+#: src/formats/mod.rs:274
 msgid ""
-"Unsupported file: expected GeoJSON, eov JSON, ASAP XML, ImageScope XML, NDPA "
-"or DICOM bulk annotations."
+"Unsupported file: expected GeoJSON, eov JSON, ASAP XML, ImageScope XML, "
+"NDPA, DICOM bulk annotations or a DICOM structured report."
 msgstr ""
 "فایل پشتیبانی نمی‌شود: انتظار می‌رفت GeoJSON، JSON برنامهٔ eov، XML از ASAP، "
-"XML از ImageScope، NDPA یا حاشیه‌نویسی‌های انبوه DICOM باشد."
+"XML از ImageScope، NDPA، حاشیه‌نویسی‌های انبوه DICOM یا یک گزارش ساختاریافتهٔ "
+"DICOM باشد."
 
 #: src/formats/ndpa.rs:62
 msgid ""
@@ -1277,32 +1475,32 @@ msgstr "چندضلعی هیچ مساحتی را در بر نمی‌گیرد."
 msgid "The polygon is outside the slide."
 msgstr "چندضلعی بیرون از لام است."
 
-#: src/lib.rs:80 src/lib.rs:202
+#: src/lib.rs:81 src/lib.rs:203
 msgid "Annotations"
 msgstr "حاشیه‌نویسی‌ها"
 
-#: src/lib.rs:85
+#: src/lib.rs:86
 msgid "Show or hide annotations on this slide"
 msgstr "نمایش یا پنهان کردن حاشیه‌نویسی‌های این لام"
 
-#: src/lib.rs:102
+#: src/lib.rs:103
 msgid "Counting {}"
 msgstr "شمارش {}"
 
-#: src/lib.rs:104
+#: src/lib.rs:105
 msgid "Counting {class}, Shift+click: {alternate}"
 msgstr "شمارش {class}، Shift+کلیک: {alternate}"
 
-#: src/lib.rs:109
+#: src/lib.rs:110
 msgid "Counting {class}, Alt+click: {immune}"
 msgstr "شمارش {class}، Alt+کلیک: {immune}"
 
-#: src/lib.rs:114
+#: src/lib.rs:115
 msgid "Counting {class}, Shift+click: {alternate}, Alt+click: {immune}"
 msgstr "شمارش {class}، Shift+کلیک: {alternate}، Alt+کلیک: {immune}"
 
 #. Translators: HPF is a high-power field.
-#: src/lib.rs:123
+#: src/lib.rs:124
 msgid ""
 "The dashed circle is one HPF: click to place a field, drag to pan, Esc to "
 "leave"
@@ -1310,89 +1508,89 @@ msgstr ""
 "دایرهٔ خط‌چین یک HPF است: برای قرار دادن میدان کلیک کنید، برای جابه‌جایی بکشید "
 "و برای خروج Esc را بزنید"
 
-#: src/lib.rs:125
+#: src/lib.rs:126
 msgid "Click to select, drag to select several; drag handles to edit"
 msgstr ""
 "برای انتخاب کلیک کنید، برای انتخاب چند مورد بکشید؛ برای ویرایش، دستگیره‌ها را "
 "بکشید"
 
-#: src/lib.rs:127
+#: src/lib.rs:128
 msgid "Drawing {}"
 msgstr "رسم {}"
 
 #. Translators: {} is the name of a file format ("GeoJSON").
-#: src/lib.rs:441
+#: src/lib.rs:442
 msgid "{} · cannot be placed on this slide"
 msgstr "قالب {} · روی این لام قابل جای‌گذاری نیست"
 
 #. Translators: {format} is the name of a file format ("GeoJSON");
 #. {layers} is "in 1 layer" or "in 3 layers" (translated on its own).
-#: src/lib.rs:448
+#: src/lib.rs:449
 msgid "{format} · {n} annotation {layers}"
 msgid_plural "{format} · {n} annotations {layers}"
 msgstr[0] "قالب {format} · {n} حاشیه‌نویسی {layers}"
 msgstr[1] "قالب {format} · {n} حاشیه‌نویسی {layers}"
 
-#: src/lib.rs:455
+#: src/lib.rs:456
 msgid "{n} class"
 msgid_plural "{n} classes"
 msgstr[0] "‏{n} کلاس"
 msgstr[1] "‏{n} کلاس"
 
-#: src/lib.rs:465
+#: src/lib.rs:466
 msgid "Layers with the same name already exist: {}"
 msgstr "لایه‌هایی با همین نام از قبل وجود دارند: {}"
 
-#: src/lib.rs:497 src/transfer.rs:373
+#: src/lib.rs:498 src/transfer.rs:373
 msgid "Import annotations"
 msgstr "وارد کردن حاشیه‌نویسی‌ها"
 
-#: src/lib.rs:507
+#: src/lib.rs:508
 msgid "Cannot show the import dialog"
 msgstr "نمایش کادر گفتگوی وارد کردن ممکن نیست"
 
-#: src/lib.rs:641 src/sidebar.rs:1490
+#: src/lib.rs:642 src/sidebar.rs:1493
 msgid "Lock"
 msgstr "قفل کردن"
 
-#: src/lib.rs:643 src/sidebar.rs:1492
+#: src/lib.rs:644 src/sidebar.rs:1495
 msgid "Unlock"
 msgstr "باز کردن قفل"
 
-#: src/lib.rs:789
+#: src/lib.rs:790
 msgid "Could not save the annotation settings"
 msgstr "ذخیرهٔ تنظیمات حاشیه‌نویسی‌ها ممکن نشد"
 
-#: src/lib.rs:1063
+#: src/lib.rs:1064
 msgid "Show in annotations panel"
 msgstr "نمایش در پانل حاشیه‌نویسی‌ها"
 
-#: src/lib.rs:1064
+#: src/lib.rs:1065
 msgid "Copy measurements"
 msgstr "کپی اندازه‌گیری‌ها"
 
-#: src/lib.rs:1066
+#: src/lib.rs:1067
 msgid "Unlock annotation"
 msgstr "باز کردن قفل حاشیه‌نویسی"
 
-#: src/lib.rs:1068
+#: src/lib.rs:1069
 msgid "Lock annotation"
 msgstr "قفل کردن حاشیه‌نویسی"
 
-#: src/lib.rs:1077
+#: src/lib.rs:1078
 msgctxt "Context menu"
 msgid "Delete annotation"
 msgstr "حذف حاشیه‌نویسی"
 
-#: src/lib.rs:1083
+#: src/lib.rs:1084
 msgid "Add point here"
 msgstr "افزودن نقطه در اینجا"
 
-#: src/lib.rs:1084
+#: src/lib.rs:1085
 msgid "Place HPF field here"
 msgstr "قرار دادن میدان HPF در اینجا"
 
-#: src/lib.rs:1085
+#: src/lib.rs:1086
 msgid "Annotations panel"
 msgstr "پانل حاشیه‌نویسی‌ها"
 
@@ -1432,19 +1630,19 @@ msgstr "بدون اندازهٔ پیکسل: مقادیر بر حسب پیکسل�
 msgid "One pixel axis missing; assumed square pixels"
 msgstr "اندازهٔ پیکسل در یک محور وجود ندارد؛ پیکسل‌ها مربعی فرض شدند"
 
-#: src/model.rs:49 ui/annotations-sidebar.slint:515
+#: src/model.rs:49 ui/annotations-sidebar.slint:517
 msgctxt "Review status"
 msgid "Draft"
 msgstr "پیش‌نویس"
 
 #: src/model.rs:50 ui/annotations-sidebar.slint:284
-#: ui/annotations-sidebar.slint:515
+#: ui/annotations-sidebar.slint:517
 msgctxt "Review status"
 msgid "Verified"
 msgstr "تأییدشده"
 
 #: src/model.rs:51 ui/annotations-sidebar.slint:284
-#: ui/annotations-sidebar.slint:515
+#: ui/annotations-sidebar.slint:517
 msgctxt "Review status"
 msgid "Rejected"
 msgstr "ردشده"
@@ -1819,67 +2017,67 @@ msgstr "درخواست تأیید ممکن نیست"
 msgid "Open a slide first."
 msgstr "ابتدا یک لام باز کنید."
 
-#: src/sidebar.rs:1213
+#: src/sidebar.rs:1216
 msgid "Compare with another reader's file first."
 msgstr "ابتدا با فایل ارزیاب دیگری مقایسه کنید."
 
-#: src/sidebar.rs:1219
+#: src/sidebar.rs:1222
 msgid "Export all annotations"
 msgstr "صدور همهٔ حاشیه‌نویسی‌ها"
 
-#: src/sidebar.rs:1222
+#: src/sidebar.rs:1225
 msgid "eov annotation archive"
 msgstr "آرشیو حاشیه‌نویسی eov"
 
-#: src/sidebar.rs:1229
+#: src/sidebar.rs:1232
 msgid "Back up the annotation database"
 msgstr "پشتیبان‌گیری از پایگاه دادهٔ حاشیه‌نویسی‌ها"
 
-#: src/sidebar.rs:1232 src/sidebar.rs:1242
+#: src/sidebar.rs:1235 src/sidebar.rs:1245
 msgid "SQLite database"
 msgstr "پایگاه دادهٔ SQLite"
 
-#: src/sidebar.rs:1239
+#: src/sidebar.rs:1242
 msgid ""
 "Merge an annotation database (a backup, or annotations.db of eov before 1.0)"
 msgstr ""
 "ادغام یک پایگاه دادهٔ حاشیه‌نویسی (نسخهٔ پشتیبان یا فایل annotations.db از eov "
 "پیش از 1.0)"
 
-#: src/sidebar.rs:1308
+#: src/sidebar.rs:1311
 msgid "Show or hide layer"
 msgstr "نمایش یا پنهان کردن لایه"
 
-#: src/sidebar.rs:1322
+#: src/sidebar.rs:1325
 msgid "Layer opacity"
 msgstr "کدری لایه"
 
-#: src/sidebar.rs:1337
+#: src/sidebar.rs:1340
 msgid "Lock layer"
 msgstr "قفل کردن لایه"
 
-#: src/sidebar.rs:1339
+#: src/sidebar.rs:1342
 msgid "Unlock layer"
 msgstr "باز کردن قفل لایه"
 
-#: src/sidebar.rs:1354
+#: src/sidebar.rs:1357
 msgid "Change layer colour"
 msgstr "تغییر رنگ لایه"
 
-#: src/sidebar.rs:1370
+#: src/sidebar.rs:1373
 msgid "Edit layer notes"
 msgstr "ویرایش یادداشت‌های لایه"
 
-#: src/sidebar.rs:1387
+#: src/sidebar.rs:1390
 msgid "The slide is still loading."
 msgstr "لام هنوز در حال بارگذاری است."
 
-#: src/sidebar.rs:1396
+#: src/sidebar.rs:1399
 msgctxt "Dialog title"
 msgid "Delete layer"
 msgstr "حذف لایه"
 
-#: src/sidebar.rs:1398
+#: src/sidebar.rs:1401
 msgid ""
 "Delete layer \"{name}\" and its {n} annotation? You can undo this with "
 "Ctrl+Z (⌘Z)."
@@ -1893,69 +2091,69 @@ msgstr[1] ""
 "لایهٔ «{name}» و {n} حاشیه‌نویسی آن حذف شود؟ می‌توانید این کار را با Ctrl+Z "
 "(⌘Z) واگرد کنید."
 
-#: src/sidebar.rs:1403 src/sidebar.rs:1620
+#: src/sidebar.rs:1406 src/sidebar.rs:1623
 msgid "Delete"
 msgstr "حذف"
 
-#: src/sidebar.rs:1404 src/sidebar.rs:1621 src/sidebar.rs:1679
-#: src/sidebar.rs:1772
+#: src/sidebar.rs:1407 src/sidebar.rs:1624 src/sidebar.rs:1682
+#: src/sidebar.rs:1775
 msgid "Cancel"
 msgstr "لغو"
 
-#: src/sidebar.rs:1420
+#: src/sidebar.rs:1423
 msgid "Rename annotation"
 msgstr "تغییر نام حاشیه‌نویسی"
 
-#: src/sidebar.rs:1432
+#: src/sidebar.rs:1435
 msgid "Edit description"
 msgstr "ویرایش توضیحات"
 
-#: src/sidebar.rs:1444
+#: src/sidebar.rs:1447
 msgid "Set class"
 msgstr "تعیین کلاس"
 
-#: src/sidebar.rs:1458
+#: src/sidebar.rs:1461
 msgid "Mark draft"
 msgstr "علامت‌گذاری به‌عنوان پیش‌نویس"
 
-#: src/sidebar.rs:1459
+#: src/sidebar.rs:1462
 msgid "Mark verified"
 msgstr "علامت‌گذاری به‌عنوان تأییدشده"
 
-#: src/sidebar.rs:1460
+#: src/sidebar.rs:1463
 msgid "Mark rejected"
 msgstr "علامت‌گذاری به‌عنوان ردشده"
 
-#: src/sidebar.rs:1476
+#: src/sidebar.rs:1479
 msgid "Move to layer"
 msgstr "انتقال به لایه"
 
-#: src/sidebar.rs:1529
+#: src/sidebar.rs:1532
 msgid "Edit properties"
 msgstr "ویرایش ویژگی‌ها"
 
-#: src/sidebar.rs:1553
+#: src/sidebar.rs:1556
 msgid "Select one annotation to comment on."
 msgstr "برای نوشتن نظر، فقط یک حاشیه‌نویسی را انتخاب کنید."
 
-#: src/sidebar.rs:1566
+#: src/sidebar.rs:1569
 msgid "Measurements copied."
 msgstr "اندازه‌گیری‌ها کپی شدند."
 
-#: src/sidebar.rs:1578
+#: src/sidebar.rs:1581
 msgid "Show or hide class"
 msgstr "نمایش یا پنهان کردن کلاس"
 
-#: src/sidebar.rs:1591
+#: src/sidebar.rs:1594
 msgid "Class opacity"
 msgstr "کدری کلاس"
 
-#: src/sidebar.rs:1611
+#: src/sidebar.rs:1614
 msgctxt "Dialog title"
 msgid "Delete class"
 msgstr "حذف کلاس"
 
-#: src/sidebar.rs:1613
+#: src/sidebar.rs:1616
 msgid ""
 "Delete class \"{name}\"? {n} annotation on open slides uses it; it will show "
 "as unclassified. You can undo this."
@@ -1969,14 +2167,14 @@ msgstr[1] ""
 "کلاس «{name}» حذف شود؟ {n} حاشیه‌نویسی در لام‌های باز از آن استفاده می‌کنند و "
 "پس از حذف، بدون کلاس نمایش داده می‌شوند. می‌توانید این کار را واگرد کنید."
 
-#: src/sidebar.rs:1668
+#: src/sidebar.rs:1671
 msgctxt "Dialog title"
 msgid "Clear counts"
 msgstr "پاک کردن شمارش‌ها"
 
 #. Translators: the question of the "Clear counts" dialog, whose
 #. button is "Clear": use the same verb.
-#: src/sidebar.rs:1672
+#: src/sidebar.rs:1675
 msgid "Clear the {n} count point of this slide? You can undo this."
 msgid_plural "Clear all {n} count points of this slide? You can undo this."
 msgstr[0] "‏{n} نقطهٔ شمارش این لام پاک شود؟ می‌توانید این کار را واگرد کنید."
@@ -1985,35 +2183,35 @@ msgstr[1] ""
 
 #. Translators: the button that removes the count points, in the
 #. "Clear counts" dialog.
-#: src/sidebar.rs:1678
+#: src/sidebar.rs:1681
 msgid "Clear"
 msgstr "پاک کردن"
 
-#: src/sidebar.rs:1694
+#: src/sidebar.rs:1697
 msgid "Enter the field area in mm², e.g. {}."
 msgstr "مساحت میدان را بر حسب mm² وارد کنید، مثلاً {}."
 
-#: src/sidebar.rs:1702
+#: src/sidebar.rs:1705
 msgid "Enter the field number in mm, e.g. 22."
 msgstr "عدد میدان را بر حسب mm وارد کنید، مثلاً 22."
 
-#: src/sidebar.rs:1704
+#: src/sidebar.rs:1707
 msgid "Enter the objective magnification, e.g. 40."
 msgstr "بزرگ‌نمایی عدسی شیئی را وارد کنید، مثلاً 40."
 
-#: src/sidebar.rs:1708
+#: src/sidebar.rs:1711
 msgid "That field size is not usable."
 msgstr "این اندازهٔ میدان قابل استفاده نیست."
 
-#: src/sidebar.rs:1720
+#: src/sidebar.rs:1723
 msgid "There is no database from before eov 1.0 to merge."
 msgstr "هیچ پایگاه داده‌ای از پیش از eov 1.0 برای ادغام وجود ندارد."
 
-#: src/sidebar.rs:1737
+#: src/sidebar.rs:1740
 msgid "That slide is not listed any more."
 msgstr "آن لام دیگر در فهرست نیست."
 
-#: src/sidebar.rs:1748
+#: src/sidebar.rs:1751
 msgid ""
 "Attach the annotations of an older slide to the open slide? Use this when "
 "the slide file was re-saved, converted or de-identified. You can undo this."
@@ -2022,7 +2220,7 @@ msgstr ""
 "استفاده کنید که فایل لام دوباره ذخیره، تبدیل یا شناسه‌زدایی شده باشد. "
 "می‌توانید این کار را واگرد کنید."
 
-#: src/sidebar.rs:1753
+#: src/sidebar.rs:1756
 msgid ""
 "Attach the annotations of \"{}\" to the open slide? Use this when the slide "
 "file was re-saved, converted or de-identified. You can undo this."
@@ -2031,7 +2229,7 @@ msgstr ""
 "فایل لام دوباره ذخیره، تبدیل یا شناسه‌زدایی شده باشد. می‌توانید این کار را "
 "واگرد کنید."
 
-#: src/sidebar.rs:1762
+#: src/sidebar.rs:1765
 msgid ""
 "Warning: the two slides have different sizes, so the annotations may not "
 "line up."
@@ -2039,20 +2237,20 @@ msgstr ""
 "هشدار: اندازهٔ دو لام متفاوت است، بنابراین ممکن است حاشیه‌نویسی‌ها در جای درست "
 "قرار نگیرند."
 
-#: src/sidebar.rs:1769
+#: src/sidebar.rs:1772
 msgid "Attach annotations"
 msgstr "پیوست کردن حاشیه‌نویسی‌ها"
 
-#: src/sidebar.rs:1771
+#: src/sidebar.rs:1774
 msgid "Attach"
 msgstr "پیوست کردن"
 
-#: src/state.rs:501
+#: src/state.rs:503
 msgid "Compared with {}"
 msgstr "مقایسه با {}"
 
 #. Translators: {ours} is "1 annotation" or "5 annotations" (translated on its own).
-#: src/state.rs:509
+#: src/state.rs:511
 msgid ""
 "This slide's visible layers ({ours}) against the {n} annotation in {name}, "
 "without HPF fields; counts are this slide's, then the other reader's. Points "
@@ -2076,19 +2274,19 @@ msgstr[1] ""
 "تعداد جفت‌شده / مجموع دو شمارش)؛ نواحی بر اساس هم‌پوشانی‌شان مقایسه می‌شوند "
 "(Dice = 2 · مساحت مشترک / مجموع دو مساحت)."
 
-#: src/state.rs:522
+#: src/state.rs:524
 msgid "Check the file: {}"
 msgstr "فایل را بررسی کنید: {}"
 
-#: src/state.rs:664
+#: src/state.rs:666
 msgid "The annotation database is read-only."
 msgstr "پایگاه دادهٔ حاشیه‌نویسی‌ها فقط‌خواندنی است."
 
-#: src/state.rs:665
+#: src/state.rs:667
 msgid "The annotation database is still opening."
 msgstr "پایگاه دادهٔ حاشیه‌نویسی‌ها هنوز در حال باز شدن است."
 
-#: src/state.rs:667
+#: src/state.rs:669
 msgid "The annotation database is unavailable: {}"
 msgstr "پایگاه دادهٔ حاشیه‌نویسی‌ها در دسترس نیست: {}"
 
@@ -2233,7 +2431,7 @@ msgstr ""
 msgid "All files"
 msgstr "همهٔ فایل‌ها"
 
-#: src/transfer.rs:398 src/transfer.rs:853 src/transfer.rs:1007
+#: src/transfer.rs:398 src/transfer.rs:876 src/transfer.rs:1037
 msgid "Cannot show the file dialog"
 msgstr "نمایش کادر گفتگوی فایل ممکن نیست"
 
@@ -2250,7 +2448,7 @@ msgstr "در حال وارد کردن {}"
 msgid "Reading"
 msgstr "خواندن"
 
-#: src/transfer.rs:474
+#: src/transfer.rs:482
 msgid ""
 "NDP.view annotations, placed with this slide's offsets from the slide centre "
 "and its pixel size."
@@ -2258,33 +2456,33 @@ msgstr ""
 "حاشیه‌نویسی‌های NDP.view که بر اساس فاصلهٔ تصویر این لام از مرکز لام و اندازهٔ "
 "پیکسل آن جای‌گذاری شده‌اند."
 
-#: src/transfer.rs:486
+#: src/transfer.rs:493
 msgid "Checking the slide"
 msgstr "بررسی لام"
 
-#: src/transfer.rs:489
+#: src/transfer.rs:496
 msgid "cannot read the slide to check the import: {}"
 msgstr "خواندن لام برای بررسی وارد کردن ممکن نیست: {}"
 
-#: src/transfer.rs:494
+#: src/transfer.rs:501
 msgid "Made for this slide (checked by content)."
 msgstr "برای همین لام ساخته شده است (بر اساس محتوا بررسی شد)."
 
-#: src/transfer.rs:497
+#: src/transfer.rs:504
 msgid "Made for a different slide (its checksum does not match)."
 msgstr "برای لام دیگری ساخته شده است (چک‌سام آن مطابقت ندارد)."
 
-#: src/transfer.rs:521
+#: src/transfer.rs:528
 msgid "Import cancelled."
 msgstr "وارد کردن لغو شد."
 
-#: src/transfer.rs:522
+#: src/transfer.rs:529
 msgid "Could not import {}"
 msgstr "وارد کردن {} ممکن نشد"
 
 #. Translators: "Merge a database…" is the item of the Import and export
 #. menu: quote it as it is translated there.
-#: src/transfer.rs:560
+#: src/transfer.rs:567
 msgid ""
 "This archive has no annotations for the current slide. Restore whole backups "
 "with \"Merge a database…\"."
@@ -2292,104 +2490,108 @@ msgstr ""
 "این آرشیو حاشیه‌نویسی‌ای برای لام فعلی ندارد. نسخه‌های پشتیبان کامل را با "
 "«ادغام یک پایگاه داده…» بازگردانی کنید."
 
-#: src/transfer.rs:574
+#: src/transfer.rs:581
 msgid "Import {n} annotation"
 msgid_plural "Import {n} annotations"
 msgstr[0] "وارد کردن {n} حاشیه‌نویسی"
 msgstr[1] "وارد کردن {n} حاشیه‌نویسی"
 
-#: src/transfer.rs:581
+#: src/transfer.rs:588
 msgid "The slide this import was started on is not open any more."
 msgstr "لامی که این وارد کردن روی آن آغاز شده بود دیگر باز نیست."
 
-#: src/transfer.rs:737
+#: src/transfer.rs:744
 msgid "Imported {n} annotation from {file}."
 msgid_plural "Imported {n} annotations from {file}."
 msgstr[0] "‏{n} حاشیه‌نویسی از {file} وارد شد."
 msgstr[1] "‏{n} حاشیه‌نویسی از {file} وارد شد."
 
-#: src/transfer.rs:783 src/transfer.rs:818
+#: src/transfer.rs:799 src/transfer.rs:841
 msgid "eov annotations"
 msgstr "حاشیه‌نویسی‌های eov"
 
-#: src/transfer.rs:811
+#: src/transfer.rs:827
 msgid "DICOM bulk annotations"
 msgstr "حاشیه‌نویسی‌های انبوه DICOM"
 
-#: src/transfer.rs:824
+#: src/transfer.rs:834
+msgid "DICOM structured report"
+msgstr "گزارش ساختاریافتهٔ DICOM"
+
+#: src/transfer.rs:847
 msgid "Export a blinded copy for another reader"
 msgstr "صدور رونوشت کورسازی‌شده برای ارزیاب دیگر"
 
-#: src/transfer.rs:825
+#: src/transfer.rs:848
 msgid "Export annotations"
 msgstr "صدور حاشیه‌نویسی‌ها"
 
-#: src/transfer.rs:942
+#: src/transfer.rs:972
 msgid "Exported {n} annotation to {file}."
 msgid_plural "Exported {n} annotations to {file}."
 msgstr[0] "‏{n} حاشیه‌نویسی در {file} صادر شد."
 msgstr[1] "‏{n} حاشیه‌نویسی در {file} صادر شد."
 
-#: src/transfer.rs:948
+#: src/transfer.rs:978
 msgid "Could not export to {}"
 msgstr "صدور به {} ممکن نشد"
 
-#: src/transfer.rs:988
+#: src/transfer.rs:1018
 msgid "Compare with another reader's annotations"
 msgstr "مقایسه با حاشیه‌نویسی‌های ارزیاب دیگر"
 
-#: src/transfer.rs:990
+#: src/transfer.rs:1020
 msgid "Annotations (eov JSON, GeoJSON, ASAP / ImageScope XML, NDPA, DICOM)"
 msgstr ""
 "حاشیه‌نویسی‌ها (JSON برنامهٔ eov، GeoJSON، XML از ASAP / ImageScope، NDPA، "
 "DICOM)"
 
-#: src/transfer.rs:1114
+#: src/transfer.rs:1147
 msgid "Could not compare with {}"
 msgstr "مقایسه با {} ممکن نشد"
 
-#: src/transfer.rs:1123
+#: src/transfer.rs:1156
 msgid "Exporting all annotations"
 msgstr "در حال صدور همهٔ حاشیه‌نویسی‌ها"
 
-#: src/transfer.rs:1176
+#: src/transfer.rs:1209
 msgid "Exported the annotations of {n} slide."
 msgid_plural "Exported the annotations of {n} slides."
 msgstr[0] "حاشیه‌نویسی‌های {n} لام صادر شد."
 msgstr[1] "حاشیه‌نویسی‌های {n} لام صادر شد."
 
-#: src/transfer.rs:1184
+#: src/transfer.rs:1217
 msgid "Could not export all annotations"
 msgstr "صدور همهٔ حاشیه‌نویسی‌ها ممکن نشد"
 
-#: src/transfer.rs:1201
+#: src/transfer.rs:1234
 msgid "Annotation database backed up."
 msgstr "از پایگاه دادهٔ حاشیه‌نویسی‌ها پشتیبان گرفته شد."
 
-#: src/transfer.rs:1203
+#: src/transfer.rs:1236
 msgid "Could not back up the annotation database"
 msgstr "پشتیبان‌گیری از پایگاه دادهٔ حاشیه‌نویسی‌ها ممکن نشد"
 
-#: src/transfer.rs:1217
+#: src/transfer.rs:1250
 msgid "Merging annotation database"
 msgstr "در حال ادغام پایگاه دادهٔ حاشیه‌نویسی‌ها"
 
 #. Translators: {layers} is "in 1 layer" or "in 3 layers", {slides}
 #. is "1 new slide" or "3 new slides" (each translated on its own).
-#: src/transfer.rs:1232
+#: src/transfer.rs:1265
 msgid "Merged {n} annotation {layers} ({slides})."
 msgid_plural "Merged {n} annotations {layers} ({slides})."
 msgstr[0] "‏{n} حاشیه‌نویسی {layers} ادغام شد ({slides})."
 msgstr[1] "‏{n} حاشیه‌نویسی {layers} ادغام شد ({slides})."
 
 #. Translators: {slides} in "Merged {n} annotations {layers} ({slides})."
-#: src/transfer.rs:1237
+#: src/transfer.rs:1270
 msgid "{n} new slide"
 msgid_plural "{n} new slides"
 msgstr[0] "‏{n} لام جدید"
 msgstr[1] "‏{n} لام جدید"
 
-#: src/transfer.rs:1249
+#: src/transfer.rs:1282
 msgid "Could not merge the database"
 msgstr "ادغام پایگاه داده ممکن نشد"
 
@@ -2482,295 +2684,300 @@ msgstr "صدور به‌صورت حاشیه‌نویسی‌های DICOM…"
 
 #: ui/annotations-sidebar.slint:494
 msgctxt "AnnotationsSidebar"
+msgid "Export as DICOM structured report…"
+msgstr "صدور به‌صورت گزارش ساختاریافتهٔ DICOM…"
+
+#: ui/annotations-sidebar.slint:495
+msgctxt "AnnotationsSidebar"
 msgid "Export measurements (CSV)…"
 msgstr "صدور اندازه‌گیری‌ها (CSV)…"
 
-#: ui/annotations-sidebar.slint:495
+#: ui/annotations-sidebar.slint:496
 msgctxt "AnnotationsSidebar"
 msgid "Export a blinded copy…"
 msgstr "صدور رونوشت کورسازی‌شده…"
 
-#: ui/annotations-sidebar.slint:496
+#: ui/annotations-sidebar.slint:497
 msgctxt "AnnotationsSidebar"
 msgid "Compare with another reader…"
 msgstr "مقایسه با ارزیاب دیگر…"
 
 #. Translators: exports the annotations of every slide in the database to one
 #. annotation archive (a JSON file), not the slide images.
-#: ui/annotations-sidebar.slint:497 ui/annotations-sidebar.slint:1986
+#: ui/annotations-sidebar.slint:498 ui/annotations-sidebar.slint:1979
 msgctxt "AnnotationsSidebar"
 msgid "Export all slides…"
 msgstr "صدور همهٔ لام‌ها…"
 
-#: ui/annotations-sidebar.slint:498
+#: ui/annotations-sidebar.slint:499
 msgctxt "AnnotationsSidebar"
 msgid "Back up the database…"
 msgstr "پشتیبان‌گیری از پایگاه داده…"
 
-#: ui/annotations-sidebar.slint:499
+#: ui/annotations-sidebar.slint:500
 msgctxt "AnnotationsSidebar"
 msgid "Merge a database…"
 msgstr "ادغام یک پایگاه داده…"
 
-#: ui/annotations-sidebar.slint:516
+#: ui/annotations-sidebar.slint:518
 msgctxt "AnnotationsSidebar"
 msgid "Field area"
 msgstr "مساحت میدان"
 
-#: ui/annotations-sidebar.slint:516
+#: ui/annotations-sidebar.slint:518
 msgctxt "AnnotationsSidebar"
 msgid "Field number and objective"
 msgstr "عدد میدان و عدسی شیئی"
 
-#: ui/annotations-sidebar.slint:600
+#: ui/annotations-sidebar.slint:602
 msgctxt "AnnotationsSidebar"
 msgid "Annotations"
 msgstr "حاشیه‌نویسی‌ها"
 
-#: ui/annotations-sidebar.slint:635
+#: ui/annotations-sidebar.slint:637
 msgctxt "AnnotationsSidebar"
 msgid "Import and export"
 msgstr "وارد کردن و صدور"
 
-#: ui/annotations-sidebar.slint:668
+#: ui/annotations-sidebar.slint:670
 msgctxt "AnnotationsSidebar"
 msgid "Retry"
 msgstr "تلاش دوباره"
 
-#: ui/annotations-sidebar.slint:683
+#: ui/annotations-sidebar.slint:685
 msgctxt "AnnotationsSidebar"
 msgid "Layers"
 msgstr "لایه‌ها"
 
-#: ui/annotations-sidebar.slint:691
+#: ui/annotations-sidebar.slint:693
 msgctxt "AnnotationsSidebar"
 msgid "Classes"
 msgstr "کلاس‌ها"
 
 #. Translators: the tab for counting cells.
-#: ui/annotations-sidebar.slint:700
+#: ui/annotations-sidebar.slint:702
 msgctxt "AnnotationsSidebar"
 msgid "Count"
 msgstr "شمارش"
 
-#: ui/annotations-sidebar.slint:708
+#: ui/annotations-sidebar.slint:710
 msgctxt "AnnotationsSidebar"
 msgid "Data"
 msgstr "داده‌ها"
 
-#: ui/annotations-sidebar.slint:747
+#: ui/annotations-sidebar.slint:749
 msgctxt "AnnotationsSidebar"
 msgid "Filter by name, class, kind or status"
 msgstr "فیلتر بر اساس نام، کلاس، نوع یا وضعیت"
 
-#: ui/annotations-sidebar.slint:769
+#: ui/annotations-sidebar.slint:771
 msgctxt "AnnotationsSidebar"
 msgid "Filter annotations"
 msgstr "فیلتر کردن حاشیه‌نویسی‌ها"
 
-#: ui/annotations-sidebar.slint:786
+#: ui/annotations-sidebar.slint:788
 msgctxt "AnnotationsSidebar"
 msgid "New layer"
 msgstr "لایهٔ جدید"
 
-#: ui/annotations-sidebar.slint:870 ui/annotations-sidebar.slint:1079
-#: ui/annotations-sidebar.slint:1500
+#: ui/annotations-sidebar.slint:872 ui/annotations-sidebar.slint:1081
+#: ui/annotations-sidebar.slint:1502
 msgctxt "AnnotationsSidebar"
 msgid "Name"
 msgstr "نام"
 
-#: ui/annotations-sidebar.slint:876 ui/annotations-sidebar.slint:878
+#: ui/annotations-sidebar.slint:878 ui/annotations-sidebar.slint:880
 msgctxt "AnnotationsSidebar"
 msgid "Layer name"
 msgstr "نام لایه"
 
-#: ui/annotations-sidebar.slint:889
+#: ui/annotations-sidebar.slint:891
 msgctxt "AnnotationsSidebar"
 msgid "Colour"
 msgstr "رنگ"
 
-#: ui/annotations-sidebar.slint:898
+#: ui/annotations-sidebar.slint:900
 msgctxt "AnnotationsSidebar"
 msgid "Layer colour"
 msgstr "رنگ لایه"
 
-#: ui/annotations-sidebar.slint:906 ui/annotations-sidebar.slint:1518
+#: ui/annotations-sidebar.slint:908 ui/annotations-sidebar.slint:1520
 msgctxt "AnnotationsSidebar"
 msgid "Opacity"
 msgstr "کدری"
 
-#: ui/annotations-sidebar.slint:912
+#: ui/annotations-sidebar.slint:914
 msgctxt "AnnotationsSidebar"
 msgid "Layer opacity"
 msgstr "کدری لایه"
 
-#: ui/annotations-sidebar.slint:923 ui/annotations-sidebar.slint:1162
+#: ui/annotations-sidebar.slint:925 ui/annotations-sidebar.slint:1164
 msgctxt "AnnotationsSidebar"
 msgid "Notes"
 msgstr "یادداشت‌ها"
 
-#: ui/annotations-sidebar.slint:931
+#: ui/annotations-sidebar.slint:933
 msgctxt "AnnotationsSidebar"
 msgid "Notes about this layer"
 msgstr "یادداشت‌هایی دربارهٔ این لایه"
 
-#: ui/annotations-sidebar.slint:933
+#: ui/annotations-sidebar.slint:935
 msgctxt "AnnotationsSidebar"
 msgid "Layer notes"
 msgstr "یادداشت‌های لایه"
 
-#: ui/annotations-sidebar.slint:941
+#: ui/annotations-sidebar.slint:943
 msgctxt "AnnotationsSidebar"
 msgid "Draw into this layer"
 msgstr "رسم در این لایه"
 
-#: ui/annotations-sidebar.slint:942
+#: ui/annotations-sidebar.slint:944
 msgctxt "AnnotationsSidebar"
 msgid "Delete layer…"
 msgstr "حذف لایه…"
 
-#: ui/annotations-sidebar.slint:1020
+#: ui/annotations-sidebar.slint:1022
 msgctxt "AnnotationsSidebar"
 msgid "Zoom to the annotation"
 msgstr "بزرگ‌نمایی روی حاشیه‌نویسی"
 
-#: ui/annotations-sidebar.slint:1028
+#: ui/annotations-sidebar.slint:1030
 msgctxt "AnnotationsSidebar"
 msgid "Copy measurements"
 msgstr "کپی اندازه‌گیری‌ها"
 
-#: ui/annotations-sidebar.slint:1036
+#: ui/annotations-sidebar.slint:1038
 msgctxt "AnnotationsSidebar"
 msgid "Delete the annotation"
 msgstr "حذف حاشیه‌نویسی"
 
-#: ui/annotations-sidebar.slint:1036
+#: ui/annotations-sidebar.slint:1038
 msgctxt "AnnotationsSidebar"
 msgid "Delete the selected annotations"
 msgstr "حذف حاشیه‌نویسی‌های انتخاب‌شده"
 
-#: ui/annotations-sidebar.slint:1065
+#: ui/annotations-sidebar.slint:1067
 msgctxt "AnnotationsSidebar"
 msgid "Repair"
 msgstr "اصلاح"
 
-#: ui/annotations-sidebar.slint:1085
+#: ui/annotations-sidebar.slint:1087
 msgctxt "AnnotationsSidebar"
 msgid "Unnamed"
 msgstr "بی‌نام"
 
-#: ui/annotations-sidebar.slint:1087
+#: ui/annotations-sidebar.slint:1089
 msgctxt "AnnotationsSidebar"
 msgid "Annotation name"
 msgstr "نام حاشیه‌نویسی"
 
-#: ui/annotations-sidebar.slint:1098
+#: ui/annotations-sidebar.slint:1100
 msgctxt "AnnotationsSidebar"
 msgid "Class"
 msgstr "کلاس"
 
-#: ui/annotations-sidebar.slint:1104
+#: ui/annotations-sidebar.slint:1106
 msgctxt "AnnotationsSidebar"
 msgid "Annotation class"
 msgstr "کلاس حاشیه‌نویسی"
 
-#: ui/annotations-sidebar.slint:1115
+#: ui/annotations-sidebar.slint:1117
 msgctxt "AnnotationsSidebar"
 msgid "Status"
 msgstr "وضعیت"
 
-#: ui/annotations-sidebar.slint:1121
+#: ui/annotations-sidebar.slint:1123
 msgctxt "AnnotationsSidebar"
 msgid "Review status"
 msgstr "وضعیت بازبینی"
 
-#: ui/annotations-sidebar.slint:1132
+#: ui/annotations-sidebar.slint:1134
 msgctxt "AnnotationsSidebar"
 msgid "Layer"
 msgstr "لایه"
 
-#: ui/annotations-sidebar.slint:1138
+#: ui/annotations-sidebar.slint:1140
 msgctxt "AnnotationsSidebar"
 msgid "Annotation layer"
 msgstr "لایهٔ حاشیه‌نویسی"
 
-#: ui/annotations-sidebar.slint:1149
+#: ui/annotations-sidebar.slint:1151
 msgctxt "AnnotationsSidebar"
 msgid "Locked"
 msgstr "قفل‌شده"
 
-#: ui/annotations-sidebar.slint:1170 ui/annotations-sidebar.slint:1172
+#: ui/annotations-sidebar.slint:1172 ui/annotations-sidebar.slint:1174
 msgctxt "AnnotationsSidebar"
 msgid "Description"
 msgstr "توضیحات"
 
-#: ui/annotations-sidebar.slint:1183
+#: ui/annotations-sidebar.slint:1185
 msgctxt "AnnotationsSidebar"
 msgid "MEASUREMENTS"
 msgstr "اندازه‌گیری‌ها"
 
-#: ui/annotations-sidebar.slint:1213
+#: ui/annotations-sidebar.slint:1215
 msgctxt "AnnotationsSidebar"
 msgid "PROPERTIES"
 msgstr "ویژگی‌ها"
 
-#: ui/annotations-sidebar.slint:1224
+#: ui/annotations-sidebar.slint:1226
 msgctxt "AnnotationsSidebar"
 msgid "Property name"
 msgstr "نام ویژگی"
 
-#: ui/annotations-sidebar.slint:1233
+#: ui/annotations-sidebar.slint:1235
 msgctxt "AnnotationsSidebar"
 msgid "Value"
 msgstr "مقدار"
 
-#: ui/annotations-sidebar.slint:1235
+#: ui/annotations-sidebar.slint:1237
 msgctxt "AnnotationsSidebar"
 msgid "Property value"
 msgstr "مقدار ویژگی"
 
-#: ui/annotations-sidebar.slint:1243
+#: ui/annotations-sidebar.slint:1245
 msgctxt "AnnotationsSidebar"
 msgid "Remove property"
 msgstr "حذف ویژگی"
 
-#: ui/annotations-sidebar.slint:1255
+#: ui/annotations-sidebar.slint:1257
 msgctxt "AnnotationsSidebar"
 msgid "Add property"
 msgstr "افزودن ویژگی"
 
-#: ui/annotations-sidebar.slint:1268
+#: ui/annotations-sidebar.slint:1270
 msgctxt "AnnotationsSidebar"
 msgid "COMMENTS"
 msgstr "نظرها"
 
-#: ui/annotations-sidebar.slint:1268
+#: ui/annotations-sidebar.slint:1270
 msgctxt "AnnotationsSidebar"
 msgid "COMMENTS ({})"
 msgstr "نظرها ({})"
 
-#: ui/annotations-sidebar.slint:1294
+#: ui/annotations-sidebar.slint:1296
 msgctxt "AnnotationsSidebar"
 msgid "Delete comment"
 msgstr "حذف نظر"
 
-#: ui/annotations-sidebar.slint:1314
+#: ui/annotations-sidebar.slint:1316
 msgctxt "AnnotationsSidebar"
 msgid "Add a comment"
 msgstr "افزودن نظر"
 
-#: ui/annotations-sidebar.slint:1316
+#: ui/annotations-sidebar.slint:1318
 msgctxt "AnnotationsSidebar"
 msgid "New comment"
 msgstr "نظر جدید"
 
 #. Translators: a button that adds the comment typed above.
-#: ui/annotations-sidebar.slint:1324
+#: ui/annotations-sidebar.slint:1326
 msgctxt "AnnotationsSidebar"
 msgid "Comment"
 msgstr "ثبت نظر"
 
-#: ui/annotations-sidebar.slint:1358
+#: ui/annotations-sidebar.slint:1360
 msgctxt "AnnotationsSidebar"
 msgid ""
 "Select an annotation on the slide or in the list to see its details. Double-"
@@ -2780,7 +2987,7 @@ msgstr ""
 "بزرگ‌نمایی روی یک حاشیه‌نویسی، روی ردیف آن دوبار کلیک کنید؛ با Ctrl+کلیک "
 "می‌توانید چند مورد را انتخاب کنید."
 
-#: ui/annotations-sidebar.slint:1379
+#: ui/annotations-sidebar.slint:1381
 msgctxt "AnnotationsSidebar"
 msgid ""
 "New annotations get the active class (●), and the Count tool counts it; "
@@ -2791,57 +2998,57 @@ msgstr ""
 "می‌شمارد؛ Shift+کلیک کلاس دوم (◐) را می‌شمارد. با فشردن کلید میان‌بر یک کلاس، "
 "آن کلاس فعال می‌شود."
 
-#: ui/annotations-sidebar.slint:1418
+#: ui/annotations-sidebar.slint:1420
 msgctxt "AnnotationsSidebar"
 msgid "Colour of {}"
 msgstr "رنگ {}"
 
-#: ui/annotations-sidebar.slint:1457
+#: ui/annotations-sidebar.slint:1459
 msgctxt "AnnotationsSidebar"
 msgid "Hide {}"
 msgstr "پنهان کردن {}"
 
-#: ui/annotations-sidebar.slint:1457
+#: ui/annotations-sidebar.slint:1459
 msgctxt "AnnotationsSidebar"
 msgid "Show {}"
 msgstr "نمایش {}"
 
-#: ui/annotations-sidebar.slint:1466
+#: ui/annotations-sidebar.slint:1468
 msgctxt "AnnotationsSidebar"
 msgid "Class settings"
 msgstr "تنظیمات کلاس"
 
-#: ui/annotations-sidebar.slint:1506 ui/annotations-sidebar.slint:1507
+#: ui/annotations-sidebar.slint:1508 ui/annotations-sidebar.slint:1509
 msgctxt "AnnotationsSidebar"
 msgid "Class name"
 msgstr "نام کلاس"
 
-#: ui/annotations-sidebar.slint:1523
+#: ui/annotations-sidebar.slint:1525
 msgctxt "AnnotationsSidebar"
 msgid "Class opacity"
 msgstr "کدری کلاس"
 
-#: ui/annotations-sidebar.slint:1534
+#: ui/annotations-sidebar.slint:1536
 msgctxt "AnnotationsSidebar"
 msgid "Count with Shift+click"
 msgstr "شمارش با Shift+کلیک"
 
-#: ui/annotations-sidebar.slint:1534
+#: ui/annotations-sidebar.slint:1536
 msgctxt "AnnotationsSidebar"
 msgid "Stop counting with Shift+click"
 msgstr "توقف شمارش با Shift+کلیک"
 
-#: ui/annotations-sidebar.slint:1539
+#: ui/annotations-sidebar.slint:1541
 msgctxt "AnnotationsSidebar"
 msgid "Delete…"
 msgstr "حذف…"
 
-#: ui/annotations-sidebar.slint:1558
+#: ui/annotations-sidebar.slint:1560
 msgctxt "AnnotationsSidebar"
 msgid "New class"
 msgstr "کلاس جدید"
 
-#: ui/annotations-sidebar.slint:1596
+#: ui/annotations-sidebar.slint:1598
 msgctxt "AnnotationsSidebar"
 msgid ""
 "Pick the Count tool (C) and click cells; Shift+click and Alt+click count the "
@@ -2851,53 +3058,53 @@ msgstr ""
 "کلاس دوم و سوم را می‌شمارند. برای شمارش درون نواحی یا میدان‌های HPF، آن‌ها را "
 "انتخاب کنید."
 
-#: ui/annotations-sidebar.slint:1601
+#: ui/annotations-sidebar.slint:1603
 msgctxt "AnnotationsSidebar"
 msgid "Count tool (C)"
 msgstr "ابزار شمارش (C)"
 
-#: ui/annotations-sidebar.slint:1602
+#: ui/annotations-sidebar.slint:1604
 msgctxt "AnnotationsSidebar"
 msgid "HPF field (H)"
 msgstr "میدان HPF (H)"
 
 #. Translators: the class a click with the Count tool counts.
-#: ui/annotations-sidebar.slint:1614
+#: ui/annotations-sidebar.slint:1616
 msgctxt "AnnotationsSidebar"
 msgid "Click"
 msgstr "کلیک"
 
-#: ui/annotations-sidebar.slint:1620
+#: ui/annotations-sidebar.slint:1622
 msgctxt "AnnotationsSidebar"
 msgid "Class counted by a click"
 msgstr "کلاسی که با کلیک شمرده می‌شود"
 
-#: ui/annotations-sidebar.slint:1631
+#: ui/annotations-sidebar.slint:1633
 msgctxt "AnnotationsSidebar"
 msgid "Shift+click"
 msgstr "‏Shift+کلیک"
 
-#: ui/annotations-sidebar.slint:1636
+#: ui/annotations-sidebar.slint:1638
 msgctxt "AnnotationsSidebar"
 msgid "(same as click)"
 msgstr "(مانند کلیک)"
 
-#: ui/annotations-sidebar.slint:1637
+#: ui/annotations-sidebar.slint:1639
 msgctxt "AnnotationsSidebar"
 msgid "Class counted by Shift+click"
 msgstr "کلاسی که با Shift+کلیک شمرده می‌شود"
 
-#: ui/annotations-sidebar.slint:1648
+#: ui/annotations-sidebar.slint:1650
 msgctxt "AnnotationsSidebar"
 msgid "Alt+click"
 msgstr "‏Alt+کلیک"
 
-#: ui/annotations-sidebar.slint:1653
+#: ui/annotations-sidebar.slint:1655
 msgctxt "AnnotationsSidebar"
 msgid "(none)"
 msgstr "(هیچ)"
 
-#: ui/annotations-sidebar.slint:1654
+#: ui/annotations-sidebar.slint:1656
 msgctxt "AnnotationsSidebar"
 msgid ""
 "Class counted by Alt+click: PD-L1-positive immune cells for the combined "
@@ -2906,7 +3113,7 @@ msgstr ""
 "کلاسی که با Alt+کلیک شمرده می‌شود: سلول‌های ایمنی PD-L1-مثبت برای امتیاز مثبت "
 "ترکیبی (CPS)"
 
-#: ui/annotations-sidebar.slint:1662
+#: ui/annotations-sidebar.slint:1664
 msgctxt "AnnotationsSidebar"
 msgid ""
 "Combined positive score: the click and Alt+click classes (PD-L1-positive "
@@ -2917,109 +3124,109 @@ msgstr ""
 "و سلول‌های ایمنی PD-L1-مثبت) به ازای هر 100 سلول توموری (کلاس‌های کلیک و "
 "Shift+کلیک)."
 
-#: ui/annotations-sidebar.slint:1677
+#: ui/annotations-sidebar.slint:1679
 msgctxt "AnnotationsSidebar"
 msgid "Nothing counted here yet."
 msgstr "هنوز چیزی در اینجا شمرده نشده است."
 
-#: ui/annotations-sidebar.slint:1748
+#: ui/annotations-sidebar.slint:1750
 msgctxt "AnnotationsSidebar"
 msgid "Count points in hidden layers"
 msgstr "شمارش نقاط در لایه‌های پنهان"
 
-#: ui/annotations-sidebar.slint:1759
+#: ui/annotations-sidebar.slint:1761
 msgctxt "AnnotationsSidebar"
 msgid "Clear counts…"
 msgstr "پاک کردن شمارش‌ها…"
 
-#: ui/annotations-sidebar.slint:1771
+#: ui/annotations-sidebar.slint:1773
 msgctxt "AnnotationsSidebar"
 msgid "HIGH-POWER FIELDS"
 msgstr "میدان‌های با بزرگ‌نمایی بالا (HPF)"
 
-#: ui/annotations-sidebar.slint:1785
+#: ui/annotations-sidebar.slint:1787
 msgctxt "AnnotationsSidebar"
 msgid "How the field size is given"
 msgstr "روش تعیین اندازهٔ میدان"
 
 #. Translators: FN is the eyepiece's field number, the diameter of the field
 #. of view.
-#: ui/annotations-sidebar.slint:1796
+#: ui/annotations-sidebar.slint:1798
 msgctxt "AnnotationsSidebar"
 msgid "FN (mm)"
 msgstr "عدد میدان (mm)"
 
-#: ui/annotations-sidebar.slint:1803
+#: ui/annotations-sidebar.slint:1805
 msgctxt "AnnotationsSidebar"
 msgid "Field number in mm"
 msgstr "عدد میدان بر حسب mm"
 
 #. Translators: the magnification of the objective, as in 40×.
-#: ui/annotations-sidebar.slint:1811
+#: ui/annotations-sidebar.slint:1813
 msgctxt "AnnotationsSidebar"
 msgid "Objective ×"
 msgstr "عدسی شیئی ×"
 
-#: ui/annotations-sidebar.slint:1821
+#: ui/annotations-sidebar.slint:1823
 msgctxt "AnnotationsSidebar"
 msgid "Objective magnification"
 msgstr "بزرگ‌نمایی عدسی شیئی"
 
-#: ui/annotations-sidebar.slint:1828 ui/annotations-sidebar.slint:1853
+#: ui/annotations-sidebar.slint:1830 ui/annotations-sidebar.slint:1855
 msgctxt "AnnotationsSidebar"
 msgid "Apply"
 msgstr "اعمال"
 
-#: ui/annotations-sidebar.slint:1839
+#: ui/annotations-sidebar.slint:1841
 msgctxt "AnnotationsSidebar"
 msgid "Area (mm²)"
 msgstr "مساحت (mm²)"
 
-#: ui/annotations-sidebar.slint:1846
+#: ui/annotations-sidebar.slint:1848
 msgctxt "AnnotationsSidebar"
 msgid "Field area in square millimetres"
 msgstr "مساحت میدان بر حسب میلی‌متر مربع"
 
-#: ui/annotations-sidebar.slint:1873
+#: ui/annotations-sidebar.slint:1875
 msgctxt "AnnotationsSidebar"
 msgid "{n} field placed on this slide."
 msgid_plural "{n} fields placed on this slide."
 msgstr[0] "‏{n} میدان روی این لام قرار داده شده است."
 msgstr[1] "‏{n} میدان روی این لام قرار داده شده است."
 
-#: ui/annotations-sidebar.slint:1885
+#: ui/annotations-sidebar.slint:1887
 msgctxt "AnnotationsSidebar"
 msgid "Select all fields"
 msgstr "انتخاب همهٔ میدان‌ها"
 
-#: ui/annotations-sidebar.slint:1924
+#: ui/annotations-sidebar.slint:1926
 msgctxt "AnnotationsSidebar"
 msgid "IMPORT AND EXPORT"
 msgstr "وارد کردن و صدور"
 
-#: ui/annotations-sidebar.slint:1928
+#: ui/annotations-sidebar.slint:1930
 msgctxt "AnnotationsSidebar"
 msgid ""
 "Imports: GeoJSON (QuPath and others), eov JSON, ASAP XML, Aperio ImageScope "
-"XML, Hamamatsu NDPA and DICOM bulk annotations. Coordinates are level-0 "
-"pixels with y pointing down."
+"XML, Hamamatsu NDPA, DICOM bulk annotations and DICOM structured reports. "
+"Coordinates are level-0 pixels with y pointing down."
 msgstr ""
 "قالب‌های قابل وارد کردن: GeoJSON (از QuPath و برنامه‌های دیگر)، JSON برنامهٔ "
-"eov، XML از ASAP، XML از Aperio ImageScope، NDPA از Hamamatsu و "
-"حاشیه‌نویسی‌های انبوه DICOM. مختصات بر حسب پیکسل‌های سطح 0 هستند و محور y رو به "
-"پایین است."
+"eov، XML از ASAP، XML از Aperio ImageScope، NDPA از Hamamatsu، حاشیه‌نویسی‌های "
+"انبوه DICOM و گزارش‌های ساختاریافتهٔ DICOM. مختصات بر حسب پیکسل‌های سطح 0 هستند "
+"و محور y رو به پایین است."
 
-#: ui/annotations-sidebar.slint:1935
+#: ui/annotations-sidebar.slint:1937
 msgctxt "AnnotationsSidebar"
 msgid "Import…"
 msgstr "وارد کردن…"
 
-#: ui/annotations-sidebar.slint:1991
+#: ui/annotations-sidebar.slint:1984
 msgctxt "AnnotationsSidebar"
 msgid "Back up…"
 msgstr "پشتیبان‌گیری…"
 
-#: ui/annotations-sidebar.slint:1992
+#: ui/annotations-sidebar.slint:1985
 msgctxt "AnnotationsSidebar"
 msgid "Merge…"
 msgstr "ادغام…"
@@ -3028,12 +3235,12 @@ msgstr "ادغام…"
 #. annotates a blinded copy independently so two readers can be compared (as
 #. in a reader study); use the word for an observer or annotator, not the
 #. clinical term for a second diagnostic opinion.
-#: ui/annotations-sidebar.slint:2009
+#: ui/annotations-sidebar.slint:2002
 msgctxt "AnnotationsSidebar"
 msgid "SECOND READER"
 msgstr "ارزیاب دوم"
 
-#: ui/annotations-sidebar.slint:2013
+#: ui/annotations-sidebar.slint:2006
 msgctxt "AnnotationsSidebar"
 msgid ""
 "A blinded copy holds the visible layers' shapes, classes and names, without "
@@ -3046,45 +3253,45 @@ msgstr ""
 "صادرشدهٔ ارزیاب دیگر را می‌خواند و آن را با لایه‌های قابل‌مشاهده مقایسه می‌کند: "
 "شمارش هر کلاس، نقاط جفت‌شده و نواحی هم‌پوشان."
 
-#: ui/annotations-sidebar.slint:2018
+#: ui/annotations-sidebar.slint:2011
 msgctxt "AnnotationsSidebar"
 msgid "Blinded copy…"
 msgstr "رونوشت کورسازی‌شده…"
 
-#: ui/annotations-sidebar.slint:2019
+#: ui/annotations-sidebar.slint:2012
 msgctxt "AnnotationsSidebar"
 msgid "Compare…"
 msgstr "مقایسه…"
 
 #. Translators: a button: compare with the same file again.
-#: ui/annotations-sidebar.slint:2022
+#: ui/annotations-sidebar.slint:2015
 msgctxt "AnnotationsSidebar"
 msgid "Again"
 msgstr "دوباره"
 
 #. Translators: a button: remove the comparison.
-#: ui/annotations-sidebar.slint:2029
+#: ui/annotations-sidebar.slint:2022
 msgctxt "AnnotationsSidebar"
 msgid "Clear"
 msgstr "پاک کردن"
 
-#: ui/annotations-sidebar.slint:2066
+#: ui/annotations-sidebar.slint:2059
 msgctxt "AnnotationsSidebar"
 msgid "Neither reader has points or regions in the compared layers."
 msgstr "هیچ‌یک از دو ارزیاب در لایه‌های مقایسه‌شده نقطه یا ناحیه‌ای ندارند."
 
-#: ui/annotations-sidebar.slint:2126
+#: ui/annotations-sidebar.slint:2119
 msgctxt "AnnotationsSidebar"
 msgid "DATABASE"
 msgstr "پایگاه داده"
 
-#: ui/annotations-sidebar.slint:2150
+#: ui/annotations-sidebar.slint:2143
 msgctxt "AnnotationsSidebar"
 msgid "Database file"
 msgstr "فایل پایگاه داده"
 
 #. Translators: {} is the path of the old database file.
-#: ui/annotations-sidebar.slint:2167
+#: ui/annotations-sidebar.slint:2160
 msgctxt "AnnotationsSidebar"
 msgid ""
 "Annotations made with eov before 1.0 are in {}. Bring them into this "
@@ -3093,112 +3300,112 @@ msgstr ""
 "حاشیه‌نویسی‌هایی که با eov پیش از نسخهٔ 1.0 ساخته شده‌اند در {} قرار دارند. آن‌ها "
 "را به این پایگاه داده بیاورید (فایل قدیمی تغییر نمی‌کند):"
 
-#: ui/annotations-sidebar.slint:2179
+#: ui/annotations-sidebar.slint:2172
 msgctxt "AnnotationsSidebar"
 msgid "Bring them in"
 msgstr "آوردن حاشیه‌نویسی‌ها"
 
-#: ui/annotations-sidebar.slint:2195
+#: ui/annotations-sidebar.slint:2188
 msgctxt "AnnotationsSidebar"
 msgid "OTHER SLIDES"
 msgstr "لام‌های دیگر"
 
 #. Translators: a button that lists the other slides in the database.
-#: ui/annotations-sidebar.slint:2202
+#: ui/annotations-sidebar.slint:2195
 msgctxt "AnnotationsSidebar"
 msgid "List"
 msgstr "فهرست"
 
 #. Translators: a button: attach the annotations of this slide to the open
 #. slide.
-#: ui/annotations-sidebar.slint:2236
+#: ui/annotations-sidebar.slint:2229
 msgctxt "AnnotationsSidebar"
 msgid "Attach"
 msgstr "پیوست کردن"
 
-#: ui/annotations-sidebar.slint:2258
+#: ui/annotations-sidebar.slint:2251
 msgctxt "AnnotationsSidebar"
 msgid "AUTHOR AND EXPORTS"
 msgstr "نویسنده و صدور"
 
-#: ui/annotations-sidebar.slint:2265 ui/annotations-sidebar.slint:2273
+#: ui/annotations-sidebar.slint:2258 ui/annotations-sidebar.slint:2266
 msgctxt "AnnotationsSidebar"
 msgid "Author"
 msgstr "نویسنده"
 
-#: ui/annotations-sidebar.slint:2272
+#: ui/annotations-sidebar.slint:2265
 msgctxt "AnnotationsSidebar"
 msgid "Your name or initials"
 msgstr "نام یا حروف اول نام شما"
 
-#: ui/annotations-sidebar.slint:2284 ui/annotations-sidebar.slint:2291
+#: ui/annotations-sidebar.slint:2277 ui/annotations-sidebar.slint:2284
 msgctxt "AnnotationsSidebar"
 msgid "Organization"
 msgstr "سازمان"
 
-#: ui/annotations-sidebar.slint:2302 ui/annotations-sidebar.slint:2309
+#: ui/annotations-sidebar.slint:2295 ui/annotations-sidebar.slint:2302
 msgctxt "AnnotationsSidebar"
 msgid "Project"
 msgstr "پروژه"
 
-#: ui/annotations-sidebar.slint:2320 ui/annotations-sidebar.slint:2328
+#: ui/annotations-sidebar.slint:2313 ui/annotations-sidebar.slint:2321
 msgctxt "AnnotationsSidebar"
 msgid "License"
 msgstr "مجوز"
 
-#: ui/annotations-sidebar.slint:2327
+#: ui/annotations-sidebar.slint:2320
 msgctxt "AnnotationsSidebar"
 msgid "e.g. CC-BY-4.0"
 msgstr "مثلاً CC-BY-4.0"
 
-#: ui/annotations-sidebar.slint:2336
+#: ui/annotations-sidebar.slint:2329
 msgctxt "AnnotationsSidebar"
 msgid "Include the slide's file name in exports"
 msgstr "درج نام فایل لام در فایل‌های صادرشده"
 
-#: ui/annotations-sidebar.slint:2346
+#: ui/annotations-sidebar.slint:2339
 msgctxt "AnnotationsSidebar"
 msgid "DISPLAY"
 msgstr "نمایش"
 
-#: ui/annotations-sidebar.slint:2350
+#: ui/annotations-sidebar.slint:2343
 msgctxt "AnnotationsSidebar"
 msgid "Show names on the slide"
 msgstr "نمایش نام‌ها روی لام"
 
-#: ui/annotations-sidebar.slint:2361 ui/annotations-sidebar.slint:2369
+#: ui/annotations-sidebar.slint:2354 ui/annotations-sidebar.slint:2362
 msgctxt "AnnotationsSidebar"
 msgid "Point size"
 msgstr "اندازهٔ نقطه"
 
-#: ui/annotations-sidebar.slint:2380 ui/annotations-sidebar.slint:2386
+#: ui/annotations-sidebar.slint:2373 ui/annotations-sidebar.slint:2379
 msgctxt "AnnotationsSidebar"
 msgid "Fill opacity"
 msgstr "کدری رنگ داخلی"
 
 #. Translators: S is the brush tool's key.
-#: ui/annotations-sidebar.slint:2397
+#: ui/annotations-sidebar.slint:2390
 msgctxt "AnnotationsSidebar"
 msgid "BRUSH (S)"
 msgstr "قلم‌مو (S)"
 
 #. Translators: the size of the brush.
-#: ui/annotations-sidebar.slint:2405
+#: ui/annotations-sidebar.slint:2398
 msgctxt "AnnotationsSidebar"
 msgid "Size"
 msgstr "اندازه"
 
-#: ui/annotations-sidebar.slint:2413
+#: ui/annotations-sidebar.slint:2406
 msgctxt "AnnotationsSidebar"
 msgid "Brush size"
 msgstr "اندازهٔ قلم‌مو"
 
-#: ui/annotations-sidebar.slint:2429
+#: ui/annotations-sidebar.slint:2422
 msgctxt "AnnotationsSidebar"
 msgid "Erase from the selected region"
 msgstr "پاک کردن از ناحیهٔ انتخاب‌شده"
 
-#: ui/annotations-sidebar.slint:2437
+#: ui/annotations-sidebar.slint:2430
 msgctxt "AnnotationsSidebar"
 msgid ""
 "Paint over a selected region to extend it, elsewhere to make a new one. Hold "
@@ -3208,7 +3415,7 @@ msgstr ""
 "جدیدی ساخته شود. برای پاک کردن، Alt را نگه دارید؛ ⁨[⁩ و ⁨]⁩ اندازه را تغییر "
 "می‌دهند."
 
-#: ui/annotations-sidebar.slint:2557
+#: ui/annotations-sidebar.slint:2550
 msgctxt "AnnotationsSidebar"
 msgid "Colours"
 msgstr "رنگ‌ها"

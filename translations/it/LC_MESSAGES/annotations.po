@@ -21,12 +21,14 @@ msgstr "Annotazioni"
 msgctxt "plugin.toml"
 msgid ""
 "Point, region, line and text annotations with reusable classes, cell "
-"counting, HPF fields and measurements; GeoJSON (QuPath) import and export, "
-"ASAP and Aperio ImageScope XML import."
+"counting, HPF fields and measurements; imports and exports GeoJSON (QuPath), "
+"ASAP and Aperio ImageScope XML and DICOM annotations (bulk annotations and "
+"structured reports), and imports Hamamatsu NDPA."
 msgstr ""
 "Annotazioni di punti, regioni, linee e testo con classi riutilizzabili, "
 "conteggio cellulare, campi HPF e misurazioni; importazione ed esportazione "
-"GeoJSON (QuPath), importazione XML di ASAP e Aperio ImageScope."
+"GeoJSON (QuPath), XML di ASAP e Aperio ImageScope e annotazioni DICOM "
+"(annotazioni bulk e referti strutturati), importazione Hamamatsu NDPA."
 
 #: src/actions.rs:23
 msgid "The annotations of this slide are still loading; try again in a moment."
@@ -34,7 +36,7 @@ msgstr ""
 "Le annotazioni di questo vetrino sono ancora in caricamento; riprova tra "
 "poco."
 
-#: src/actions.rs:27 src/sidebar.rs:1390 src/sidebar.rs:1474
+#: src/actions.rs:27 src/sidebar.rs:1393 src/sidebar.rs:1477
 msgid "That layer no longer exists."
 msgstr "Quello strato non esiste più."
 
@@ -42,11 +44,11 @@ msgstr "Quello strato non esiste più."
 msgid "That annotation no longer exists."
 msgstr "Quell'annotazione non esiste più."
 
-#: src/actions.rs:35 src/sidebar.rs:1605
+#: src/actions.rs:35 src/sidebar.rs:1608
 msgid "That class no longer exists."
 msgstr "Quella classe non esiste più."
 
-#: src/actions.rs:39 src/transfer.rs:648 src/transfer.rs:658
+#: src/actions.rs:39 src/transfer.rs:655 src/transfer.rs:665
 msgid "Layer \"{}\" is locked."
 msgstr "Lo strato “{}” è bloccato."
 
@@ -84,7 +86,7 @@ msgstr ""
 msgid "Count cell"
 msgstr "conteggio di una cellula"
 
-#: src/actions.rs:218 src/lib.rs:613
+#: src/actions.rs:218 src/lib.rs:614
 msgid "Add point"
 msgstr "aggiunta di un punto"
 
@@ -313,7 +315,7 @@ msgstr "impostazione del tasto di scelta rapida della classe"
 msgid "Change class colour"
 msgstr "modifica del colore della classe"
 
-#: src/actions.rs:1190 src/sidebar.rs:1358
+#: src/actions.rs:1190 src/sidebar.rs:1361
 msgid "\"{}\" is not a colour."
 msgstr "“{}” non è un colore."
 
@@ -325,7 +327,7 @@ msgstr "Elimina classe"
 msgid "Delete class \"{}\""
 msgstr "eliminazione della classe “{}”"
 
-#: src/actions.rs:1243 src/lib.rs:96 src/overlay.rs:164 src/sidebar.rs:151
+#: src/actions.rs:1243 src/lib.rs:97 src/overlay.rs:164 src/sidebar.rs:151
 #: src/sidebar.rs:384
 msgid "Unclassified"
 msgstr "Non classificato"
@@ -651,7 +653,7 @@ msgstr[1] ""
 #. Translators: a number of annotations on its own, in two texts: {annotations} in
 #. "Upgraded the annotation database from the pre-1.0 format: {slides}, {annotations}, …"
 #. and {ours} in "This slide's visible layers ({ours}) against the {n} annotations in {name}, …".
-#: src/db/mod.rs:153 src/state.rs:516
+#: src/db/mod.rs:153 src/state.rs:518
 msgid "{n} annotation"
 msgid_plural "{n} annotations"
 msgstr[0] "{n} annotazione"
@@ -677,23 +679,23 @@ msgstr "impossibile leggere {file}: {error}"
 msgid "{file} is {size} MB; imports are limited to {limit} MB"
 msgstr "{file} è di {size} MB; le importazioni sono limitate a {limit} MB"
 
-#: src/formats/dicom/mod.rs:605
+#: src/formats/dicom/mod.rs:640
 msgid "There are too many coordinates for one DICOM annotation group."
 msgstr "Ci sono troppe coordinate per un solo gruppo di annotazioni DICOM."
 
-#: src/formats/dicom/mod.rs:674
+#: src/formats/dicom/mod.rs:709
 msgid "There are too many annotation groups."
 msgstr "Ci sono troppi gruppi di annotazioni."
 
-#: src/formats/dicom/mod.rs:695
+#: src/formats/dicom/mod.rs:730
 msgid "There are too many annotations in one group."
 msgstr "Ci sono troppe annotazioni in un gruppo."
 
-#: src/formats/dicom/mod.rs:736
+#: src/formats/dicom/mod.rs:771 src/formats/dicom/sr/mod.rs:536
 msgid "The slide has no annotations to export."
 msgstr "Il vetrino non ha annotazioni da esportare."
 
-#: src/formats/dicom/mod.rs:872
+#: src/formats/dicom/mod.rs:907 src/formats/dicom/sr/mod.rs:896
 msgid ""
 "It refers to this slide's DICOM image (series {}) and joins its study; the "
 "patient and study attributes are the slide's."
@@ -702,7 +704,7 @@ msgstr ""
 "al suo studio; gli attributi del paziente e dello studio sono quelli del "
 "vetrino."
 
-#: src/formats/dicom/mod.rs:876
+#: src/formats/dicom/mod.rs:911
 msgid ""
 "This slide is not a DICOM image, so the file refers to no image: it is a "
 "study of its own with empty patient attributes, and DICOM viewers cannot "
@@ -715,35 +717,35 @@ msgstr ""
 #. Translators: an item of the list in "DICOM bulk annotations cannot
 #. hold {}: …"; {regions} is "in 1 region" or "in 2 regions"; "drawn
 #. without it/them": other viewers draw these regions without their holes.
-#: src/formats/dicom/mod.rs:886
+#: src/formats/dicom/mod.rs:921 src/formats/dicom/sr/mod.rs:905
 msgid "{n} hole {regions} (drawn without it)"
 msgid_plural "{n} holes {regions} (drawn without them)"
 msgstr[0] "{n} foro {regions} (il foro non viene disegnato)"
 msgstr[1] "{n} fori {regions} (i fori non vengono disegnati)"
 
 #. Translators: in "{n} holes {regions} (drawn without them)".
-#: src/formats/dicom/mod.rs:890
+#: src/formats/dicom/mod.rs:925 src/formats/dicom/sr/mod.rs:909
 msgid "in {n} region"
 msgid_plural "in {n} regions"
 msgstr[0] "in {n} regione"
 msgstr[1] "in {n} regioni"
 
 #. Translators: an item of the list in "DICOM bulk annotations cannot hold {}: …".
-#: src/formats/dicom/mod.rs:897
+#: src/formats/dicom/mod.rs:932
 msgid "the text of {n} text label (written as points)"
 msgid_plural "the text of {n} text labels (written as points)"
 msgstr[0] "il testo di {n} etichetta di testo (scritta come punto)"
 msgstr[1] "il testo di {n} etichette di testo (scritte come punti)"
 
 #. Translators: an item of the list in "DICOM bulk annotations cannot hold {}: …".
-#: src/formats/dicom/mod.rs:904
+#: src/formats/dicom/mod.rs:939
 msgid "the heads of {n} arrow (written as lines)"
 msgid_plural "the heads of {n} arrows (written as lines)"
 msgstr[0] "la punta di {n} freccia (scritta come linea)"
 msgstr[1] "le punte di {n} frecce (scritte come linee)"
 
 #. Translators: an item of the list in "DICOM bulk annotations cannot hold {}: …".
-#: src/formats/dicom/mod.rs:911
+#: src/formats/dicom/mod.rs:946
 msgid "the names, descriptions and statuses of {n} annotation"
 msgid_plural "the names, descriptions and statuses of {n} annotations"
 msgstr[0] "il nome, la descrizione e lo stato di {n} annotazione"
@@ -751,7 +753,7 @@ msgstr[1] "i nomi, le descrizioni e gli stati di {n} annotazioni"
 
 #. Translators: {} lists what is lost, such as "the heads of 2 arrows (written
 #. as lines) and the text of 1 text label (written as points)".
-#: src/formats/dicom/mod.rs:919
+#: src/formats/dicom/mod.rs:954
 msgid ""
 "DICOM bulk annotations cannot hold {}: other viewers do not see them, but "
 "eov reads them back from its private attributes."
@@ -760,7 +762,7 @@ msgstr ""
 "non vedono queste informazioni, ma eov le rilegge dai propri attributi "
 "privati."
 
-#: src/formats/dicom/mod.rs:924
+#: src/formats/dicom/mod.rs:959
 msgid ""
 "Each layer, class and kind of shape is a group labelled with its class (or "
 "its layer). Authors, comments, properties and times are not exported (eov "
@@ -770,7 +772,7 @@ msgstr ""
 "classe (o il suo strato). Autori, commenti, proprietà e date/ore non vengono "
 "esportati (il JSON di eov conserva tutto)."
 
-#: src/formats/dicom/mod.rs:928
+#: src/formats/dicom/mod.rs:963 src/formats/dicom/sr/mod.rs:948
 msgid ""
 "{n} annotation with too few points or unusable coordinates was left out."
 msgid_plural ""
@@ -783,16 +785,20 @@ msgstr[1] ""
 "state escluse."
 
 #. Translators: the end of a list, "a, b and c": {first} is "a, b".
-#: src/formats/dicom/mod.rs:943
+#: src/formats/dicom/mod.rs:978
 msgid "{first} and {last}"
 msgstr "{first} e {last}"
 
 #. Translators: between the items of a list ("a, b and c").
-#: src/formats/dicom/mod.rs:946
+#: src/formats/dicom/mod.rs:981
 msgid ", "
 msgstr ", "
 
-#: src/formats/dicom/mod.rs:978
+#: src/formats/dicom/mod.rs:1021
+msgid "Made for this slide (its DICOM frame of reference)."
+msgstr "Creato per questo vetrino (il suo sistema di riferimento DICOM)."
+
+#: src/formats/dicom/mod.rs:1029
 msgid ""
 "Made for a DICOM slide; this one is not a DICOM image, so whether the "
 "annotations belong to it cannot be checked. Coordinates are taken as level-0 "
@@ -802,15 +808,15 @@ msgstr ""
 "possibile verificare se le annotazioni gli appartengono. Le coordinate "
 "vengono considerate pixel di livello 0 di questo vetrino."
 
-#: src/formats/dicom/mod.rs:987
+#: src/formats/dicom/mod.rs:1038
 msgid "Made for this slide (its DICOM image)."
 msgstr "Creato per questo vetrino (la sua immagine DICOM)."
 
-#: src/formats/dicom/mod.rs:994
+#: src/formats/dicom/mod.rs:1045
 msgid "Made for this slide (its DICOM series)."
 msgstr "Creato per questo vetrino (la sua serie DICOM)."
 
-#: src/formats/dicom/mod.rs:998
+#: src/formats/dicom/mod.rs:1049
 msgid ""
 "Made for another image of this slide's DICOM series (another resolution "
 "level?), whose pixels may not be level-0 pixels."
@@ -819,55 +825,48 @@ msgstr ""
 "livello di risoluzione?), i cui pixel potrebbero non essere pixel di livello "
 "0."
 
-#: src/formats/dicom/mod.rs:1005
+#: src/formats/dicom/mod.rs:1056
 msgid "Made for a different DICOM slide (it refers to other images)."
 msgstr "Creato per un altro vetrino DICOM (fa riferimento ad altre immagini)."
 
-#: src/formats/dicom/mod.rs:1014
+#: src/formats/dicom/mod.rs:1066
 msgid ""
 "This DICOM file is a slide image (VL Whole Slide Microscopy), not "
 "annotations: open it as a slide. Annotations are read from Microscopy Bulk "
-"Simple Annotations objects (modality ANN)."
+"Simple Annotations (modality ANN) and structured reports (modality SR)."
 msgstr ""
 "Questo file DICOM è un'immagine di vetrino (VL Whole Slide Microscopy), non "
 "un file di annotazioni: aprilo come vetrino. Le annotazioni vengono lette da "
-"oggetti Microscopy Bulk Simple Annotations (modalità ANN)."
+"Microscopy Bulk Simple Annotations (modalità ANN) e referti strutturati "
+"(modalità SR)."
 
-#: src/formats/dicom/mod.rs:1018
-msgid ""
-"This DICOM file is a structured report (SR). eov reads DICOM annotations "
-"from Microscopy Bulk Simple Annotations objects (modality ANN), not from "
-"structured reports."
-msgstr ""
-"Questo file DICOM è un referto strutturato (SR). eov legge le annotazioni "
-"DICOM da oggetti Microscopy Bulk Simple Annotations (modalità ANN), non da "
-"referti strutturati."
-
-#: src/formats/dicom/mod.rs:1021
+#: src/formats/dicom/mod.rs:1069
 msgid "This DICOM file does not say what it holds (it has no SOP Class UID)."
 msgstr ""
 "Questo file DICOM non indica che cosa contiene (non ha un SOP Class UID)."
 
-#: src/formats/dicom/mod.rs:1024
+#: src/formats/dicom/mod.rs:1072
 msgid ""
 "This DICOM file is not an annotation object (SOP class {}); eov reads "
-"Microscopy Bulk Simple Annotations (modality ANN)."
+"Microscopy Bulk Simple Annotations (modality ANN) and structured reports "
+"(modality SR)."
 msgstr ""
 "Questo file DICOM non è un oggetto di annotazione (classe SOP {}); eov legge "
-"oggetti Microscopy Bulk Simple Annotations (modalità ANN)."
+"Microscopy Bulk Simple Annotations (modalità ANN) e referti strutturati "
+"(modalità SR)."
 
-#: src/formats/dicom/mod.rs:1047
+#: src/formats/dicom/mod.rs:1095
 msgid "eov's private description of the slide is unreadable and was ignored."
 msgstr ""
 "La descrizione privata del vetrino scritta da eov non è leggibile ed è stata "
 "ignorata."
 
 #. Translators: {} says what is wrong with the file, in English.
-#: src/formats/dicom/mod.rs:1080
+#: src/formats/dicom/mod.rs:1142
 msgid "The DICOM file cannot be read: {}."
 msgstr "Impossibile leggere il file DICOM: {}."
 
-#: src/formats/dicom/mod.rs:1099
+#: src/formats/dicom/mod.rs:1164
 msgid ""
 "This file holds 3D annotations: their coordinates are millimetres in the "
 "slide's frame of reference (DICOM SCOORD3D), and eov places annotations by "
@@ -878,7 +877,7 @@ msgstr ""
 "posiziona le annotazioni in pixel di livello 0. Si possono importare solo "
 "annotazioni 2D (in pixel)."
 
-#: src/formats/dicom/mod.rs:1104
+#: src/formats/dicom/mod.rs:1169
 msgid ""
 "The file does not say whether its coordinates are 2D or 3D (Annotation "
 "Coordinate Type is missing)."
@@ -886,7 +885,7 @@ msgstr ""
 "Il file non indica se le sue coordinate sono 2D o 3D (manca Annotation "
 "Coordinate Type)."
 
-#: src/formats/dicom/mod.rs:1109
+#: src/formats/dicom/mod.rs:1174
 msgid ""
 "The file's coordinates are of an unknown type (\"{}\"); 2D annotations can "
 "be imported."
@@ -894,7 +893,7 @@ msgstr ""
 "Le coordinate del file sono di un tipo sconosciuto (“{}”); si possono "
 "importare annotazioni 2D."
 
-#: src/formats/dicom/mod.rs:1126
+#: src/formats/dicom/mod.rs:1191
 msgid ""
 "The annotations' pixel coordinates are relative to single frames (tiles) of "
 "the image (Pixel Origin Interpretation FRAME), which eov cannot place; "
@@ -905,7 +904,7 @@ msgstr ""
 "può posizionare; si possono importare coordinate relative all'intera "
 "immagine (VOLUME)."
 
-#: src/formats/dicom/mod.rs:1130
+#: src/formats/dicom/mod.rs:1195 src/formats/dicom/sr/mod.rs:1783
 msgid ""
 "Unknown pixel origin interpretation \"{}\"; coordinates are taken relative "
 "to the whole image."
@@ -913,11 +912,11 @@ msgstr ""
 "Interpretazione dell'origine dei pixel sconosciuta (“{}”); le coordinate "
 "vengono considerate relative all'intera immagine."
 
-#: src/formats/dicom/mod.rs:1136
+#: src/formats/dicom/mod.rs:1201
 msgid "The DICOM file has no annotation groups."
 msgstr "Il file DICOM non contiene gruppi di annotazioni."
 
-#: src/formats/dicom/mod.rs:1146
+#: src/formats/dicom/mod.rs:1211 src/formats/dicom/sr/mod.rs:1794
 msgid ""
 "{n} rectangle or ellipse not aligned with the image axes became a polygon."
 msgid_plural ""
@@ -929,23 +928,23 @@ msgstr[1] ""
 "{n} rettangoli ed ellissi non allineati agli assi dell'immagine sono stati "
 "convertiti in poligoni."
 
-#: src/formats/dicom/mod.rs:1178
+#: src/formats/dicom/mod.rs:1243
 msgid "annotation group with lines or polygons without a point index list"
 msgstr ""
 "gruppo di annotazioni con linee o poligoni senza elenco degli indici dei "
 "punti"
 
-#: src/formats/dicom/mod.rs:1182
+#: src/formats/dicom/mod.rs:1247
 msgid "annotation group with an unreadable point index list"
 msgstr "gruppo di annotazioni con un elenco degli indici dei punti illeggibile"
 
-#: src/formats/dicom/mod.rs:1197
+#: src/formats/dicom/mod.rs:1262
 msgid "annotation group with lines or polygons with an empty point index list"
 msgstr ""
 "gruppo di annotazioni con linee o poligoni con un elenco degli indici dei "
 "punti vuoto"
 
-#: src/formats/dicom/mod.rs:1211
+#: src/formats/dicom/mod.rs:1276
 msgid ""
 "The point index list of \"{}\" counts points rather than coordinate values; "
 "it was read that way."
@@ -953,7 +952,7 @@ msgstr ""
 "L'elenco degli indici dei punti di “{}” conta i punti anziché i valori delle "
 "coordinate; è stato letto in questo modo."
 
-#: src/formats/dicom/mod.rs:1217
+#: src/formats/dicom/mod.rs:1282
 msgid ""
 "annotation group with a point index list that does not fit its coordinates"
 msgstr ""
@@ -961,45 +960,45 @@ msgstr ""
 "le sue coordinate"
 
 #. Translators: a reason why a measurement of an imported file was skipped.
-#: src/formats/dicom/mod.rs:1333
+#: src/formats/dicom/mod.rs:1398
 msgid "measurement without values"
 msgstr "misurazione senza valori"
 
-#: src/formats/dicom/mod.rs:1340
+#: src/formats/dicom/mod.rs:1405
 msgid "measurement with unreadable values"
 msgstr "misurazione con valori illeggibili"
 
-#: src/formats/dicom/mod.rs:1352
+#: src/formats/dicom/mod.rs:1417
 msgid "measurement that does not match its annotations"
 msgstr "misurazione che non corrisponde alle sue annotazioni"
 
 #. Translators: a reason why a group of an imported file was skipped.
-#: src/formats/dicom/mod.rs:1398
+#: src/formats/dicom/mod.rs:1463
 msgid "annotation group without coordinates"
 msgstr "gruppo di annotazioni senza coordinate"
 
-#: src/formats/dicom/mod.rs:1402
+#: src/formats/dicom/mod.rs:1467
 msgid "annotation group with unreadable coordinates"
 msgstr "gruppo di annotazioni con coordinate illeggibili"
 
-#: src/formats/dicom/mod.rs:1408
+#: src/formats/dicom/mod.rs:1473
 msgid "annotation group whose coordinates are not (column, row) pairs"
 msgstr ""
 "gruppo di annotazioni le cui coordinate non sono coppie (colonna, riga)"
 
-#: src/formats/dicom/mod.rs:1426
+#: src/formats/dicom/mod.rs:1491
 msgid "rectangles or ellipses without four points each"
 msgstr "rettangoli o ellissi senza quattro punti ciascuno"
 
-#: src/formats/dicom/mod.rs:1439
+#: src/formats/dicom/mod.rs:1504
 msgid "annotation group without a graphic type"
 msgstr "gruppo di annotazioni senza tipo grafico"
 
-#: src/formats/dicom/mod.rs:1443
+#: src/formats/dicom/mod.rs:1508
 msgid "annotation group of graphic type {}"
 msgstr "gruppo di annotazioni di tipo grafico {}"
 
-#: src/formats/dicom/mod.rs:1451
+#: src/formats/dicom/mod.rs:1516
 msgid ""
 "\"{name}\" says it has {n} annotation, but its coordinates hold {held}; the "
 "coordinates were read."
@@ -1013,7 +1012,7 @@ msgstr[1] ""
 "“{name}” dichiara di avere {n} annotazioni, ma le sue coordinate ne "
 "contengono {held}; sono state lette le coordinate."
 
-#: src/formats/dicom/mod.rs:1463
+#: src/formats/dicom/mod.rs:1528
 msgid ""
 "eov's private attributes of \"{}\" are unreadable; the group was read from "
 "its DICOM attributes alone."
@@ -1021,13 +1020,219 @@ msgstr ""
 "Gli attributi privati di eov del gruppo “{}” non sono leggibili; il gruppo è "
 "stato letto solo dai suoi attributi DICOM."
 
-#: src/formats/dicom/mod.rs:1529
+#: src/formats/dicom/mod.rs:1594 src/formats/dicom/sr/mod.rs:1412
 msgid "annotations beyond the limit of {} per file"
 msgstr "annotazioni oltre il limite di {} per file"
 
-#: src/formats/dicom/mod.rs:1537
+#: src/formats/dicom/mod.rs:1602 src/formats/dicom/sr/mod.rs:1124
+#: src/formats/dicom/sr/mod.rs:1355
 msgid "annotation with non-finite coordinates"
 msgstr "annotazione con coordinate non finite"
+
+#: src/formats/dicom/sr/mod.rs:346
+msgid ""
+"A DICOM structured report places annotations in the slide coordinates "
+"(millimetres) of a DICOM slide, and this slide is not a DICOM image. Export "
+"DICOM bulk annotations or eov JSON instead."
+msgstr ""
+"Un referto strutturato DICOM colloca le annotazioni nelle coordinate del "
+"vetrino (millimetri) di un vetrino DICOM, ma questo vetrino non è "
+"un'immagine DICOM. Esporta invece annotazioni DICOM bulk o il JSON di eov."
+
+#. Translators: {} is the name of a DICOM attribute, in English
+#. ("Image Orientation (Slide)").
+#: src/formats/dicom/sr/mod.rs:351
+msgid ""
+"A DICOM structured report places annotations in the slide coordinates "
+"(millimetres) of a DICOM slide, and this slide does not give a usable {}. "
+"Export DICOM bulk annotations instead."
+msgstr ""
+"Un referto strutturato DICOM colloca le annotazioni nelle coordinate del "
+"vetrino (millimetri) di un vetrino DICOM, ma questo vetrino non fornisce un "
+"attributo {} utilizzabile. Esporta invece annotazioni DICOM bulk."
+
+#: src/formats/dicom/sr/mod.rs:650
+msgid ""
+"None of the slide's annotations can be a region of a DICOM structured report "
+"(lines and arrows cannot). Export DICOM bulk annotations instead."
+msgstr ""
+"Nessuna delle annotazioni del vetrino può essere una regione di un referto "
+"strutturato DICOM (linee e frecce non possono esserlo). Esporta invece "
+"annotazioni DICOM bulk."
+
+#: src/formats/dicom/sr/mod.rs:778
+msgid ""
+"There are too many annotations for one DICOM structured report, which holds "
+"a measurement group for each. Export DICOM bulk annotations instead."
+msgstr ""
+"Le annotazioni sono troppe per un solo referto strutturato DICOM, che "
+"contiene un gruppo di misurazioni per ciascuna. Esporta invece annotazioni "
+"DICOM bulk."
+
+#. Translators: an item of the list in "A DICOM structured report cannot
+#. hold {}: …" (lines and arrows are annotations drawn on the slide).
+#: src/formats/dicom/sr/mod.rs:917
+msgid "{n} line or arrow"
+msgid_plural "{n} lines and arrows"
+msgstr[0] "{n} linea o freccia"
+msgstr[1] "{n} linee e frecce"
+
+#. Translators: an item of the list in "A DICOM structured report cannot
+#. hold {}: …"; statuses are review statuses (draft, verified, rejected).
+#: src/formats/dicom/sr/mod.rs:924
+msgid "the descriptions and statuses of {n} annotation"
+msgid_plural "the descriptions and statuses of {n} annotations"
+msgstr[0] "la descrizione e lo stato di {n} annotazione"
+msgstr[1] "le descrizioni e gli stati di {n} annotazioni"
+
+#. Translators: {} lists what is lost, such as "2 holes in 1 region (drawn
+#. without them) and 1 line or arrow".
+#: src/formats/dicom/sr/mod.rs:932
+msgid ""
+"A DICOM structured report cannot hold {}: other viewers do not see them, but "
+"eov reads them back from its private attributes."
+msgstr ""
+"Un referto strutturato DICOM non può contenere {}: gli altri visualizzatori "
+"non vedono queste informazioni, ma eov le rilegge dai propri attributi "
+"privati."
+
+#. Translators: "measurement group", "tracking identifier" and "finding" are
+#. the names DICOM gives these parts of a structured report.
+#: src/formats/dicom/sr/mod.rs:939
+msgid ""
+"Each annotation is a measurement group in the slide's coordinates, with its "
+"name as tracking identifier and its class as finding. Authors, comments, "
+"properties and times are not exported (eov JSON keeps everything)."
+msgstr ""
+"Ogni annotazione è un gruppo di misurazioni nelle coordinate del vetrino, "
+"con il suo nome come identificatore di tracciamento e la sua classe come "
+"reperto. Autori, commenti, proprietà e date/ore non vengono esportati (il "
+"JSON di eov conserva tutto)."
+
+#: src/formats/dicom/sr/mod.rs:943
+msgid ""
+"The slide does not describe exactly one specimen, so the report is about the "
+"patient; viewers that show only reports about a specimen (such as Slim) do "
+"not show it."
+msgstr ""
+"Il vetrino non descrive esattamente un campione, quindi il referto riguarda "
+"il paziente; i visualizzatori che mostrano solo referti su un campione (come "
+"Slim) non lo mostrano."
+
+#: src/formats/dicom/sr/mod.rs:1110 src/formats/dicom/sr/mod.rs:1169
+#: src/formats/dicom/sr/mod.rs:1299 src/formats/dicom/sr/mod.rs:1331
+#: src/formats/dicom/sr/mod.rs:1632
+msgid "annotation with unusable coordinates"
+msgstr "annotazione con coordinate inutilizzabili"
+
+#. Translators: a reason why an annotation of an imported file was
+#. skipped; {} is a DICOM graphic type ("ELLIPSOID", "CIRCLE").
+#: src/formats/dicom/sr/mod.rs:1216
+msgid "annotation of graphic type {}"
+msgstr "annotazione di tipo grafico {}"
+
+#. Translators: a reason why an annotation of an imported file was
+#. skipped: its coordinates are relative to one tile of the image.
+#: src/formats/dicom/sr/mod.rs:1283
+msgid "annotation relative to a single frame (tile) of the image"
+msgstr "annotazione relativa a un singolo frame (tassello) dell'immagine"
+
+#: src/formats/dicom/sr/mod.rs:1502
+msgid "measurement group without spatial coordinates"
+msgstr "gruppo di misurazioni senza coordinate spaziali"
+
+#: src/formats/dicom/sr/mod.rs:1666
+msgid ""
+"The structured report places its annotations in the slide coordinates "
+"(millimetres) of a DICOM slide, and this slide is not a DICOM image, so they "
+"cannot be placed on it."
+msgstr ""
+"Il referto strutturato colloca le proprie annotazioni nelle coordinate del "
+"vetrino (millimetri) di un vetrino DICOM, ma questo vetrino non è "
+"un'immagine DICOM, quindi non è possibile posizionarle su di esso."
+
+#. Translators: {} is the name of a DICOM attribute, in English
+#. ("Image Orientation (Slide)").
+#: src/formats/dicom/sr/mod.rs:1671
+msgid ""
+"The structured report places its annotations in slide coordinates "
+"(millimetres), and this slide does not give a usable {}, which is needed to "
+"convert them to pixels."
+msgstr ""
+"Il referto strutturato colloca le proprie annotazioni nelle coordinate del "
+"vetrino (millimetri), ma questo vetrino non fornisce un attributo {} "
+"utilizzabile, necessario per convertirle in pixel."
+
+#: src/formats/dicom/sr/mod.rs:1687
+msgid ""
+"This DICOM structured report is of a kind that holds no image annotations "
+"(SOP class {}). eov reads measurement reports in Enhanced, Comprehensive, "
+"Comprehensive 3D and Extensible SR."
+msgstr ""
+"Questo referto strutturato DICOM è di un tipo che non contiene annotazioni "
+"di immagine (classe SOP {}). eov legge referti di misurazione Enhanced, "
+"Comprehensive, Comprehensive 3D ed Extensible SR."
+
+#: src/formats/dicom/sr/mod.rs:1695
+msgid ""
+"This structured report holds no measurement groups (it is not a TID 1500 "
+"measurement report), so it has no annotations eov can read."
+msgstr ""
+"Questo referto strutturato non contiene gruppi di misurazioni (non è un "
+"referto di misurazione TID 1500), quindi non ha annotazioni che eov possa "
+"leggere."
+
+#: src/formats/dicom/sr/mod.rs:1707
+msgid ""
+"eov's private attributes in this report are unreadable; it was read from its "
+"DICOM content alone."
+msgstr ""
+"Gli attributi privati di eov in questo referto sono illeggibili; è stato "
+"letto solo dal suo contenuto DICOM."
+
+#: src/formats/dicom/sr/mod.rs:1749
+msgid ""
+"The structured report's measurement groups have no image regions (spatial "
+"coordinates), so there is nothing to draw."
+msgstr ""
+"I gruppi di misurazioni del referto strutturato non hanno regioni di "
+"immagine (coordinate spaziali), quindi non c'è nulla da disegnare."
+
+#. Translators: a reason why an annotation of an imported file was
+#. skipped: its coordinates are millimetres on the glass slide.
+#: src/formats/dicom/sr/mod.rs:1763
+msgid ""
+"annotation in slide coordinates (millimetres), which cannot be placed on "
+"this slide"
+msgstr ""
+"annotazione in coordinate del vetrino (millimetri) che non può essere "
+"posizionata su questo vetrino"
+
+#: src/formats/dicom/sr/mod.rs:1770
+msgid ""
+"The structured report's annotations are in the slide coordinates of another "
+"DICOM slide (another frame of reference), so they cannot be placed on this "
+"one."
+msgstr ""
+"Le annotazioni del referto strutturato sono nelle coordinate del vetrino di "
+"un altro vetrino DICOM (un altro sistema di riferimento), quindi non è "
+"possibile posizionarle su questo."
+
+#. Translators: a reason why an annotation of an imported file was skipped.
+#: src/formats/dicom/sr/mod.rs:1776
+msgid "annotation in the slide coordinates of another DICOM slide"
+msgstr "annotazione nelle coordinate di un altro vetrino DICOM"
+
+#: src/formats/dicom/sr/mod.rs:1789
+msgid ""
+"Some annotations drawn on a whole slide image do not say whether their pixel "
+"coordinates are relative to the whole image or to one frame (Pixel Origin "
+"Interpretation is missing); they were placed relative to the whole image."
+msgstr ""
+"Alcune annotazioni disegnate su un'immagine dell'intero vetrino non indicano "
+"se le loro coordinate in pixel sono relative all'immagine intera o a un "
+"frame (Pixel Origin Interpretation mancante); sono state posizionate "
+"rispetto all'immagine intera."
 
 #: src/formats/eov.rs:209
 msgid ""
@@ -1139,11 +1344,11 @@ msgstr "proprietà oltre il limite di {} per annotazione"
 msgid "The GeoJSON file contains no features."
 msgstr "Il file GeoJSON non contiene elementi."
 
-#: src/formats/mod.rs:240
+#: src/formats/mod.rs:251
 msgid "This .dcm file is not a DICOM file (\"DICM\" is missing at byte 128)."
 msgstr "Questo file .dcm non è un file DICOM (manca \"DICM\" al byte 128)."
 
-#: src/formats/mod.rs:242
+#: src/formats/mod.rs:253
 msgid ""
 "The file is not UTF-8 text or DICOM, so it is not a supported annotation "
 "file."
@@ -1151,22 +1356,22 @@ msgstr ""
 "Il file non è testo UTF-8 né DICOM, quindi non è un file di annotazioni "
 "supportato."
 
-#: src/formats/mod.rs:250
+#: src/formats/mod.rs:261
 msgid "The file is not valid JSON: {}"
 msgstr "Il file non è un JSON valido: {}"
 
-#: src/formats/mod.rs:257
+#: src/formats/mod.rs:268
 msgid "This JSON file is neither GeoJSON nor an eov annotation export."
 msgstr ""
 "Questo file JSON non è né GeoJSON né un'esportazione di annotazioni di eov."
 
-#: src/formats/mod.rs:263
+#: src/formats/mod.rs:274
 msgid ""
-"Unsupported file: expected GeoJSON, eov JSON, ASAP XML, ImageScope XML, NDPA "
-"or DICOM bulk annotations."
+"Unsupported file: expected GeoJSON, eov JSON, ASAP XML, ImageScope XML, "
+"NDPA, DICOM bulk annotations or a DICOM structured report."
 msgstr ""
 "File non supportato: era previsto GeoJSON, JSON di eov, XML di ASAP, XML di "
-"ImageScope, NDPA o annotazioni DICOM bulk."
+"ImageScope, NDPA, annotazioni DICOM bulk o un referto strutturato DICOM."
 
 #: src/formats/ndpa.rs:62
 msgid ""
@@ -1313,32 +1518,32 @@ msgstr "Il poligono non racchiude alcuna area."
 msgid "The polygon is outside the slide."
 msgstr "Il poligono è al di fuori del vetrino."
 
-#: src/lib.rs:80 src/lib.rs:202
+#: src/lib.rs:81 src/lib.rs:203
 msgid "Annotations"
 msgstr "Annotazioni"
 
-#: src/lib.rs:85
+#: src/lib.rs:86
 msgid "Show or hide annotations on this slide"
 msgstr "Mostra o nascondi le annotazioni su questo vetrino"
 
-#: src/lib.rs:102
+#: src/lib.rs:103
 msgid "Counting {}"
 msgstr "Conteggio: {}"
 
-#: src/lib.rs:104
+#: src/lib.rs:105
 msgid "Counting {class}, Shift+click: {alternate}"
 msgstr "Conteggio: {class}; Shift+clic: {alternate}"
 
-#: src/lib.rs:109
+#: src/lib.rs:110
 msgid "Counting {class}, Alt+click: {immune}"
 msgstr "Conteggio: {class}; Alt+clic: {immune}"
 
-#: src/lib.rs:114
+#: src/lib.rs:115
 msgid "Counting {class}, Shift+click: {alternate}, Alt+click: {immune}"
 msgstr "Conteggio: {class}; Shift+clic: {alternate}; Alt+clic: {immune}"
 
 #. Translators: HPF is a high-power field.
-#: src/lib.rs:123
+#: src/lib.rs:124
 msgid ""
 "The dashed circle is one HPF: click to place a field, drag to pan, Esc to "
 "leave"
@@ -1346,89 +1551,89 @@ msgstr ""
 "Il cerchio tratteggiato è un HPF: fai clic per posizionare un campo, "
 "trascina per spostare la vista, Esc per uscire"
 
-#: src/lib.rs:125
+#: src/lib.rs:126
 msgid "Click to select, drag to select several; drag handles to edit"
 msgstr ""
 "Fai clic per selezionare, trascina per selezionarne più di una; trascina le "
 "maniglie per modificare"
 
-#: src/lib.rs:127
+#: src/lib.rs:128
 msgid "Drawing {}"
 msgstr "Disegno: {}"
 
 #. Translators: {} is the name of a file format ("GeoJSON").
-#: src/lib.rs:441
+#: src/lib.rs:442
 msgid "{} · cannot be placed on this slide"
 msgstr "{} · non posizionabile su questo vetrino"
 
 #. Translators: {format} is the name of a file format ("GeoJSON");
 #. {layers} is "in 1 layer" or "in 3 layers" (translated on its own).
-#: src/lib.rs:448
+#: src/lib.rs:449
 msgid "{format} · {n} annotation {layers}"
 msgid_plural "{format} · {n} annotations {layers}"
 msgstr[0] "{format} · {n} annotazione {layers}"
 msgstr[1] "{format} · {n} annotazioni {layers}"
 
-#: src/lib.rs:455
+#: src/lib.rs:456
 msgid "{n} class"
 msgid_plural "{n} classes"
 msgstr[0] "{n} classe"
 msgstr[1] "{n} classi"
 
-#: src/lib.rs:465
+#: src/lib.rs:466
 msgid "Layers with the same name already exist: {}"
 msgstr "Esistono già strati con lo stesso nome: {}"
 
-#: src/lib.rs:497 src/transfer.rs:373
+#: src/lib.rs:498 src/transfer.rs:373
 msgid "Import annotations"
 msgstr "Importa annotazioni"
 
-#: src/lib.rs:507
+#: src/lib.rs:508
 msgid "Cannot show the import dialog"
 msgstr "Impossibile mostrare la finestra di importazione"
 
-#: src/lib.rs:641 src/sidebar.rs:1490
+#: src/lib.rs:642 src/sidebar.rs:1493
 msgid "Lock"
 msgstr "blocco"
 
-#: src/lib.rs:643 src/sidebar.rs:1492
+#: src/lib.rs:644 src/sidebar.rs:1495
 msgid "Unlock"
 msgstr "sblocco"
 
-#: src/lib.rs:789
+#: src/lib.rs:790
 msgid "Could not save the annotation settings"
 msgstr "Impossibile salvare le impostazioni delle annotazioni"
 
-#: src/lib.rs:1063
+#: src/lib.rs:1064
 msgid "Show in annotations panel"
 msgstr "Mostra nel pannello delle annotazioni"
 
-#: src/lib.rs:1064
+#: src/lib.rs:1065
 msgid "Copy measurements"
 msgstr "Copia misurazioni"
 
-#: src/lib.rs:1066
+#: src/lib.rs:1067
 msgid "Unlock annotation"
 msgstr "Sblocca annotazione"
 
-#: src/lib.rs:1068
+#: src/lib.rs:1069
 msgid "Lock annotation"
 msgstr "Blocca annotazione"
 
-#: src/lib.rs:1077
+#: src/lib.rs:1078
 msgctxt "Context menu"
 msgid "Delete annotation"
 msgstr "Elimina annotazione"
 
-#: src/lib.rs:1083
+#: src/lib.rs:1084
 msgid "Add point here"
 msgstr "Aggiungi punto qui"
 
-#: src/lib.rs:1084
+#: src/lib.rs:1085
 msgid "Place HPF field here"
 msgstr "Posiziona campo HPF qui"
 
-#: src/lib.rs:1085
+#: src/lib.rs:1086
 msgid "Annotations panel"
 msgstr "Pannello delle annotazioni"
 
@@ -1468,19 +1673,19 @@ msgstr "Nessuna dimensione del pixel: valori in pixel di livello 0"
 msgid "One pixel axis missing; assumed square pixels"
 msgstr "Manca un asse del pixel; si assumono pixel quadrati"
 
-#: src/model.rs:49 ui/annotations-sidebar.slint:515
+#: src/model.rs:49 ui/annotations-sidebar.slint:517
 msgctxt "Review status"
 msgid "Draft"
 msgstr "Bozza"
 
 #: src/model.rs:50 ui/annotations-sidebar.slint:284
-#: ui/annotations-sidebar.slint:515
+#: ui/annotations-sidebar.slint:517
 msgctxt "Review status"
 msgid "Verified"
 msgstr "Verificata"
 
 #: src/model.rs:51 ui/annotations-sidebar.slint:284
-#: ui/annotations-sidebar.slint:515
+#: ui/annotations-sidebar.slint:517
 msgctxt "Review status"
 msgid "Rejected"
 msgstr "Rifiutata"
@@ -1859,67 +2064,67 @@ msgstr "Impossibile chiedere conferma"
 msgid "Open a slide first."
 msgstr "Apri prima un vetrino."
 
-#: src/sidebar.rs:1213
+#: src/sidebar.rs:1216
 msgid "Compare with another reader's file first."
 msgstr "Esegui prima il confronto con il file di un altro lettore."
 
-#: src/sidebar.rs:1219
+#: src/sidebar.rs:1222
 msgid "Export all annotations"
 msgstr "Esporta tutte le annotazioni"
 
-#: src/sidebar.rs:1222
+#: src/sidebar.rs:1225
 msgid "eov annotation archive"
 msgstr "Archivio di annotazioni eov"
 
-#: src/sidebar.rs:1229
+#: src/sidebar.rs:1232
 msgid "Back up the annotation database"
 msgstr "Esegui il backup del database delle annotazioni"
 
-#: src/sidebar.rs:1232 src/sidebar.rs:1242
+#: src/sidebar.rs:1235 src/sidebar.rs:1245
 msgid "SQLite database"
 msgstr "Database SQLite"
 
-#: src/sidebar.rs:1239
+#: src/sidebar.rs:1242
 msgid ""
 "Merge an annotation database (a backup, or annotations.db of eov before 1.0)"
 msgstr ""
 "Unisci un database delle annotazioni (un backup o l'annotations.db di eov "
 "precedente alla 1.0)"
 
-#: src/sidebar.rs:1308
+#: src/sidebar.rs:1311
 msgid "Show or hide layer"
 msgstr "modifica della visibilità dello strato"
 
-#: src/sidebar.rs:1322
+#: src/sidebar.rs:1325
 msgid "Layer opacity"
 msgstr "modifica dell'opacità dello strato"
 
-#: src/sidebar.rs:1337
+#: src/sidebar.rs:1340
 msgid "Lock layer"
 msgstr "blocco dello strato"
 
-#: src/sidebar.rs:1339
+#: src/sidebar.rs:1342
 msgid "Unlock layer"
 msgstr "sblocco dello strato"
 
-#: src/sidebar.rs:1354
+#: src/sidebar.rs:1357
 msgid "Change layer colour"
 msgstr "modifica del colore dello strato"
 
-#: src/sidebar.rs:1370
+#: src/sidebar.rs:1373
 msgid "Edit layer notes"
 msgstr "modifica delle note dello strato"
 
-#: src/sidebar.rs:1387
+#: src/sidebar.rs:1390
 msgid "The slide is still loading."
 msgstr "Il vetrino è ancora in caricamento."
 
-#: src/sidebar.rs:1396
+#: src/sidebar.rs:1399
 msgctxt "Dialog title"
 msgid "Delete layer"
 msgstr "Elimina strato"
 
-#: src/sidebar.rs:1398
+#: src/sidebar.rs:1401
 msgid ""
 "Delete layer \"{name}\" and its {n} annotation? You can undo this with "
 "Ctrl+Z (⌘Z)."
@@ -1933,69 +2138,69 @@ msgstr[1] ""
 "Eliminare lo strato “{name}” e le sue {n} annotazioni? Puoi annullare "
 "l'operazione con Ctrl+Z (⌘Z)."
 
-#: src/sidebar.rs:1403 src/sidebar.rs:1620
+#: src/sidebar.rs:1406 src/sidebar.rs:1623
 msgid "Delete"
 msgstr "Elimina"
 
-#: src/sidebar.rs:1404 src/sidebar.rs:1621 src/sidebar.rs:1679
-#: src/sidebar.rs:1772
+#: src/sidebar.rs:1407 src/sidebar.rs:1624 src/sidebar.rs:1682
+#: src/sidebar.rs:1775
 msgid "Cancel"
 msgstr "Annulla"
 
-#: src/sidebar.rs:1420
+#: src/sidebar.rs:1423
 msgid "Rename annotation"
 msgstr "rinomina dell'annotazione"
 
-#: src/sidebar.rs:1432
+#: src/sidebar.rs:1435
 msgid "Edit description"
 msgstr "modifica della descrizione"
 
-#: src/sidebar.rs:1444
+#: src/sidebar.rs:1447
 msgid "Set class"
 msgstr "assegnazione della classe"
 
-#: src/sidebar.rs:1458
+#: src/sidebar.rs:1461
 msgid "Mark draft"
 msgstr "contrassegno come bozza"
 
-#: src/sidebar.rs:1459
+#: src/sidebar.rs:1462
 msgid "Mark verified"
 msgstr "contrassegno come verificata"
 
-#: src/sidebar.rs:1460
+#: src/sidebar.rs:1463
 msgid "Mark rejected"
 msgstr "contrassegno come rifiutata"
 
-#: src/sidebar.rs:1476
+#: src/sidebar.rs:1479
 msgid "Move to layer"
 msgstr "spostamento in un altro strato"
 
-#: src/sidebar.rs:1529
+#: src/sidebar.rs:1532
 msgid "Edit properties"
 msgstr "modifica delle proprietà"
 
-#: src/sidebar.rs:1553
+#: src/sidebar.rs:1556
 msgid "Select one annotation to comment on."
 msgstr "Seleziona un'annotazione da commentare."
 
-#: src/sidebar.rs:1566
+#: src/sidebar.rs:1569
 msgid "Measurements copied."
 msgstr "Misurazioni copiate."
 
-#: src/sidebar.rs:1578
+#: src/sidebar.rs:1581
 msgid "Show or hide class"
 msgstr "modifica della visibilità della classe"
 
-#: src/sidebar.rs:1591
+#: src/sidebar.rs:1594
 msgid "Class opacity"
 msgstr "modifica dell'opacità della classe"
 
-#: src/sidebar.rs:1611
+#: src/sidebar.rs:1614
 msgctxt "Dialog title"
 msgid "Delete class"
 msgstr "Elimina classe"
 
-#: src/sidebar.rs:1613
+#: src/sidebar.rs:1616
 msgid ""
 "Delete class \"{name}\"? {n} annotation on open slides uses it; it will show "
 "as unclassified. You can undo this."
@@ -2009,14 +2214,14 @@ msgstr[1] ""
 "Eliminare la classe “{name}”? {n} annotazioni sui vetrini aperti la usano; "
 "verranno mostrate come non classificate. Puoi annullare l'operazione."
 
-#: src/sidebar.rs:1668
+#: src/sidebar.rs:1671
 msgctxt "Dialog title"
 msgid "Clear counts"
 msgstr "Azzera i conteggi"
 
 #. Translators: the question of the "Clear counts" dialog, whose
 #. button is "Clear": use the same verb.
-#: src/sidebar.rs:1672
+#: src/sidebar.rs:1675
 msgid "Clear the {n} count point of this slide? You can undo this."
 msgid_plural "Clear all {n} count points of this slide? You can undo this."
 msgstr[0] ""
@@ -2028,35 +2233,35 @@ msgstr[1] ""
 
 #. Translators: the button that removes the count points, in the
 #. "Clear counts" dialog.
-#: src/sidebar.rs:1678
+#: src/sidebar.rs:1681
 msgid "Clear"
 msgstr "Azzera"
 
-#: src/sidebar.rs:1694
+#: src/sidebar.rs:1697
 msgid "Enter the field area in mm², e.g. {}."
 msgstr "Inserisci l'area del campo in mm², ad es. {}."
 
-#: src/sidebar.rs:1702
+#: src/sidebar.rs:1705
 msgid "Enter the field number in mm, e.g. 22."
 msgstr "Inserisci il numero di campo in mm, ad es. 22."
 
-#: src/sidebar.rs:1704
+#: src/sidebar.rs:1707
 msgid "Enter the objective magnification, e.g. 40."
 msgstr "Inserisci l'ingrandimento dell'obiettivo, ad es. 40."
 
-#: src/sidebar.rs:1708
+#: src/sidebar.rs:1711
 msgid "That field size is not usable."
 msgstr "Questa dimensione del campo non è utilizzabile."
 
-#: src/sidebar.rs:1720
+#: src/sidebar.rs:1723
 msgid "There is no database from before eov 1.0 to merge."
 msgstr "Non c'è alcun database di eov precedente alla 1.0 da unire."
 
-#: src/sidebar.rs:1737
+#: src/sidebar.rs:1740
 msgid "That slide is not listed any more."
 msgstr "Quel vetrino non è più nell'elenco."
 
-#: src/sidebar.rs:1748
+#: src/sidebar.rs:1751
 msgid ""
 "Attach the annotations of an older slide to the open slide? Use this when "
 "the slide file was re-saved, converted or de-identified. You can undo this."
@@ -2065,7 +2270,7 @@ msgstr ""
 "questa funzione quando il file del vetrino è stato salvato di nuovo, "
 "convertito o de-identificato. Puoi annullare l'operazione."
 
-#: src/sidebar.rs:1753
+#: src/sidebar.rs:1756
 msgid ""
 "Attach the annotations of \"{}\" to the open slide? Use this when the slide "
 "file was re-saved, converted or de-identified. You can undo this."
@@ -2074,7 +2279,7 @@ msgstr ""
 "quando il file del vetrino è stato salvato di nuovo, convertito o de-"
 "identificato. Puoi annullare l'operazione."
 
-#: src/sidebar.rs:1762
+#: src/sidebar.rs:1765
 msgid ""
 "Warning: the two slides have different sizes, so the annotations may not "
 "line up."
@@ -2082,20 +2287,20 @@ msgstr ""
 "Attenzione: i due vetrini hanno dimensioni diverse, quindi le annotazioni "
 "potrebbero non essere allineate."
 
-#: src/sidebar.rs:1769
+#: src/sidebar.rs:1772
 msgid "Attach annotations"
 msgstr "Associa annotazioni"
 
-#: src/sidebar.rs:1771
+#: src/sidebar.rs:1774
 msgid "Attach"
 msgstr "Associa"
 
-#: src/state.rs:501
+#: src/state.rs:503
 msgid "Compared with {}"
 msgstr "Confronto con {}"
 
 #. Translators: {ours} is "1 annotation" or "5 annotations" (translated on its own).
-#: src/state.rs:509
+#: src/state.rs:511
 msgid ""
 "This slide's visible layers ({ours}) against the {n} annotation in {name}, "
 "without HPF fields; counts are this slide's, then the other reader's. Points "
@@ -2121,19 +2326,19 @@ msgstr[1] ""
 "conteggi); le regioni in base alla sovrapposizione (Dice = 2 · area comune / "
 "somma delle due aree)."
 
-#: src/state.rs:522
+#: src/state.rs:524
 msgid "Check the file: {}"
 msgstr "Controlla il file: {}"
 
-#: src/state.rs:664
+#: src/state.rs:666
 msgid "The annotation database is read-only."
 msgstr "Il database delle annotazioni è di sola lettura."
 
-#: src/state.rs:665
+#: src/state.rs:667
 msgid "The annotation database is still opening."
 msgstr "Il database delle annotazioni è ancora in fase di apertura."
 
-#: src/state.rs:667
+#: src/state.rs:669
 msgid "The annotation database is unavailable: {}"
 msgstr "Il database delle annotazioni non è disponibile: {}"
 
@@ -2283,7 +2488,7 @@ msgstr ""
 msgid "All files"
 msgstr "Tutti i file"
 
-#: src/transfer.rs:398 src/transfer.rs:853 src/transfer.rs:1007
+#: src/transfer.rs:398 src/transfer.rs:876 src/transfer.rs:1037
 msgid "Cannot show the file dialog"
 msgstr "Impossibile mostrare la finestra di selezione dei file"
 
@@ -2300,7 +2505,7 @@ msgstr "Importazione di {}"
 msgid "Reading"
 msgstr "Lettura"
 
-#: src/transfer.rs:474
+#: src/transfer.rs:482
 msgid ""
 "NDP.view annotations, placed with this slide's offsets from the slide centre "
 "and its pixel size."
@@ -2308,33 +2513,33 @@ msgstr ""
 "Annotazioni NDP.view, posizionate con gli scostamenti di questo vetrino dal "
 "centro del vetrino e con la sua dimensione del pixel."
 
-#: src/transfer.rs:486
+#: src/transfer.rs:493
 msgid "Checking the slide"
 msgstr "Verifica del vetrino"
 
-#: src/transfer.rs:489
+#: src/transfer.rs:496
 msgid "cannot read the slide to check the import: {}"
 msgstr "impossibile leggere il vetrino per verificare l'importazione: {}"
 
-#: src/transfer.rs:494
+#: src/transfer.rs:501
 msgid "Made for this slide (checked by content)."
 msgstr "Creato per questo vetrino (verificato in base al contenuto)."
 
-#: src/transfer.rs:497
+#: src/transfer.rs:504
 msgid "Made for a different slide (its checksum does not match)."
 msgstr "Creato per un altro vetrino (il checksum non corrisponde)."
 
-#: src/transfer.rs:521
+#: src/transfer.rs:528
 msgid "Import cancelled."
 msgstr "Importazione annullata."
 
-#: src/transfer.rs:522
+#: src/transfer.rs:529
 msgid "Could not import {}"
 msgstr "Impossibile importare {}"
 
 #. Translators: "Merge a database…" is the item of the Import and export
 #. menu: quote it as it is translated there.
-#: src/transfer.rs:560
+#: src/transfer.rs:567
 msgid ""
 "This archive has no annotations for the current slide. Restore whole backups "
 "with \"Merge a database…\"."
@@ -2342,104 +2547,108 @@ msgstr ""
 "Questo archivio non contiene annotazioni per il vetrino attuale. Ripristina "
 "i backup completi con “Unisci un database…”."
 
-#: src/transfer.rs:574
+#: src/transfer.rs:581
 msgid "Import {n} annotation"
 msgid_plural "Import {n} annotations"
 msgstr[0] "importazione di {n} annotazione"
 msgstr[1] "importazione di {n} annotazioni"
 
-#: src/transfer.rs:581
+#: src/transfer.rs:588
 msgid "The slide this import was started on is not open any more."
 msgstr ""
 "Il vetrino su cui è stata avviata questa importazione non è più aperto."
 
-#: src/transfer.rs:737
+#: src/transfer.rs:744
 msgid "Imported {n} annotation from {file}."
 msgid_plural "Imported {n} annotations from {file}."
 msgstr[0] "{n} annotazione importata da {file}."
 msgstr[1] "{n} annotazioni importate da {file}."
 
-#: src/transfer.rs:783 src/transfer.rs:818
+#: src/transfer.rs:799 src/transfer.rs:841
 msgid "eov annotations"
 msgstr "Annotazioni eov"
 
-#: src/transfer.rs:811
+#: src/transfer.rs:827
 msgid "DICOM bulk annotations"
 msgstr "Annotazioni DICOM bulk"
 
-#: src/transfer.rs:824
+#: src/transfer.rs:834
+msgid "DICOM structured report"
+msgstr "Referto strutturato DICOM"
+
+#: src/transfer.rs:847
 msgid "Export a blinded copy for another reader"
 msgstr "Esporta una copia in cieco per un altro lettore"
 
-#: src/transfer.rs:825
+#: src/transfer.rs:848
 msgid "Export annotations"
 msgstr "Esporta annotazioni"
 
-#: src/transfer.rs:942
+#: src/transfer.rs:972
 msgid "Exported {n} annotation to {file}."
 msgid_plural "Exported {n} annotations to {file}."
 msgstr[0] "{n} annotazione esportata in {file}."
 msgstr[1] "{n} annotazioni esportate in {file}."
 
-#: src/transfer.rs:948
+#: src/transfer.rs:978
 msgid "Could not export to {}"
 msgstr "Impossibile esportare in {}"
 
-#: src/transfer.rs:988
+#: src/transfer.rs:1018
 msgid "Compare with another reader's annotations"
 msgstr "Confronta con le annotazioni di un altro lettore"
 
-#: src/transfer.rs:990
+#: src/transfer.rs:1020
 msgid "Annotations (eov JSON, GeoJSON, ASAP / ImageScope XML, NDPA, DICOM)"
 msgstr ""
 "Annotazioni (JSON di eov, GeoJSON, XML di ASAP / ImageScope, NDPA, DICOM)"
 
-#: src/transfer.rs:1114
+#: src/transfer.rs:1147
 msgid "Could not compare with {}"
 msgstr "Impossibile confrontare con {}"
 
-#: src/transfer.rs:1123
+#: src/transfer.rs:1156
 msgid "Exporting all annotations"
 msgstr "Esportazione di tutte le annotazioni"
 
-#: src/transfer.rs:1176
+#: src/transfer.rs:1209
 msgid "Exported the annotations of {n} slide."
 msgid_plural "Exported the annotations of {n} slides."
 msgstr[0] "Sono state esportate le annotazioni di {n} vetrino."
 msgstr[1] "Sono state esportate le annotazioni di {n} vetrini."
 
-#: src/transfer.rs:1184
+#: src/transfer.rs:1217
 msgid "Could not export all annotations"
 msgstr "Impossibile esportare tutte le annotazioni"
 
-#: src/transfer.rs:1201
+#: src/transfer.rs:1234
 msgid "Annotation database backed up."
 msgstr "Backup del database delle annotazioni eseguito."
 
-#: src/transfer.rs:1203
+#: src/transfer.rs:1236
 msgid "Could not back up the annotation database"
 msgstr "Impossibile eseguire il backup del database delle annotazioni"
 
-#: src/transfer.rs:1217
+#: src/transfer.rs:1250
 msgid "Merging annotation database"
 msgstr "Unione del database delle annotazioni"
 
 #. Translators: {layers} is "in 1 layer" or "in 3 layers", {slides}
 #. is "1 new slide" or "3 new slides" (each translated on its own).
-#: src/transfer.rs:1232
+#: src/transfer.rs:1265
 msgid "Merged {n} annotation {layers} ({slides})."
 msgid_plural "Merged {n} annotations {layers} ({slides})."
 msgstr[0] "Unione completata: {n} annotazione {layers} ({slides})."
 msgstr[1] "Unione completata: {n} annotazioni {layers} ({slides})."
 
 #. Translators: {slides} in "Merged {n} annotations {layers} ({slides})."
-#: src/transfer.rs:1237
+#: src/transfer.rs:1270
 msgid "{n} new slide"
 msgid_plural "{n} new slides"
 msgstr[0] "{n} nuovo vetrino"
 msgstr[1] "{n} nuovi vetrini"
 
-#: src/transfer.rs:1249
+#: src/transfer.rs:1282
 msgid "Could not merge the database"
 msgstr "Impossibile unire il database"
 
@@ -2532,295 +2741,300 @@ msgstr "Esporta come annotazioni DICOM…"
 
 #: ui/annotations-sidebar.slint:494
 msgctxt "AnnotationsSidebar"
+msgid "Export as DICOM structured report…"
+msgstr "Esporta come referto strutturato DICOM…"
+
+#: ui/annotations-sidebar.slint:495
+msgctxt "AnnotationsSidebar"
 msgid "Export measurements (CSV)…"
 msgstr "Esporta misurazioni (CSV)…"
 
-#: ui/annotations-sidebar.slint:495
+#: ui/annotations-sidebar.slint:496
 msgctxt "AnnotationsSidebar"
 msgid "Export a blinded copy…"
 msgstr "Esporta una copia in cieco…"
 
-#: ui/annotations-sidebar.slint:496
+#: ui/annotations-sidebar.slint:497
 msgctxt "AnnotationsSidebar"
 msgid "Compare with another reader…"
 msgstr "Confronta con un altro lettore…"
 
 #. Translators: exports the annotations of every slide in the database to one
 #. annotation archive (a JSON file), not the slide images.
-#: ui/annotations-sidebar.slint:497 ui/annotations-sidebar.slint:1986
+#: ui/annotations-sidebar.slint:498 ui/annotations-sidebar.slint:1979
 msgctxt "AnnotationsSidebar"
 msgid "Export all slides…"
 msgstr "Esporta tutti i vetrini…"
 
-#: ui/annotations-sidebar.slint:498
+#: ui/annotations-sidebar.slint:499
 msgctxt "AnnotationsSidebar"
 msgid "Back up the database…"
 msgstr "Esegui il backup del database…"
 
-#: ui/annotations-sidebar.slint:499
+#: ui/annotations-sidebar.slint:500
 msgctxt "AnnotationsSidebar"
 msgid "Merge a database…"
 msgstr "Unisci un database…"
 
-#: ui/annotations-sidebar.slint:516
+#: ui/annotations-sidebar.slint:518
 msgctxt "AnnotationsSidebar"
 msgid "Field area"
 msgstr "Area del campo"
 
-#: ui/annotations-sidebar.slint:516
+#: ui/annotations-sidebar.slint:518
 msgctxt "AnnotationsSidebar"
 msgid "Field number and objective"
 msgstr "Numero di campo e obiettivo"
 
-#: ui/annotations-sidebar.slint:600
+#: ui/annotations-sidebar.slint:602
 msgctxt "AnnotationsSidebar"
 msgid "Annotations"
 msgstr "Annotazioni"
 
-#: ui/annotations-sidebar.slint:635
+#: ui/annotations-sidebar.slint:637
 msgctxt "AnnotationsSidebar"
 msgid "Import and export"
 msgstr "Importazione ed esportazione"
 
-#: ui/annotations-sidebar.slint:668
+#: ui/annotations-sidebar.slint:670
 msgctxt "AnnotationsSidebar"
 msgid "Retry"
 msgstr "Riprova"
 
-#: ui/annotations-sidebar.slint:683
+#: ui/annotations-sidebar.slint:685
 msgctxt "AnnotationsSidebar"
 msgid "Layers"
 msgstr "Strati"
 
-#: ui/annotations-sidebar.slint:691
+#: ui/annotations-sidebar.slint:693
 msgctxt "AnnotationsSidebar"
 msgid "Classes"
 msgstr "Classi"
 
 #. Translators: the tab for counting cells.
-#: ui/annotations-sidebar.slint:700
+#: ui/annotations-sidebar.slint:702
 msgctxt "AnnotationsSidebar"
 msgid "Count"
 msgstr "Conteggio"
 
-#: ui/annotations-sidebar.slint:708
+#: ui/annotations-sidebar.slint:710
 msgctxt "AnnotationsSidebar"
 msgid "Data"
 msgstr "Dati"
 
-#: ui/annotations-sidebar.slint:747
+#: ui/annotations-sidebar.slint:749
 msgctxt "AnnotationsSidebar"
 msgid "Filter by name, class, kind or status"
 msgstr "Filtra per nome, classe, tipo o stato"
 
-#: ui/annotations-sidebar.slint:769
+#: ui/annotations-sidebar.slint:771
 msgctxt "AnnotationsSidebar"
 msgid "Filter annotations"
 msgstr "Filtra annotazioni"
 
-#: ui/annotations-sidebar.slint:786
+#: ui/annotations-sidebar.slint:788
 msgctxt "AnnotationsSidebar"
 msgid "New layer"
 msgstr "Nuovo strato"
 
-#: ui/annotations-sidebar.slint:870 ui/annotations-sidebar.slint:1079
-#: ui/annotations-sidebar.slint:1500
+#: ui/annotations-sidebar.slint:872 ui/annotations-sidebar.slint:1081
+#: ui/annotations-sidebar.slint:1502
 msgctxt "AnnotationsSidebar"
 msgid "Name"
 msgstr "Nome"
 
-#: ui/annotations-sidebar.slint:876 ui/annotations-sidebar.slint:878
+#: ui/annotations-sidebar.slint:878 ui/annotations-sidebar.slint:880
 msgctxt "AnnotationsSidebar"
 msgid "Layer name"
 msgstr "Nome dello strato"
 
-#: ui/annotations-sidebar.slint:889
+#: ui/annotations-sidebar.slint:891
 msgctxt "AnnotationsSidebar"
 msgid "Colour"
 msgstr "Colore"
 
-#: ui/annotations-sidebar.slint:898
+#: ui/annotations-sidebar.slint:900
 msgctxt "AnnotationsSidebar"
 msgid "Layer colour"
 msgstr "Colore dello strato"
 
-#: ui/annotations-sidebar.slint:906 ui/annotations-sidebar.slint:1518
+#: ui/annotations-sidebar.slint:908 ui/annotations-sidebar.slint:1520
 msgctxt "AnnotationsSidebar"
 msgid "Opacity"
 msgstr "Opacità"
 
-#: ui/annotations-sidebar.slint:912
+#: ui/annotations-sidebar.slint:914
 msgctxt "AnnotationsSidebar"
 msgid "Layer opacity"
 msgstr "Opacità dello strato"
 
-#: ui/annotations-sidebar.slint:923 ui/annotations-sidebar.slint:1162
+#: ui/annotations-sidebar.slint:925 ui/annotations-sidebar.slint:1164
 msgctxt "AnnotationsSidebar"
 msgid "Notes"
 msgstr "Note"
 
-#: ui/annotations-sidebar.slint:931
+#: ui/annotations-sidebar.slint:933
 msgctxt "AnnotationsSidebar"
 msgid "Notes about this layer"
 msgstr "Note su questo strato"
 
-#: ui/annotations-sidebar.slint:933
+#: ui/annotations-sidebar.slint:935
 msgctxt "AnnotationsSidebar"
 msgid "Layer notes"
 msgstr "Note dello strato"
 
-#: ui/annotations-sidebar.slint:941
+#: ui/annotations-sidebar.slint:943
 msgctxt "AnnotationsSidebar"
 msgid "Draw into this layer"
 msgstr "Disegna in questo strato"
 
-#: ui/annotations-sidebar.slint:942
+#: ui/annotations-sidebar.slint:944
 msgctxt "AnnotationsSidebar"
 msgid "Delete layer…"
 msgstr "Elimina strato…"
 
-#: ui/annotations-sidebar.slint:1020
+#: ui/annotations-sidebar.slint:1022
 msgctxt "AnnotationsSidebar"
 msgid "Zoom to the annotation"
 msgstr "Zoom sull'annotazione"
 
-#: ui/annotations-sidebar.slint:1028
+#: ui/annotations-sidebar.slint:1030
 msgctxt "AnnotationsSidebar"
 msgid "Copy measurements"
 msgstr "Copia misurazioni"
 
-#: ui/annotations-sidebar.slint:1036
+#: ui/annotations-sidebar.slint:1038
 msgctxt "AnnotationsSidebar"
 msgid "Delete the annotation"
 msgstr "Elimina l'annotazione"
 
-#: ui/annotations-sidebar.slint:1036
+#: ui/annotations-sidebar.slint:1038
 msgctxt "AnnotationsSidebar"
 msgid "Delete the selected annotations"
 msgstr "Elimina le annotazioni selezionate"
 
-#: ui/annotations-sidebar.slint:1065
+#: ui/annotations-sidebar.slint:1067
 msgctxt "AnnotationsSidebar"
 msgid "Repair"
 msgstr "Ripara"
 
-#: ui/annotations-sidebar.slint:1085
+#: ui/annotations-sidebar.slint:1087
 msgctxt "AnnotationsSidebar"
 msgid "Unnamed"
 msgstr "Senza nome"
 
-#: ui/annotations-sidebar.slint:1087
+#: ui/annotations-sidebar.slint:1089
 msgctxt "AnnotationsSidebar"
 msgid "Annotation name"
 msgstr "Nome dell'annotazione"
 
-#: ui/annotations-sidebar.slint:1098
+#: ui/annotations-sidebar.slint:1100
 msgctxt "AnnotationsSidebar"
 msgid "Class"
 msgstr "Classe"
 
-#: ui/annotations-sidebar.slint:1104
+#: ui/annotations-sidebar.slint:1106
 msgctxt "AnnotationsSidebar"
 msgid "Annotation class"
 msgstr "Classe dell'annotazione"
 
-#: ui/annotations-sidebar.slint:1115
+#: ui/annotations-sidebar.slint:1117
 msgctxt "AnnotationsSidebar"
 msgid "Status"
 msgstr "Stato"
 
-#: ui/annotations-sidebar.slint:1121
+#: ui/annotations-sidebar.slint:1123
 msgctxt "AnnotationsSidebar"
 msgid "Review status"
 msgstr "Stato di revisione"
 
-#: ui/annotations-sidebar.slint:1132
+#: ui/annotations-sidebar.slint:1134
 msgctxt "AnnotationsSidebar"
 msgid "Layer"
 msgstr "Strato"
 
-#: ui/annotations-sidebar.slint:1138
+#: ui/annotations-sidebar.slint:1140
 msgctxt "AnnotationsSidebar"
 msgid "Annotation layer"
 msgstr "Strato dell'annotazione"
 
-#: ui/annotations-sidebar.slint:1149
+#: ui/annotations-sidebar.slint:1151
 msgctxt "AnnotationsSidebar"
 msgid "Locked"
 msgstr "Bloccata"
 
-#: ui/annotations-sidebar.slint:1170 ui/annotations-sidebar.slint:1172
+#: ui/annotations-sidebar.slint:1172 ui/annotations-sidebar.slint:1174
 msgctxt "AnnotationsSidebar"
 msgid "Description"
 msgstr "Descrizione"
 
-#: ui/annotations-sidebar.slint:1183
+#: ui/annotations-sidebar.slint:1185
 msgctxt "AnnotationsSidebar"
 msgid "MEASUREMENTS"
 msgstr "MISURAZIONI"
 
-#: ui/annotations-sidebar.slint:1213
+#: ui/annotations-sidebar.slint:1215
 msgctxt "AnnotationsSidebar"
 msgid "PROPERTIES"
 msgstr "PROPRIETÀ"
 
-#: ui/annotations-sidebar.slint:1224
+#: ui/annotations-sidebar.slint:1226
 msgctxt "AnnotationsSidebar"
 msgid "Property name"
 msgstr "Nome della proprietà"
 
-#: ui/annotations-sidebar.slint:1233
+#: ui/annotations-sidebar.slint:1235
 msgctxt "AnnotationsSidebar"
 msgid "Value"
 msgstr "Valore"
 
-#: ui/annotations-sidebar.slint:1235
+#: ui/annotations-sidebar.slint:1237
 msgctxt "AnnotationsSidebar"
 msgid "Property value"
 msgstr "Valore della proprietà"
 
-#: ui/annotations-sidebar.slint:1243
+#: ui/annotations-sidebar.slint:1245
 msgctxt "AnnotationsSidebar"
 msgid "Remove property"
 msgstr "Rimuovi proprietà"
 
-#: ui/annotations-sidebar.slint:1255
+#: ui/annotations-sidebar.slint:1257
 msgctxt "AnnotationsSidebar"
 msgid "Add property"
 msgstr "Aggiungi proprietà"
 
-#: ui/annotations-sidebar.slint:1268
+#: ui/annotations-sidebar.slint:1270
 msgctxt "AnnotationsSidebar"
 msgid "COMMENTS"
 msgstr "COMMENTI"
 
-#: ui/annotations-sidebar.slint:1268
+#: ui/annotations-sidebar.slint:1270
 msgctxt "AnnotationsSidebar"
 msgid "COMMENTS ({})"
 msgstr "COMMENTI ({})"
 
-#: ui/annotations-sidebar.slint:1294
+#: ui/annotations-sidebar.slint:1296
 msgctxt "AnnotationsSidebar"
 msgid "Delete comment"
 msgstr "Elimina commento"
 
-#: ui/annotations-sidebar.slint:1314
+#: ui/annotations-sidebar.slint:1316
 msgctxt "AnnotationsSidebar"
 msgid "Add a comment"
 msgstr "Aggiungi un commento"
 
-#: ui/annotations-sidebar.slint:1316
+#: ui/annotations-sidebar.slint:1318
 msgctxt "AnnotationsSidebar"
 msgid "New comment"
 msgstr "Nuovo commento"
 
 #. Translators: a button that adds the comment typed above.
-#: ui/annotations-sidebar.slint:1324
+#: ui/annotations-sidebar.slint:1326
 msgctxt "AnnotationsSidebar"
 msgid "Comment"
 msgstr "Commenta"
 
-#: ui/annotations-sidebar.slint:1358
+#: ui/annotations-sidebar.slint:1360
 msgctxt "AnnotationsSidebar"
 msgid ""
 "Select an annotation on the slide or in the list to see its details. Double-"
@@ -2830,7 +3044,7 @@ msgstr ""
 "Fai doppio clic su una riga per eseguire lo zoom su di essa; Ctrl+clic ne "
 "seleziona più di una."
 
-#: ui/annotations-sidebar.slint:1379
+#: ui/annotations-sidebar.slint:1381
 msgctxt "AnnotationsSidebar"
 msgid ""
 "New annotations get the active class (●), and the Count tool counts it; "
@@ -2841,57 +3055,57 @@ msgstr ""
 "contata dallo strumento Conteggio; Shift+clic conta la seconda classe (◐). "
 "Premendo il tasto di scelta rapida di una classe, questa diventa attiva."
 
-#: ui/annotations-sidebar.slint:1418
+#: ui/annotations-sidebar.slint:1420
 msgctxt "AnnotationsSidebar"
 msgid "Colour of {}"
 msgstr "Colore di {}"
 
-#: ui/annotations-sidebar.slint:1457
+#: ui/annotations-sidebar.slint:1459
 msgctxt "AnnotationsSidebar"
 msgid "Hide {}"
 msgstr "Nascondi {}"
 
-#: ui/annotations-sidebar.slint:1457
+#: ui/annotations-sidebar.slint:1459
 msgctxt "AnnotationsSidebar"
 msgid "Show {}"
 msgstr "Mostra {}"
 
-#: ui/annotations-sidebar.slint:1466
+#: ui/annotations-sidebar.slint:1468
 msgctxt "AnnotationsSidebar"
 msgid "Class settings"
 msgstr "Impostazioni della classe"
 
-#: ui/annotations-sidebar.slint:1506 ui/annotations-sidebar.slint:1507
+#: ui/annotations-sidebar.slint:1508 ui/annotations-sidebar.slint:1509
 msgctxt "AnnotationsSidebar"
 msgid "Class name"
 msgstr "Nome della classe"
 
-#: ui/annotations-sidebar.slint:1523
+#: ui/annotations-sidebar.slint:1525
 msgctxt "AnnotationsSidebar"
 msgid "Class opacity"
 msgstr "Opacità della classe"
 
-#: ui/annotations-sidebar.slint:1534
+#: ui/annotations-sidebar.slint:1536
 msgctxt "AnnotationsSidebar"
 msgid "Count with Shift+click"
 msgstr "Conta con Shift+clic"
 
-#: ui/annotations-sidebar.slint:1534
+#: ui/annotations-sidebar.slint:1536
 msgctxt "AnnotationsSidebar"
 msgid "Stop counting with Shift+click"
 msgstr "Non contare più con Shift+clic"
 
-#: ui/annotations-sidebar.slint:1539
+#: ui/annotations-sidebar.slint:1541
 msgctxt "AnnotationsSidebar"
 msgid "Delete…"
 msgstr "Elimina…"
 
-#: ui/annotations-sidebar.slint:1558
+#: ui/annotations-sidebar.slint:1560
 msgctxt "AnnotationsSidebar"
 msgid "New class"
 msgstr "Nuova classe"
 
-#: ui/annotations-sidebar.slint:1596
+#: ui/annotations-sidebar.slint:1598
 msgctxt "AnnotationsSidebar"
 msgid ""
 "Pick the Count tool (C) and click cells; Shift+click and Alt+click count the "
@@ -2901,53 +3115,53 @@ msgstr ""
 "Alt+clic contano la seconda e la terza classe. Seleziona regioni o campi HPF "
 "per contare al loro interno."
 
-#: ui/annotations-sidebar.slint:1601
+#: ui/annotations-sidebar.slint:1603
 msgctxt "AnnotationsSidebar"
 msgid "Count tool (C)"
 msgstr "Strumento Conteggio (C)"
 
-#: ui/annotations-sidebar.slint:1602
+#: ui/annotations-sidebar.slint:1604
 msgctxt "AnnotationsSidebar"
 msgid "HPF field (H)"
 msgstr "Campo HPF (H)"
 
 #. Translators: the class a click with the Count tool counts.
-#: ui/annotations-sidebar.slint:1614
+#: ui/annotations-sidebar.slint:1616
 msgctxt "AnnotationsSidebar"
 msgid "Click"
 msgstr "Clic"
 
-#: ui/annotations-sidebar.slint:1620
+#: ui/annotations-sidebar.slint:1622
 msgctxt "AnnotationsSidebar"
 msgid "Class counted by a click"
 msgstr "Classe contata con un clic"
 
-#: ui/annotations-sidebar.slint:1631
+#: ui/annotations-sidebar.slint:1633
 msgctxt "AnnotationsSidebar"
 msgid "Shift+click"
 msgstr "Shift+clic"
 
-#: ui/annotations-sidebar.slint:1636
+#: ui/annotations-sidebar.slint:1638
 msgctxt "AnnotationsSidebar"
 msgid "(same as click)"
 msgstr "(come il clic)"
 
-#: ui/annotations-sidebar.slint:1637
+#: ui/annotations-sidebar.slint:1639
 msgctxt "AnnotationsSidebar"
 msgid "Class counted by Shift+click"
 msgstr "Classe contata con Shift+clic"
 
-#: ui/annotations-sidebar.slint:1648
+#: ui/annotations-sidebar.slint:1650
 msgctxt "AnnotationsSidebar"
 msgid "Alt+click"
 msgstr "Alt+clic"
 
-#: ui/annotations-sidebar.slint:1653
+#: ui/annotations-sidebar.slint:1655
 msgctxt "AnnotationsSidebar"
 msgid "(none)"
 msgstr "(nessuna)"
 
-#: ui/annotations-sidebar.slint:1654
+#: ui/annotations-sidebar.slint:1656
 msgctxt "AnnotationsSidebar"
 msgid ""
 "Class counted by Alt+click: PD-L1-positive immune cells for the combined "
@@ -2956,7 +3170,7 @@ msgstr ""
 "Classe contata con Alt+clic: cellule immunitarie PD-L1-positive per il "
 "Combined Positive Score (CPS)"
 
-#: ui/annotations-sidebar.slint:1662
+#: ui/annotations-sidebar.slint:1664
 msgctxt "AnnotationsSidebar"
 msgid ""
 "Combined positive score: the click and Alt+click classes (PD-L1-positive "
@@ -2967,108 +3181,109 @@ msgstr ""
 "PD-L1-positive e cellule immunitarie PD-L1-positive) ogni 100 cellule "
 "tumorali (le classi del clic e di Shift+clic)."
 
-#: ui/annotations-sidebar.slint:1677
+#: ui/annotations-sidebar.slint:1679
 msgctxt "AnnotationsSidebar"
 msgid "Nothing counted here yet."
 msgstr "Qui non è ancora stato contato nulla."
 
-#: ui/annotations-sidebar.slint:1748
+#: ui/annotations-sidebar.slint:1750
 msgctxt "AnnotationsSidebar"
 msgid "Count points in hidden layers"
 msgstr "Conta i punti negli strati nascosti"
 
-#: ui/annotations-sidebar.slint:1759
+#: ui/annotations-sidebar.slint:1761
 msgctxt "AnnotationsSidebar"
 msgid "Clear counts…"
 msgstr "Azzera i conteggi…"
 
-#: ui/annotations-sidebar.slint:1771
+#: ui/annotations-sidebar.slint:1773
 msgctxt "AnnotationsSidebar"
 msgid "HIGH-POWER FIELDS"
 msgstr "CAMPI AD ALTO INGRANDIMENTO"
 
-#: ui/annotations-sidebar.slint:1785
+#: ui/annotations-sidebar.slint:1787
 msgctxt "AnnotationsSidebar"
 msgid "How the field size is given"
 msgstr "Come viene indicata la dimensione del campo"
 
 #. Translators: FN is the eyepiece's field number, the diameter of the field
 #. of view.
-#: ui/annotations-sidebar.slint:1796
+#: ui/annotations-sidebar.slint:1798
 msgctxt "AnnotationsSidebar"
 msgid "FN (mm)"
 msgstr "FN (mm)"
 
-#: ui/annotations-sidebar.slint:1803
+#: ui/annotations-sidebar.slint:1805
 msgctxt "AnnotationsSidebar"
 msgid "Field number in mm"
 msgstr "Numero di campo in mm"
 
 #. Translators: the magnification of the objective, as in 40×.
-#: ui/annotations-sidebar.slint:1811
+#: ui/annotations-sidebar.slint:1813
 msgctxt "AnnotationsSidebar"
 msgid "Objective ×"
 msgstr "Obiettivo ×"
 
-#: ui/annotations-sidebar.slint:1821
+#: ui/annotations-sidebar.slint:1823
 msgctxt "AnnotationsSidebar"
 msgid "Objective magnification"
 msgstr "Ingrandimento dell'obiettivo"
 
-#: ui/annotations-sidebar.slint:1828 ui/annotations-sidebar.slint:1853
+#: ui/annotations-sidebar.slint:1830 ui/annotations-sidebar.slint:1855
 msgctxt "AnnotationsSidebar"
 msgid "Apply"
 msgstr "Applica"
 
-#: ui/annotations-sidebar.slint:1839
+#: ui/annotations-sidebar.slint:1841
 msgctxt "AnnotationsSidebar"
 msgid "Area (mm²)"
 msgstr "Area (mm²)"
 
-#: ui/annotations-sidebar.slint:1846
+#: ui/annotations-sidebar.slint:1848
 msgctxt "AnnotationsSidebar"
 msgid "Field area in square millimetres"
 msgstr "Area del campo in millimetri quadrati"
 
-#: ui/annotations-sidebar.slint:1873
+#: ui/annotations-sidebar.slint:1875
 msgctxt "AnnotationsSidebar"
 msgid "{n} field placed on this slide."
 msgid_plural "{n} fields placed on this slide."
 msgstr[0] "{n} campo posizionato su questo vetrino."
 msgstr[1] "{n} campi posizionati su questo vetrino."
 
-#: ui/annotations-sidebar.slint:1885
+#: ui/annotations-sidebar.slint:1887
 msgctxt "AnnotationsSidebar"
 msgid "Select all fields"
 msgstr "Seleziona tutti i campi"
 
-#: ui/annotations-sidebar.slint:1924
+#: ui/annotations-sidebar.slint:1926
 msgctxt "AnnotationsSidebar"
 msgid "IMPORT AND EXPORT"
 msgstr "IMPORTAZIONE ED ESPORTAZIONE"
 
-#: ui/annotations-sidebar.slint:1928
+#: ui/annotations-sidebar.slint:1930
 msgctxt "AnnotationsSidebar"
 msgid ""
 "Imports: GeoJSON (QuPath and others), eov JSON, ASAP XML, Aperio ImageScope "
-"XML, Hamamatsu NDPA and DICOM bulk annotations. Coordinates are level-0 "
-"pixels with y pointing down."
+"XML, Hamamatsu NDPA, DICOM bulk annotations and DICOM structured reports. "
+"Coordinates are level-0 pixels with y pointing down."
 msgstr ""
 "Formati importabili: GeoJSON (QuPath e altri), JSON di eov, XML di ASAP, XML "
-"di Aperio ImageScope, Hamamatsu NDPA e annotazioni DICOM bulk. Le coordinate "
-"sono pixel di livello 0 con l'asse y rivolto verso il basso."
+"di Aperio ImageScope, Hamamatsu NDPA, annotazioni DICOM bulk e referti "
+"strutturati DICOM. Le coordinate sono pixel di livello 0 con l'asse y "
+"rivolto verso il basso."
 
-#: ui/annotations-sidebar.slint:1935
+#: ui/annotations-sidebar.slint:1937
 msgctxt "AnnotationsSidebar"
 msgid "Import…"
 msgstr "Importa…"
 
-#: ui/annotations-sidebar.slint:1991
+#: ui/annotations-sidebar.slint:1984
 msgctxt "AnnotationsSidebar"
 msgid "Back up…"
 msgstr "Esegui backup…"
 
-#: ui/annotations-sidebar.slint:1992
+#: ui/annotations-sidebar.slint:1985
 msgctxt "AnnotationsSidebar"
 msgid "Merge…"
 msgstr "Unisci…"
@@ -3077,12 +3292,12 @@ msgstr "Unisci…"
 #. annotates a blinded copy independently so two readers can be compared (as
 #. in a reader study); use the word for an observer or annotator, not the
 #. clinical term for a second diagnostic opinion.
-#: ui/annotations-sidebar.slint:2009
+#: ui/annotations-sidebar.slint:2002
 msgctxt "AnnotationsSidebar"
 msgid "SECOND READER"
 msgstr "SECONDO LETTORE"
 
-#: ui/annotations-sidebar.slint:2013
+#: ui/annotations-sidebar.slint:2006
 msgctxt "AnnotationsSidebar"
 msgid ""
 "A blinded copy holds the visible layers' shapes, classes and names, without "
@@ -3095,45 +3310,45 @@ msgstr ""
 "legge l'esportazione di un altro lettore e la confronta con gli strati "
 "visibili: conteggi per classe, punti abbinati e regioni sovrapposte."
 
-#: ui/annotations-sidebar.slint:2018
+#: ui/annotations-sidebar.slint:2011
 msgctxt "AnnotationsSidebar"
 msgid "Blinded copy…"
 msgstr "Copia in cieco…"
 
-#: ui/annotations-sidebar.slint:2019
+#: ui/annotations-sidebar.slint:2012
 msgctxt "AnnotationsSidebar"
 msgid "Compare…"
 msgstr "Confronta…"
 
 #. Translators: a button: compare with the same file again.
-#: ui/annotations-sidebar.slint:2022
+#: ui/annotations-sidebar.slint:2015
 msgctxt "AnnotationsSidebar"
 msgid "Again"
 msgstr "Ripeti"
 
 #. Translators: a button: remove the comparison.
-#: ui/annotations-sidebar.slint:2029
+#: ui/annotations-sidebar.slint:2022
 msgctxt "AnnotationsSidebar"
 msgid "Clear"
 msgstr "Rimuovi"
 
-#: ui/annotations-sidebar.slint:2066
+#: ui/annotations-sidebar.slint:2059
 msgctxt "AnnotationsSidebar"
 msgid "Neither reader has points or regions in the compared layers."
 msgstr "Nessuno dei due lettori ha punti o regioni negli strati confrontati."
 
-#: ui/annotations-sidebar.slint:2126
+#: ui/annotations-sidebar.slint:2119
 msgctxt "AnnotationsSidebar"
 msgid "DATABASE"
 msgstr "DATABASE"
 
-#: ui/annotations-sidebar.slint:2150
+#: ui/annotations-sidebar.slint:2143
 msgctxt "AnnotationsSidebar"
 msgid "Database file"
 msgstr "File del database"
 
 #. Translators: {} is the path of the old database file.
-#: ui/annotations-sidebar.slint:2167
+#: ui/annotations-sidebar.slint:2160
 msgctxt "AnnotationsSidebar"
 msgid ""
 "Annotations made with eov before 1.0 are in {}. Bring them into this "
@@ -3142,112 +3357,112 @@ msgstr ""
 "Le annotazioni create con eov prima della 1.0 si trovano in {}. Importale in "
 "questo database (il vecchio file non viene modificato):"
 
-#: ui/annotations-sidebar.slint:2179
+#: ui/annotations-sidebar.slint:2172
 msgctxt "AnnotationsSidebar"
 msgid "Bring them in"
 msgstr "Importale"
 
-#: ui/annotations-sidebar.slint:2195
+#: ui/annotations-sidebar.slint:2188
 msgctxt "AnnotationsSidebar"
 msgid "OTHER SLIDES"
 msgstr "ALTRI VETRINI"
 
 #. Translators: a button that lists the other slides in the database.
-#: ui/annotations-sidebar.slint:2202
+#: ui/annotations-sidebar.slint:2195
 msgctxt "AnnotationsSidebar"
 msgid "List"
 msgstr "Elenca"
 
 #. Translators: a button: attach the annotations of this slide to the open
 #. slide.
-#: ui/annotations-sidebar.slint:2236
+#: ui/annotations-sidebar.slint:2229
 msgctxt "AnnotationsSidebar"
 msgid "Attach"
 msgstr "Associa"
 
-#: ui/annotations-sidebar.slint:2258
+#: ui/annotations-sidebar.slint:2251
 msgctxt "AnnotationsSidebar"
 msgid "AUTHOR AND EXPORTS"
 msgstr "AUTORE ED ESPORTAZIONI"
 
-#: ui/annotations-sidebar.slint:2265 ui/annotations-sidebar.slint:2273
+#: ui/annotations-sidebar.slint:2258 ui/annotations-sidebar.slint:2266
 msgctxt "AnnotationsSidebar"
 msgid "Author"
 msgstr "Autore"
 
-#: ui/annotations-sidebar.slint:2272
+#: ui/annotations-sidebar.slint:2265
 msgctxt "AnnotationsSidebar"
 msgid "Your name or initials"
 msgstr "Il tuo nome o le tue iniziali"
 
-#: ui/annotations-sidebar.slint:2284 ui/annotations-sidebar.slint:2291
+#: ui/annotations-sidebar.slint:2277 ui/annotations-sidebar.slint:2284
 msgctxt "AnnotationsSidebar"
 msgid "Organization"
 msgstr "Organizzazione"
 
-#: ui/annotations-sidebar.slint:2302 ui/annotations-sidebar.slint:2309
+#: ui/annotations-sidebar.slint:2295 ui/annotations-sidebar.slint:2302
 msgctxt "AnnotationsSidebar"
 msgid "Project"
 msgstr "Progetto"
 
-#: ui/annotations-sidebar.slint:2320 ui/annotations-sidebar.slint:2328
+#: ui/annotations-sidebar.slint:2313 ui/annotations-sidebar.slint:2321
 msgctxt "AnnotationsSidebar"
 msgid "License"
 msgstr "Licenza"
 
-#: ui/annotations-sidebar.slint:2327
+#: ui/annotations-sidebar.slint:2320
 msgctxt "AnnotationsSidebar"
 msgid "e.g. CC-BY-4.0"
 msgstr "ad es. CC-BY-4.0"
 
-#: ui/annotations-sidebar.slint:2336
+#: ui/annotations-sidebar.slint:2329
 msgctxt "AnnotationsSidebar"
 msgid "Include the slide's file name in exports"
 msgstr "Includi il nome del file del vetrino nelle esportazioni"
 
-#: ui/annotations-sidebar.slint:2346
+#: ui/annotations-sidebar.slint:2339
 msgctxt "AnnotationsSidebar"
 msgid "DISPLAY"
 msgstr "VISUALIZZAZIONE"
 
-#: ui/annotations-sidebar.slint:2350
+#: ui/annotations-sidebar.slint:2343
 msgctxt "AnnotationsSidebar"
 msgid "Show names on the slide"
 msgstr "Mostra i nomi sul vetrino"
 
-#: ui/annotations-sidebar.slint:2361 ui/annotations-sidebar.slint:2369
+#: ui/annotations-sidebar.slint:2354 ui/annotations-sidebar.slint:2362
 msgctxt "AnnotationsSidebar"
 msgid "Point size"
 msgstr "Dimensione dei punti"
 
-#: ui/annotations-sidebar.slint:2380 ui/annotations-sidebar.slint:2386
+#: ui/annotations-sidebar.slint:2373 ui/annotations-sidebar.slint:2379
 msgctxt "AnnotationsSidebar"
 msgid "Fill opacity"
 msgstr "Opacità del riempimento"
 
 #. Translators: S is the brush tool's key.
-#: ui/annotations-sidebar.slint:2397
+#: ui/annotations-sidebar.slint:2390
 msgctxt "AnnotationsSidebar"
 msgid "BRUSH (S)"
 msgstr "PENNELLO (S)"
 
 #. Translators: the size of the brush.
-#: ui/annotations-sidebar.slint:2405
+#: ui/annotations-sidebar.slint:2398
 msgctxt "AnnotationsSidebar"
 msgid "Size"
 msgstr "Dimensione"
 
-#: ui/annotations-sidebar.slint:2413
+#: ui/annotations-sidebar.slint:2406
 msgctxt "AnnotationsSidebar"
 msgid "Brush size"
 msgstr "Dimensione del pennello"
 
-#: ui/annotations-sidebar.slint:2429
+#: ui/annotations-sidebar.slint:2422
 msgctxt "AnnotationsSidebar"
 msgid "Erase from the selected region"
 msgstr "Cancella dalla regione selezionata"
 
-#: ui/annotations-sidebar.slint:2437
+#: ui/annotations-sidebar.slint:2430
 msgctxt "AnnotationsSidebar"
 msgid ""
 "Paint over a selected region to extend it, elsewhere to make a new one. Hold "
@@ -3256,7 +3471,7 @@ msgstr ""
 "Dipingi sopra una regione selezionata per estenderla, altrove per crearne "
 "una nuova. Tieni premuto Alt per cancellare; [ e ] cambiano la dimensione."
 
-#: ui/annotations-sidebar.slint:2557
+#: ui/annotations-sidebar.slint:2550
 msgctxt "AnnotationsSidebar"
 msgid "Colours"
 msgstr "Colori"

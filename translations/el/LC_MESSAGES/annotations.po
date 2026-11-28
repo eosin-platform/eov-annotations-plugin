@@ -21,13 +21,15 @@ msgstr "Επισημάνσεις"
 msgctxt "plugin.toml"
 msgid ""
 "Point, region, line and text annotations with reusable classes, cell "
-"counting, HPF fields and measurements; GeoJSON (QuPath) import and export, "
-"ASAP and Aperio ImageScope XML import."
+"counting, HPF fields and measurements; imports and exports GeoJSON (QuPath), "
+"ASAP and Aperio ImageScope XML and DICOM annotations (bulk annotations and "
+"structured reports), and imports Hamamatsu NDPA."
 msgstr ""
 "Επισημάνσεις σημείων, περιοχών, γραμμών και κειμένου με "
 "επαναχρησιμοποιήσιμες κατηγορίες, καταμέτρηση κυττάρων, πεδία HPF και "
-"μετρήσεις· εισαγωγή και εξαγωγή GeoJSON (QuPath), εισαγωγή XML από ASAP και "
-"Aperio ImageScope."
+"μετρήσεις· εισαγωγή και εξαγωγή GeoJSON (QuPath), XML από ASAP και Aperio "
+"ImageScope και επισημάνσεων DICOM (μαζικές επισημάνσεις και δομημένες "
+"αναφορές), εισαγωγή Hamamatsu NDPA."
 
 #: src/actions.rs:23
 msgid "The annotations of this slide are still loading; try again in a moment."
@@ -35,7 +37,7 @@ msgstr ""
 "Οι επισημάνσεις αυτού του πλακιδίου φορτώνονται ακόμη· δοκιμάστε ξανά σε "
 "λίγο."
 
-#: src/actions.rs:27 src/sidebar.rs:1390 src/sidebar.rs:1474
+#: src/actions.rs:27 src/sidebar.rs:1393 src/sidebar.rs:1477
 msgid "That layer no longer exists."
 msgstr "Αυτή η στρώση δεν υπάρχει πλέον."
 
@@ -43,11 +45,11 @@ msgstr "Αυτή η στρώση δεν υπάρχει πλέον."
 msgid "That annotation no longer exists."
 msgstr "Αυτή η επισήμανση δεν υπάρχει πλέον."
 
-#: src/actions.rs:35 src/sidebar.rs:1605
+#: src/actions.rs:35 src/sidebar.rs:1608
 msgid "That class no longer exists."
 msgstr "Αυτή η κατηγορία δεν υπάρχει πλέον."
 
-#: src/actions.rs:39 src/transfer.rs:648 src/transfer.rs:658
+#: src/actions.rs:39 src/transfer.rs:655 src/transfer.rs:665
 msgid "Layer \"{}\" is locked."
 msgstr "Η στρώση «{}» είναι κλειδωμένη."
 
@@ -85,7 +87,7 @@ msgstr ""
 msgid "Count cell"
 msgstr "Καταμέτρηση κυττάρου"
 
-#: src/actions.rs:218 src/lib.rs:613
+#: src/actions.rs:218 src/lib.rs:614
 msgid "Add point"
 msgstr "Προσθήκη σημείου"
 
@@ -312,7 +314,7 @@ msgstr "Ορισμός συντόμευσης κατηγορίας"
 msgid "Change class colour"
 msgstr "Αλλαγή χρώματος κατηγορίας"
 
-#: src/actions.rs:1190 src/sidebar.rs:1358
+#: src/actions.rs:1190 src/sidebar.rs:1361
 msgid "\"{}\" is not a colour."
 msgstr "Το «{}» δεν είναι χρώμα."
 
@@ -324,7 +326,7 @@ msgstr "Διαγραφή κατηγορίας"
 msgid "Delete class \"{}\""
 msgstr "Διαγραφή κατηγορίας «{}»"
 
-#: src/actions.rs:1243 src/lib.rs:96 src/overlay.rs:164 src/sidebar.rs:151
+#: src/actions.rs:1243 src/lib.rs:97 src/overlay.rs:164 src/sidebar.rs:151
 #: src/sidebar.rs:384
 msgid "Unclassified"
 msgstr "Χωρίς κατηγορία"
@@ -654,7 +656,7 @@ msgstr[1] ""
 #. Translators: a number of annotations on its own, in two texts: {annotations} in
 #. "Upgraded the annotation database from the pre-1.0 format: {slides}, {annotations}, …"
 #. and {ours} in "This slide's visible layers ({ours}) against the {n} annotations in {name}, …".
-#: src/db/mod.rs:153 src/state.rs:516
+#: src/db/mod.rs:153 src/state.rs:518
 msgid "{n} annotation"
 msgid_plural "{n} annotations"
 msgstr[0] "{n} επισήμανση"
@@ -681,23 +683,23 @@ msgid "{file} is {size} MB; imports are limited to {limit} MB"
 msgstr ""
 "το {file} έχει μέγεθος {size} MB· οι εισαγωγές περιορίζονται στα {limit} MB"
 
-#: src/formats/dicom/mod.rs:605
+#: src/formats/dicom/mod.rs:640
 msgid "There are too many coordinates for one DICOM annotation group."
 msgstr "Υπάρχουν πάρα πολλές συντεταγμένες για μία ομάδα επισημάνσεων DICOM."
 
-#: src/formats/dicom/mod.rs:674
+#: src/formats/dicom/mod.rs:709
 msgid "There are too many annotation groups."
 msgstr "Υπάρχουν πάρα πολλές ομάδες επισημάνσεων."
 
-#: src/formats/dicom/mod.rs:695
+#: src/formats/dicom/mod.rs:730
 msgid "There are too many annotations in one group."
 msgstr "Υπάρχουν πάρα πολλές επισημάνσεις σε μία ομάδα."
 
-#: src/formats/dicom/mod.rs:736
+#: src/formats/dicom/mod.rs:771 src/formats/dicom/sr/mod.rs:536
 msgid "The slide has no annotations to export."
 msgstr "Το πλακίδιο δεν έχει επισημάνσεις για εξαγωγή."
 
-#: src/formats/dicom/mod.rs:872
+#: src/formats/dicom/mod.rs:907 src/formats/dicom/sr/mod.rs:896
 msgid ""
 "It refers to this slide's DICOM image (series {}) and joins its study; the "
 "patient and study attributes are the slide's."
@@ -706,7 +708,7 @@ msgstr ""
 "στη μελέτη της· τα χαρακτηριστικά ασθενούς και μελέτης είναι αυτά του "
 "πλακιδίου."
 
-#: src/formats/dicom/mod.rs:876
+#: src/formats/dicom/mod.rs:911
 msgid ""
 "This slide is not a DICOM image, so the file refers to no image: it is a "
 "study of its own with empty patient attributes, and DICOM viewers cannot "
@@ -720,35 +722,35 @@ msgstr ""
 #. Translators: an item of the list in "DICOM bulk annotations cannot
 #. hold {}: …"; {regions} is "in 1 region" or "in 2 regions"; "drawn
 #. without it/them": other viewers draw these regions without their holes.
-#: src/formats/dicom/mod.rs:886
+#: src/formats/dicom/mod.rs:921 src/formats/dicom/sr/mod.rs:905
 msgid "{n} hole {regions} (drawn without it)"
 msgid_plural "{n} holes {regions} (drawn without them)"
 msgstr[0] "{n} οπή {regions} (η σχεδίαση γίνεται χωρίς αυτήν)"
 msgstr[1] "{n} οπές {regions} (η σχεδίαση γίνεται χωρίς αυτές)"
 
 #. Translators: in "{n} holes {regions} (drawn without them)".
-#: src/formats/dicom/mod.rs:890
+#: src/formats/dicom/mod.rs:925 src/formats/dicom/sr/mod.rs:909
 msgid "in {n} region"
 msgid_plural "in {n} regions"
 msgstr[0] "σε {n} περιοχή"
 msgstr[1] "σε {n} περιοχές"
 
 #. Translators: an item of the list in "DICOM bulk annotations cannot hold {}: …".
-#: src/formats/dicom/mod.rs:897
+#: src/formats/dicom/mod.rs:932
 msgid "the text of {n} text label (written as points)"
 msgid_plural "the text of {n} text labels (written as points)"
 msgstr[0] "το κείμενο {n} ετικέτας κειμένου (γράφεται ως σημείο)"
 msgstr[1] "το κείμενο {n} ετικετών κειμένου (γράφονται ως σημεία)"
 
 #. Translators: an item of the list in "DICOM bulk annotations cannot hold {}: …".
-#: src/formats/dicom/mod.rs:904
+#: src/formats/dicom/mod.rs:939
 msgid "the heads of {n} arrow (written as lines)"
 msgid_plural "the heads of {n} arrows (written as lines)"
 msgstr[0] "την αιχμή {n} βέλους (γράφεται ως γραμμή)"
 msgstr[1] "τις αιχμές {n} βελών (γράφονται ως γραμμές)"
 
 #. Translators: an item of the list in "DICOM bulk annotations cannot hold {}: …".
-#: src/formats/dicom/mod.rs:911
+#: src/formats/dicom/mod.rs:946
 msgid "the names, descriptions and statuses of {n} annotation"
 msgid_plural "the names, descriptions and statuses of {n} annotations"
 msgstr[0] "το όνομα, την περιγραφή και την κατάσταση {n} επισήμανσης"
@@ -756,7 +758,7 @@ msgstr[1] "τα ονόματα, τις περιγραφές και τις κατ
 
 #. Translators: {} lists what is lost, such as "the heads of 2 arrows (written
 #. as lines) and the text of 1 text label (written as points)".
-#: src/formats/dicom/mod.rs:919
+#: src/formats/dicom/mod.rs:954
 msgid ""
 "DICOM bulk annotations cannot hold {}: other viewers do not see them, but "
 "eov reads them back from its private attributes."
@@ -765,7 +767,7 @@ msgstr ""
 "{}: άλλα προγράμματα προβολής δεν τα βλέπουν, αλλά το eov τα ανακτά από τα "
 "ιδιωτικά του χαρακτηριστικά."
 
-#: src/formats/dicom/mod.rs:924
+#: src/formats/dicom/mod.rs:959
 msgid ""
 "Each layer, class and kind of shape is a group labelled with its class (or "
 "its layer). Authors, comments, properties and times are not exported (eov "
@@ -775,7 +777,7 @@ msgstr ""
 "με ετικέτα την κατηγορία του (ή τη στρώση του). Συντάκτες, σχόλια, ιδιότητες "
 "και χρόνοι δεν εξάγονται (η μορφή eov JSON τα διατηρεί όλα)."
 
-#: src/formats/dicom/mod.rs:928
+#: src/formats/dicom/mod.rs:963 src/formats/dicom/sr/mod.rs:948
 msgid ""
 "{n} annotation with too few points or unusable coordinates was left out."
 msgid_plural ""
@@ -788,16 +790,20 @@ msgstr[1] ""
 "παραλείφθηκαν."
 
 #. Translators: the end of a list, "a, b and c": {first} is "a, b".
-#: src/formats/dicom/mod.rs:943
+#: src/formats/dicom/mod.rs:978
 msgid "{first} and {last}"
 msgstr "{first} και {last}"
 
 #. Translators: between the items of a list ("a, b and c").
-#: src/formats/dicom/mod.rs:946
+#: src/formats/dicom/mod.rs:981
 msgid ", "
 msgstr ", "
 
-#: src/formats/dicom/mod.rs:978
+#: src/formats/dicom/mod.rs:1021
+msgid "Made for this slide (its DICOM frame of reference)."
+msgstr "Δημιουργήθηκε για αυτό το πλακίδιο (το σύστημα αναφοράς DICOM του)."
+
+#: src/formats/dicom/mod.rs:1029
 msgid ""
 "Made for a DICOM slide; this one is not a DICOM image, so whether the "
 "annotations belong to it cannot be checked. Coordinates are taken as level-0 "
@@ -807,15 +813,15 @@ msgstr ""
 "οπότε δεν μπορεί να ελεγχθεί αν οι επισημάνσεις ανήκουν σε αυτό. Οι "
 "συντεταγμένες λαμβάνονται ως pixel επιπέδου 0 αυτού του πλακιδίου."
 
-#: src/formats/dicom/mod.rs:987
+#: src/formats/dicom/mod.rs:1038
 msgid "Made for this slide (its DICOM image)."
 msgstr "Δημιουργήθηκε για αυτό το πλακίδιο (την εικόνα DICOM του)."
 
-#: src/formats/dicom/mod.rs:994
+#: src/formats/dicom/mod.rs:1045
 msgid "Made for this slide (its DICOM series)."
 msgstr "Δημιουργήθηκε για αυτό το πλακίδιο (τη σειρά DICOM του)."
 
-#: src/formats/dicom/mod.rs:998
+#: src/formats/dicom/mod.rs:1049
 msgid ""
 "Made for another image of this slide's DICOM series (another resolution "
 "level?), whose pixels may not be level-0 pixels."
@@ -824,55 +830,48 @@ msgstr ""
 "επίπεδο ανάλυσης;), της οποίας τα pixel ενδέχεται να μην είναι pixel "
 "επιπέδου 0."
 
-#: src/formats/dicom/mod.rs:1005
+#: src/formats/dicom/mod.rs:1056
 msgid "Made for a different DICOM slide (it refers to other images)."
 msgstr ""
 "Δημιουργήθηκε για διαφορετικό πλακίδιο DICOM (παραπέμπει σε άλλες εικόνες)."
 
-#: src/formats/dicom/mod.rs:1014
+#: src/formats/dicom/mod.rs:1066
 msgid ""
 "This DICOM file is a slide image (VL Whole Slide Microscopy), not "
 "annotations: open it as a slide. Annotations are read from Microscopy Bulk "
-"Simple Annotations objects (modality ANN)."
+"Simple Annotations (modality ANN) and structured reports (modality SR)."
 msgstr ""
 "Αυτό το αρχείο DICOM είναι εικόνα πλακιδίου (VL Whole Slide Microscopy), όχι "
 "επισημάνσεις: ανοίξτε το ως πλακίδιο. Οι επισημάνσεις διαβάζονται από "
-"αντικείμενα Microscopy Bulk Simple Annotations (modality ANN)."
+"Microscopy Bulk Simple Annotations (modality ANN) και δομημένες αναφορές "
+"(modality SR)."
 
-#: src/formats/dicom/mod.rs:1018
-msgid ""
-"This DICOM file is a structured report (SR). eov reads DICOM annotations "
-"from Microscopy Bulk Simple Annotations objects (modality ANN), not from "
-"structured reports."
-msgstr ""
-"Αυτό το αρχείο DICOM είναι δομημένη αναφορά (SR). Το eov διαβάζει "
-"επισημάνσεις DICOM από αντικείμενα Microscopy Bulk Simple Annotations "
-"(modality ANN), όχι από δομημένες αναφορές."
-
-#: src/formats/dicom/mod.rs:1021
+#: src/formats/dicom/mod.rs:1069
 msgid "This DICOM file does not say what it holds (it has no SOP Class UID)."
 msgstr "Αυτό το αρχείο DICOM δεν δηλώνει τι περιέχει (δεν έχει SOP Class UID)."
 
-#: src/formats/dicom/mod.rs:1024
+#: src/formats/dicom/mod.rs:1072
 msgid ""
 "This DICOM file is not an annotation object (SOP class {}); eov reads "
-"Microscopy Bulk Simple Annotations (modality ANN)."
+"Microscopy Bulk Simple Annotations (modality ANN) and structured reports "
+"(modality SR)."
 msgstr ""
 "Αυτό το αρχείο DICOM δεν είναι αντικείμενο επισημάνσεων (SOP class {})· το "
-"eov διαβάζει Microscopy Bulk Simple Annotations (modality ANN)."
+"eov διαβάζει Microscopy Bulk Simple Annotations (modality ANN) και δομημένες "
+"αναφορές (modality SR)."
 
-#: src/formats/dicom/mod.rs:1047
+#: src/formats/dicom/mod.rs:1095
 msgid "eov's private description of the slide is unreadable and was ignored."
 msgstr ""
 "Η ιδιωτική περιγραφή του πλακιδίου από το eov δεν είναι αναγνώσιμη και "
 "αγνοήθηκε."
 
 #. Translators: {} says what is wrong with the file, in English.
-#: src/formats/dicom/mod.rs:1080
+#: src/formats/dicom/mod.rs:1142
 msgid "The DICOM file cannot be read: {}."
 msgstr "Δεν είναι δυνατή η ανάγνωση του αρχείου DICOM: {}."
 
-#: src/formats/dicom/mod.rs:1099
+#: src/formats/dicom/mod.rs:1164
 msgid ""
 "This file holds 3D annotations: their coordinates are millimetres in the "
 "slide's frame of reference (DICOM SCOORD3D), and eov places annotations by "
@@ -883,7 +882,7 @@ msgstr ""
 "eov τοποθετεί τις επισημάνσεις με βάση τα pixel επιπέδου 0. Μπορούν να "
 "εισαχθούν μόνο επισημάνσεις 2D (σε pixel)."
 
-#: src/formats/dicom/mod.rs:1104
+#: src/formats/dicom/mod.rs:1169
 msgid ""
 "The file does not say whether its coordinates are 2D or 3D (Annotation "
 "Coordinate Type is missing)."
@@ -891,7 +890,7 @@ msgstr ""
 "Το αρχείο δεν δηλώνει αν οι συντεταγμένες του είναι 2D ή 3D (λείπει το "
 "Annotation Coordinate Type)."
 
-#: src/formats/dicom/mod.rs:1109
+#: src/formats/dicom/mod.rs:1174
 msgid ""
 "The file's coordinates are of an unknown type (\"{}\"); 2D annotations can "
 "be imported."
@@ -899,7 +898,7 @@ msgstr ""
 "Οι συντεταγμένες του αρχείου είναι άγνωστου τύπου («{}»)· μπορούν να "
 "εισαχθούν επισημάνσεις 2D."
 
-#: src/formats/dicom/mod.rs:1126
+#: src/formats/dicom/mod.rs:1191
 msgid ""
 "The annotations' pixel coordinates are relative to single frames (tiles) of "
 "the image (Pixel Origin Interpretation FRAME), which eov cannot place; "
@@ -910,7 +909,7 @@ msgstr ""
 "μπορεί να τις τοποθετήσει· μπορούν να εισαχθούν συντεταγμένες που "
 "αναφέρονται σε ολόκληρη την εικόνα (VOLUME)."
 
-#: src/formats/dicom/mod.rs:1130
+#: src/formats/dicom/mod.rs:1195 src/formats/dicom/sr/mod.rs:1783
 msgid ""
 "Unknown pixel origin interpretation \"{}\"; coordinates are taken relative "
 "to the whole image."
@@ -918,11 +917,11 @@ msgstr ""
 "Άγνωστη ερμηνεία αρχής pixel «{}»· οι συντεταγμένες λαμβάνονται σε σχέση με "
 "ολόκληρη την εικόνα."
 
-#: src/formats/dicom/mod.rs:1136
+#: src/formats/dicom/mod.rs:1201
 msgid "The DICOM file has no annotation groups."
 msgstr "Το αρχείο DICOM δεν έχει ομάδες επισημάνσεων."
 
-#: src/formats/dicom/mod.rs:1146
+#: src/formats/dicom/mod.rs:1211 src/formats/dicom/sr/mod.rs:1794
 msgid ""
 "{n} rectangle or ellipse not aligned with the image axes became a polygon."
 msgid_plural ""
@@ -934,19 +933,19 @@ msgstr[1] ""
 "{n} ορθογώνια και ελλείψεις με κλίση ως προς τους άξονες της εικόνας "
 "μετατράπηκαν σε πολύγωνα."
 
-#: src/formats/dicom/mod.rs:1178
+#: src/formats/dicom/mod.rs:1243
 msgid "annotation group with lines or polygons without a point index list"
 msgstr "ομάδα επισημάνσεων με γραμμές ή πολύγωνα χωρίς λίστα δεικτών σημείων"
 
-#: src/formats/dicom/mod.rs:1182
+#: src/formats/dicom/mod.rs:1247
 msgid "annotation group with an unreadable point index list"
 msgstr "ομάδα επισημάνσεων με μη αναγνώσιμη λίστα δεικτών σημείων"
 
-#: src/formats/dicom/mod.rs:1197
+#: src/formats/dicom/mod.rs:1262
 msgid "annotation group with lines or polygons with an empty point index list"
 msgstr "ομάδα επισημάνσεων με γραμμές ή πολύγωνα με κενή λίστα δεικτών σημείων"
 
-#: src/formats/dicom/mod.rs:1211
+#: src/formats/dicom/mod.rs:1276
 msgid ""
 "The point index list of \"{}\" counts points rather than coordinate values; "
 "it was read that way."
@@ -954,7 +953,7 @@ msgstr ""
 "Η λίστα δεικτών σημείων στο «{}» μετρά σημεία αντί για τιμές συντεταγμένων· "
 "διαβάστηκε ανάλογα."
 
-#: src/formats/dicom/mod.rs:1217
+#: src/formats/dicom/mod.rs:1282
 msgid ""
 "annotation group with a point index list that does not fit its coordinates"
 msgstr ""
@@ -962,46 +961,46 @@ msgstr ""
 "συντεταγμένες της"
 
 #. Translators: a reason why a measurement of an imported file was skipped.
-#: src/formats/dicom/mod.rs:1333
+#: src/formats/dicom/mod.rs:1398
 msgid "measurement without values"
 msgstr "μέτρηση χωρίς τιμές"
 
-#: src/formats/dicom/mod.rs:1340
+#: src/formats/dicom/mod.rs:1405
 msgid "measurement with unreadable values"
 msgstr "μέτρηση με μη αναγνώσιμες τιμές"
 
-#: src/formats/dicom/mod.rs:1352
+#: src/formats/dicom/mod.rs:1417
 msgid "measurement that does not match its annotations"
 msgstr "μέτρηση που δεν αντιστοιχεί στις επισημάνσεις της"
 
 #. Translators: a reason why a group of an imported file was skipped.
-#: src/formats/dicom/mod.rs:1398
+#: src/formats/dicom/mod.rs:1463
 msgid "annotation group without coordinates"
 msgstr "ομάδα επισημάνσεων χωρίς συντεταγμένες"
 
-#: src/formats/dicom/mod.rs:1402
+#: src/formats/dicom/mod.rs:1467
 msgid "annotation group with unreadable coordinates"
 msgstr "ομάδα επισημάνσεων με μη αναγνώσιμες συντεταγμένες"
 
-#: src/formats/dicom/mod.rs:1408
+#: src/formats/dicom/mod.rs:1473
 msgid "annotation group whose coordinates are not (column, row) pairs"
 msgstr ""
 "ομάδα επισημάνσεων της οποίας οι συντεταγμένες δεν είναι ζεύγη (στήλη, "
 "γραμμή)"
 
-#: src/formats/dicom/mod.rs:1426
+#: src/formats/dicom/mod.rs:1491
 msgid "rectangles or ellipses without four points each"
 msgstr "ορθογώνια ή ελλείψεις χωρίς τέσσερα σημεία το καθένα"
 
-#: src/formats/dicom/mod.rs:1439
+#: src/formats/dicom/mod.rs:1504
 msgid "annotation group without a graphic type"
 msgstr "ομάδα επισημάνσεων χωρίς τύπο γραφικού"
 
-#: src/formats/dicom/mod.rs:1443
+#: src/formats/dicom/mod.rs:1508
 msgid "annotation group of graphic type {}"
 msgstr "ομάδα επισημάνσεων με τύπο γραφικού {}"
 
-#: src/formats/dicom/mod.rs:1451
+#: src/formats/dicom/mod.rs:1516
 msgid ""
 "\"{name}\" says it has {n} annotation, but its coordinates hold {held}; the "
 "coordinates were read."
@@ -1015,7 +1014,7 @@ msgstr[1] ""
 "Το «{name}» δηλώνει ότι έχει {n} επισημάνσεις, αλλά οι συντεταγμένες του "
 "περιέχουν {held}· διαβάστηκαν οι συντεταγμένες."
 
-#: src/formats/dicom/mod.rs:1463
+#: src/formats/dicom/mod.rs:1528
 msgid ""
 "eov's private attributes of \"{}\" are unreadable; the group was read from "
 "its DICOM attributes alone."
@@ -1023,13 +1022,219 @@ msgstr ""
 "Τα ιδιωτικά χαρακτηριστικά του eov στο «{}» δεν είναι αναγνώσιμα· η ομάδα "
 "διαβάστηκε μόνο από τα χαρακτηριστικά DICOM της."
 
-#: src/formats/dicom/mod.rs:1529
+#: src/formats/dicom/mod.rs:1594 src/formats/dicom/sr/mod.rs:1412
 msgid "annotations beyond the limit of {} per file"
 msgstr "επισημάνσεις πέρα από το όριο των {} ανά αρχείο"
 
-#: src/formats/dicom/mod.rs:1537
+#: src/formats/dicom/mod.rs:1602 src/formats/dicom/sr/mod.rs:1124
+#: src/formats/dicom/sr/mod.rs:1355
 msgid "annotation with non-finite coordinates"
 msgstr "επισήμανση με μη πεπερασμένες συντεταγμένες"
+
+#: src/formats/dicom/sr/mod.rs:346
+msgid ""
+"A DICOM structured report places annotations in the slide coordinates "
+"(millimetres) of a DICOM slide, and this slide is not a DICOM image. Export "
+"DICOM bulk annotations or eov JSON instead."
+msgstr ""
+"Μια δομημένη αναφορά DICOM τοποθετεί τις επισημάνσεις στις συντεταγμένες "
+"πλακιδίου (χιλιοστόμετρα) ενός πλακιδίου DICOM, αλλά αυτό το πλακίδιο δεν "
+"είναι εικόνα DICOM. Εξαγάγετε μαζικές επισημάνσεις DICOM ή eov JSON."
+
+#. Translators: {} is the name of a DICOM attribute, in English
+#. ("Image Orientation (Slide)").
+#: src/formats/dicom/sr/mod.rs:351
+msgid ""
+"A DICOM structured report places annotations in the slide coordinates "
+"(millimetres) of a DICOM slide, and this slide does not give a usable {}. "
+"Export DICOM bulk annotations instead."
+msgstr ""
+"Μια δομημένη αναφορά DICOM τοποθετεί τις επισημάνσεις στις συντεταγμένες "
+"πλακιδίου (χιλιοστόμετρα) ενός πλακιδίου DICOM, αλλά αυτό το πλακίδιο δεν "
+"δίνει αξιοποιήσιμο {}. Εξαγάγετε μαζικές επισημάνσεις DICOM."
+
+#: src/formats/dicom/sr/mod.rs:650
+msgid ""
+"None of the slide's annotations can be a region of a DICOM structured report "
+"(lines and arrows cannot). Export DICOM bulk annotations instead."
+msgstr ""
+"Καμία από τις επισημάνσεις του πλακιδίου δεν μπορεί να είναι περιοχή "
+"δομημένης αναφοράς DICOM (οι γραμμές και τα βέλη δεν μπορούν). Εξαγάγετε "
+"μαζικές επισημάνσεις DICOM."
+
+#: src/formats/dicom/sr/mod.rs:778
+msgid ""
+"There are too many annotations for one DICOM structured report, which holds "
+"a measurement group for each. Export DICOM bulk annotations instead."
+msgstr ""
+"Υπάρχουν πάρα πολλές επισημάνσεις για μία δομημένη αναφορά DICOM, η οποία "
+"περιέχει μια ομάδα μετρήσεων για καθεμία. Εξαγάγετε μαζικές επισημάνσεις "
+"DICOM."
+
+#. Translators: an item of the list in "A DICOM structured report cannot
+#. hold {}: …" (lines and arrows are annotations drawn on the slide).
+#: src/formats/dicom/sr/mod.rs:917
+msgid "{n} line or arrow"
+msgid_plural "{n} lines and arrows"
+msgstr[0] "{n} γραμμή ή βέλος"
+msgstr[1] "{n} γραμμές και βέλη"
+
+#. Translators: an item of the list in "A DICOM structured report cannot
+#. hold {}: …"; statuses are review statuses (draft, verified, rejected).
+#: src/formats/dicom/sr/mod.rs:924
+msgid "the descriptions and statuses of {n} annotation"
+msgid_plural "the descriptions and statuses of {n} annotations"
+msgstr[0] "την περιγραφή και την κατάσταση {n} επισήμανσης"
+msgstr[1] "τις περιγραφές και τις καταστάσεις {n} επισημάνσεων"
+
+#. Translators: {} lists what is lost, such as "2 holes in 1 region (drawn
+#. without them) and 1 line or arrow".
+#: src/formats/dicom/sr/mod.rs:932
+msgid ""
+"A DICOM structured report cannot hold {}: other viewers do not see them, but "
+"eov reads them back from its private attributes."
+msgstr ""
+"Μια δομημένη αναφορά DICOM δεν μπορεί να περιέχει {}: άλλα προγράμματα "
+"προβολής δεν τα βλέπουν, αλλά το eov τα ανακτά από τα ιδιωτικά του "
+"χαρακτηριστικά."
+
+#. Translators: "measurement group", "tracking identifier" and "finding" are
+#. the names DICOM gives these parts of a structured report.
+#: src/formats/dicom/sr/mod.rs:939
+msgid ""
+"Each annotation is a measurement group in the slide's coordinates, with its "
+"name as tracking identifier and its class as finding. Authors, comments, "
+"properties and times are not exported (eov JSON keeps everything)."
+msgstr ""
+"Κάθε επισήμανση είναι μια ομάδα μετρήσεων σε συντεταγμένες πλακιδίου, με το "
+"όνομά της ως αναγνωριστικό παρακολούθησης και την κατηγορία της ως εύρημα. "
+"Συντάκτες, σχόλια, ιδιότητες και χρόνοι δεν εξάγονται (η μορφή eov JSON τα "
+"διατηρεί όλα)."
+
+#: src/formats/dicom/sr/mod.rs:943
+msgid ""
+"The slide does not describe exactly one specimen, so the report is about the "
+"patient; viewers that show only reports about a specimen (such as Slim) do "
+"not show it."
+msgstr ""
+"Το πλακίδιο δεν περιγράφει ακριβώς ένα δείγμα, οπότε η αναφορά αφορά τον "
+"ασθενή· τα προγράμματα προβολής που εμφανίζουν μόνο αναφορές για δείγμα "
+"(όπως το Slim) δεν την εμφανίζουν."
+
+#: src/formats/dicom/sr/mod.rs:1110 src/formats/dicom/sr/mod.rs:1169
+#: src/formats/dicom/sr/mod.rs:1299 src/formats/dicom/sr/mod.rs:1331
+#: src/formats/dicom/sr/mod.rs:1632
+msgid "annotation with unusable coordinates"
+msgstr "επισήμανση με μη αξιοποιήσιμες συντεταγμένες"
+
+#. Translators: a reason why an annotation of an imported file was
+#. skipped; {} is a DICOM graphic type ("ELLIPSOID", "CIRCLE").
+#: src/formats/dicom/sr/mod.rs:1216
+msgid "annotation of graphic type {}"
+msgstr "επισήμανση με τύπο γραφικού {}"
+
+#. Translators: a reason why an annotation of an imported file was
+#. skipped: its coordinates are relative to one tile of the image.
+#: src/formats/dicom/sr/mod.rs:1283
+msgid "annotation relative to a single frame (tile) of the image"
+msgstr "επισήμανση σχετική με ένα μόνο καρέ (τμήμα) της εικόνας"
+
+#: src/formats/dicom/sr/mod.rs:1502
+msgid "measurement group without spatial coordinates"
+msgstr "ομάδα μετρήσεων χωρίς χωρικές συντεταγμένες"
+
+#: src/formats/dicom/sr/mod.rs:1666
+msgid ""
+"The structured report places its annotations in the slide coordinates "
+"(millimetres) of a DICOM slide, and this slide is not a DICOM image, so they "
+"cannot be placed on it."
+msgstr ""
+"Η δομημένη αναφορά τοποθετεί τις επισημάνσεις της στις συντεταγμένες "
+"πλακιδίου (χιλιοστόμετρα) ενός πλακιδίου DICOM, αλλά αυτό το πλακίδιο δεν "
+"είναι εικόνα DICOM, οπότε δεν μπορούν να τοποθετηθούν σε αυτό."
+
+#. Translators: {} is the name of a DICOM attribute, in English
+#. ("Image Orientation (Slide)").
+#: src/formats/dicom/sr/mod.rs:1671
+msgid ""
+"The structured report places its annotations in slide coordinates "
+"(millimetres), and this slide does not give a usable {}, which is needed to "
+"convert them to pixels."
+msgstr ""
+"Η δομημένη αναφορά τοποθετεί τις επισημάνσεις της σε συντεταγμένες πλακιδίου "
+"(χιλιοστόμετρα), αλλά αυτό το πλακίδιο δεν δίνει αξιοποιήσιμο {}, που "
+"χρειάζεται για τη μετατροπή τους σε pixel."
+
+#: src/formats/dicom/sr/mod.rs:1687
+msgid ""
+"This DICOM structured report is of a kind that holds no image annotations "
+"(SOP class {}). eov reads measurement reports in Enhanced, Comprehensive, "
+"Comprehensive 3D and Extensible SR."
+msgstr ""
+"Αυτή η δομημένη αναφορά DICOM είναι είδους που δεν περιέχει επισημάνσεις "
+"εικόνας (SOP class {}). Το eov διαβάζει αναφορές μετρήσεων Enhanced, "
+"Comprehensive, Comprehensive 3D και Extensible SR."
+
+#: src/formats/dicom/sr/mod.rs:1695
+msgid ""
+"This structured report holds no measurement groups (it is not a TID 1500 "
+"measurement report), so it has no annotations eov can read."
+msgstr ""
+"Αυτή η δομημένη αναφορά δεν περιέχει ομάδες μετρήσεων (δεν είναι αναφορά "
+"μετρήσεων TID 1500), οπότε δεν έχει επισημάνσεις που μπορεί να διαβάσει το "
+"eov."
+
+#: src/formats/dicom/sr/mod.rs:1707
+msgid ""
+"eov's private attributes in this report are unreadable; it was read from its "
+"DICOM content alone."
+msgstr ""
+"Τα ιδιωτικά χαρακτηριστικά του eov σε αυτή την αναφορά δεν διαβάζονται· "
+"διαβάστηκε μόνο από το περιεχόμενό της DICOM."
+
+#: src/formats/dicom/sr/mod.rs:1749
+msgid ""
+"The structured report's measurement groups have no image regions (spatial "
+"coordinates), so there is nothing to draw."
+msgstr ""
+"Οι ομάδες μετρήσεων της δομημένης αναφοράς δεν έχουν περιοχές εικόνας "
+"(χωρικές συντεταγμένες), οπότε δεν υπάρχει τίποτα για σχεδίαση."
+
+#. Translators: a reason why an annotation of an imported file was
+#. skipped: its coordinates are millimetres on the glass slide.
+#: src/formats/dicom/sr/mod.rs:1763
+msgid ""
+"annotation in slide coordinates (millimetres), which cannot be placed on "
+"this slide"
+msgstr ""
+"επισήμανση σε συντεταγμένες πλακιδίου (χιλιοστόμετρα), που δεν μπορεί να "
+"τοποθετηθεί σε αυτό το πλακίδιο"
+
+#: src/formats/dicom/sr/mod.rs:1770
+msgid ""
+"The structured report's annotations are in the slide coordinates of another "
+"DICOM slide (another frame of reference), so they cannot be placed on this "
+"one."
+msgstr ""
+"Οι επισημάνσεις της δομημένης αναφοράς είναι στις συντεταγμένες άλλου "
+"πλακιδίου DICOM (άλλο σύστημα αναφοράς), οπότε δεν μπορούν να τοποθετηθούν "
+"σε αυτό."
+
+#. Translators: a reason why an annotation of an imported file was skipped.
+#: src/formats/dicom/sr/mod.rs:1776
+msgid "annotation in the slide coordinates of another DICOM slide"
+msgstr "επισήμανση στις συντεταγμένες άλλου πλακιδίου DICOM"
+
+#: src/formats/dicom/sr/mod.rs:1789
+msgid ""
+"Some annotations drawn on a whole slide image do not say whether their pixel "
+"coordinates are relative to the whole image or to one frame (Pixel Origin "
+"Interpretation is missing); they were placed relative to the whole image."
+msgstr ""
+"Ορισμένες επισημάνσεις που σχεδιάστηκαν σε εικόνα ολόκληρου πλακιδίου δεν "
+"δηλώνουν αν οι συντεταγμένες pixel τους αναφέρονται σε ολόκληρη την εικόνα ή "
+"σε ένα καρέ (λείπει το Pixel Origin Interpretation)· τοποθετήθηκαν σε σχέση "
+"με ολόκληρη την εικόνα."
 
 #: src/formats/eov.rs:209
 msgid ""
@@ -1142,12 +1347,12 @@ msgstr "ιδιότητες πέρα από το όριο των {} ανά επι
 msgid "The GeoJSON file contains no features."
 msgstr "Το αρχείο GeoJSON δεν περιέχει στοιχεία (features)."
 
-#: src/formats/mod.rs:240
+#: src/formats/mod.rs:251
 msgid "This .dcm file is not a DICOM file (\"DICM\" is missing at byte 128)."
 msgstr ""
 "Αυτό το αρχείο .dcm δεν είναι αρχείο DICOM (λείπει το «DICM» στο byte 128)."
 
-#: src/formats/mod.rs:242
+#: src/formats/mod.rs:253
 msgid ""
 "The file is not UTF-8 text or DICOM, so it is not a supported annotation "
 "file."
@@ -1155,22 +1360,22 @@ msgstr ""
 "Το αρχείο δεν είναι κείμενο UTF-8 ούτε DICOM, οπότε δεν είναι υποστηριζόμενο "
 "αρχείο επισημάνσεων."
 
-#: src/formats/mod.rs:250
+#: src/formats/mod.rs:261
 msgid "The file is not valid JSON: {}"
 msgstr "Το αρχείο δεν είναι έγκυρο JSON: {}"
 
-#: src/formats/mod.rs:257
+#: src/formats/mod.rs:268
 msgid "This JSON file is neither GeoJSON nor an eov annotation export."
 msgstr ""
 "Αυτό το αρχείο JSON δεν είναι ούτε GeoJSON ούτε εξαγωγή επισημάνσεων του eov."
 
-#: src/formats/mod.rs:263
+#: src/formats/mod.rs:274
 msgid ""
-"Unsupported file: expected GeoJSON, eov JSON, ASAP XML, ImageScope XML, NDPA "
-"or DICOM bulk annotations."
+"Unsupported file: expected GeoJSON, eov JSON, ASAP XML, ImageScope XML, "
+"NDPA, DICOM bulk annotations or a DICOM structured report."
 msgstr ""
 "Μη υποστηριζόμενο αρχείο: αναμενόταν GeoJSON, eov JSON, ASAP XML, ImageScope "
-"XML, NDPA ή μαζικές επισημάνσεις DICOM."
+"XML, NDPA, μαζικές επισημάνσεις DICOM ή δομημένη αναφορά DICOM."
 
 #: src/formats/ndpa.rs:62
 msgid ""
@@ -1318,32 +1523,32 @@ msgstr "Το πολύγωνο δεν περικλείει εμβαδόν."
 msgid "The polygon is outside the slide."
 msgstr "Το πολύγωνο βρίσκεται έξω από το πλακίδιο."
 
-#: src/lib.rs:80 src/lib.rs:202
+#: src/lib.rs:81 src/lib.rs:203
 msgid "Annotations"
 msgstr "Επισημάνσεις"
 
-#: src/lib.rs:85
+#: src/lib.rs:86
 msgid "Show or hide annotations on this slide"
 msgstr "Εμφάνιση ή απόκρυψη των επισημάνσεων σε αυτό το πλακίδιο"
 
-#: src/lib.rs:102
+#: src/lib.rs:103
 msgid "Counting {}"
 msgstr "Καταμέτρηση: {}"
 
-#: src/lib.rs:104
+#: src/lib.rs:105
 msgid "Counting {class}, Shift+click: {alternate}"
 msgstr "Καταμέτρηση: {class}, Shift+κλικ: {alternate}"
 
-#: src/lib.rs:109
+#: src/lib.rs:110
 msgid "Counting {class}, Alt+click: {immune}"
 msgstr "Καταμέτρηση: {class}, Alt+κλικ: {immune}"
 
-#: src/lib.rs:114
+#: src/lib.rs:115
 msgid "Counting {class}, Shift+click: {alternate}, Alt+click: {immune}"
 msgstr "Καταμέτρηση: {class}, Shift+κλικ: {alternate}, Alt+κλικ: {immune}"
 
 #. Translators: HPF is a high-power field.
-#: src/lib.rs:123
+#: src/lib.rs:124
 msgid ""
 "The dashed circle is one HPF: click to place a field, drag to pan, Esc to "
 "leave"
@@ -1351,89 +1556,89 @@ msgstr ""
 "Ο διακεκομμένος κύκλος είναι ένα HPF: κάντε κλικ για να τοποθετήσετε πεδίο, "
 "σύρετε για μετακίνηση, Esc για έξοδο"
 
-#: src/lib.rs:125
+#: src/lib.rs:126
 msgid "Click to select, drag to select several; drag handles to edit"
 msgstr ""
 "Κάντε κλικ για επιλογή, σύρετε για επιλογή πολλών· σύρετε τις λαβές για "
 "επεξεργασία"
 
-#: src/lib.rs:127
+#: src/lib.rs:128
 msgid "Drawing {}"
 msgstr "Σχεδίαση: {}"
 
 #. Translators: {} is the name of a file format ("GeoJSON").
-#: src/lib.rs:441
+#: src/lib.rs:442
 msgid "{} · cannot be placed on this slide"
 msgstr "{} · δεν μπορεί να τοποθετηθεί σε αυτό το πλακίδιο"
 
 #. Translators: {format} is the name of a file format ("GeoJSON");
 #. {layers} is "in 1 layer" or "in 3 layers" (translated on its own).
-#: src/lib.rs:448
+#: src/lib.rs:449
 msgid "{format} · {n} annotation {layers}"
 msgid_plural "{format} · {n} annotations {layers}"
 msgstr[0] "{format} · {n} επισήμανση {layers}"
 msgstr[1] "{format} · {n} επισημάνσεις {layers}"
 
-#: src/lib.rs:455
+#: src/lib.rs:456
 msgid "{n} class"
 msgid_plural "{n} classes"
 msgstr[0] "{n} κατηγορία"
 msgstr[1] "{n} κατηγορίες"
 
-#: src/lib.rs:465
+#: src/lib.rs:466
 msgid "Layers with the same name already exist: {}"
 msgstr "Υπάρχουν ήδη στρώσεις με το ίδιο όνομα: {}"
 
-#: src/lib.rs:497 src/transfer.rs:373
+#: src/lib.rs:498 src/transfer.rs:373
 msgid "Import annotations"
 msgstr "Εισαγωγή επισημάνσεων"
 
-#: src/lib.rs:507
+#: src/lib.rs:508
 msgid "Cannot show the import dialog"
 msgstr "Δεν είναι δυνατή η εμφάνιση του παραθύρου διαλόγου εισαγωγής"
 
-#: src/lib.rs:641 src/sidebar.rs:1490
+#: src/lib.rs:642 src/sidebar.rs:1493
 msgid "Lock"
 msgstr "Κλείδωμα"
 
-#: src/lib.rs:643 src/sidebar.rs:1492
+#: src/lib.rs:644 src/sidebar.rs:1495
 msgid "Unlock"
 msgstr "Ξεκλείδωμα"
 
-#: src/lib.rs:789
+#: src/lib.rs:790
 msgid "Could not save the annotation settings"
 msgstr "Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων επισημάνσεων"
 
-#: src/lib.rs:1063
+#: src/lib.rs:1064
 msgid "Show in annotations panel"
 msgstr "Εμφάνιση στο πάνελ επισημάνσεων"
 
-#: src/lib.rs:1064
+#: src/lib.rs:1065
 msgid "Copy measurements"
 msgstr "Αντιγραφή μετρήσεων"
 
-#: src/lib.rs:1066
+#: src/lib.rs:1067
 msgid "Unlock annotation"
 msgstr "Ξεκλείδωμα επισήμανσης"
 
-#: src/lib.rs:1068
+#: src/lib.rs:1069
 msgid "Lock annotation"
 msgstr "Κλείδωμα επισήμανσης"
 
-#: src/lib.rs:1077
+#: src/lib.rs:1078
 msgctxt "Context menu"
 msgid "Delete annotation"
 msgstr "Διαγραφή επισήμανσης"
 
-#: src/lib.rs:1083
+#: src/lib.rs:1084
 msgid "Add point here"
 msgstr "Προσθήκη σημείου εδώ"
 
-#: src/lib.rs:1084
+#: src/lib.rs:1085
 msgid "Place HPF field here"
 msgstr "Τοποθέτηση πεδίου HPF εδώ"
 
-#: src/lib.rs:1085
+#: src/lib.rs:1086
 msgid "Annotations panel"
 msgstr "Πάνελ επισημάνσεων"
 
@@ -1473,19 +1678,19 @@ msgstr "Χωρίς μέγεθος pixel: τιμές σε pixel επιπέδου 
 msgid "One pixel axis missing; assumed square pixels"
 msgstr "Λείπει ο ένας άξονας pixel· θεωρήθηκαν τετράγωνα pixel"
 
-#: src/model.rs:49 ui/annotations-sidebar.slint:515
+#: src/model.rs:49 ui/annotations-sidebar.slint:517
 msgctxt "Review status"
 msgid "Draft"
 msgstr "Πρόχειρη"
 
 #: src/model.rs:50 ui/annotations-sidebar.slint:284
-#: ui/annotations-sidebar.slint:515
+#: ui/annotations-sidebar.slint:517
 msgctxt "Review status"
 msgid "Verified"
 msgstr "Επαληθευμένη"
 
 #: src/model.rs:51 ui/annotations-sidebar.slint:284
-#: ui/annotations-sidebar.slint:515
+#: ui/annotations-sidebar.slint:517
 msgctxt "Review status"
 msgid "Rejected"
 msgstr "Απορριφθείσα"
@@ -1864,67 +2069,67 @@ msgstr "Δεν είναι δυνατή η αίτηση επιβεβαίωσης"
 msgid "Open a slide first."
 msgstr "Ανοίξτε πρώτα ένα πλακίδιο."
 
-#: src/sidebar.rs:1213
+#: src/sidebar.rs:1216
 msgid "Compare with another reader's file first."
 msgstr "Κάντε πρώτα σύγκριση με το αρχείο άλλου αξιολογητή."
 
-#: src/sidebar.rs:1219
+#: src/sidebar.rs:1222
 msgid "Export all annotations"
 msgstr "Εξαγωγή όλων των επισημάνσεων"
 
-#: src/sidebar.rs:1222
+#: src/sidebar.rs:1225
 msgid "eov annotation archive"
 msgstr "Αρχειοθήκη επισημάνσεων eov"
 
-#: src/sidebar.rs:1229
+#: src/sidebar.rs:1232
 msgid "Back up the annotation database"
 msgstr "Δημιουργία αντιγράφου ασφαλείας της βάσης δεδομένων επισημάνσεων"
 
-#: src/sidebar.rs:1232 src/sidebar.rs:1242
+#: src/sidebar.rs:1235 src/sidebar.rs:1245
 msgid "SQLite database"
 msgstr "Βάση δεδομένων SQLite"
 
-#: src/sidebar.rs:1239
+#: src/sidebar.rs:1242
 msgid ""
 "Merge an annotation database (a backup, or annotations.db of eov before 1.0)"
 msgstr ""
 "Συγχώνευση βάσης δεδομένων επισημάνσεων (αντίγραφο ασφαλείας ή το "
 "annotations.db του eov πριν από την 1.0)"
 
-#: src/sidebar.rs:1308
+#: src/sidebar.rs:1311
 msgid "Show or hide layer"
 msgstr "Εμφάνιση ή απόκρυψη στρώσης"
 
-#: src/sidebar.rs:1322
+#: src/sidebar.rs:1325
 msgid "Layer opacity"
 msgstr "Αδιαφάνεια στρώσης"
 
-#: src/sidebar.rs:1337
+#: src/sidebar.rs:1340
 msgid "Lock layer"
 msgstr "Κλείδωμα στρώσης"
 
-#: src/sidebar.rs:1339
+#: src/sidebar.rs:1342
 msgid "Unlock layer"
 msgstr "Ξεκλείδωμα στρώσης"
 
-#: src/sidebar.rs:1354
+#: src/sidebar.rs:1357
 msgid "Change layer colour"
 msgstr "Αλλαγή χρώματος στρώσης"
 
-#: src/sidebar.rs:1370
+#: src/sidebar.rs:1373
 msgid "Edit layer notes"
 msgstr "Επεξεργασία σημειώσεων στρώσης"
 
-#: src/sidebar.rs:1387
+#: src/sidebar.rs:1390
 msgid "The slide is still loading."
 msgstr "Το πλακίδιο φορτώνεται ακόμη."
 
-#: src/sidebar.rs:1396
+#: src/sidebar.rs:1399
 msgctxt "Dialog title"
 msgid "Delete layer"
 msgstr "Διαγραφή στρώσης"
 
-#: src/sidebar.rs:1398
+#: src/sidebar.rs:1401
 msgid ""
 "Delete layer \"{name}\" and its {n} annotation? You can undo this with "
 "Ctrl+Z (⌘Z)."
@@ -1938,69 +2143,69 @@ msgstr[1] ""
 "Διαγραφή της στρώσης «{name}» και των {n} επισημάνσεών της; Μπορείτε να το "
 "αναιρέσετε με Ctrl+Z (⌘Z)."
 
-#: src/sidebar.rs:1403 src/sidebar.rs:1620
+#: src/sidebar.rs:1406 src/sidebar.rs:1623
 msgid "Delete"
 msgstr "Διαγραφή"
 
-#: src/sidebar.rs:1404 src/sidebar.rs:1621 src/sidebar.rs:1679
-#: src/sidebar.rs:1772
+#: src/sidebar.rs:1407 src/sidebar.rs:1624 src/sidebar.rs:1682
+#: src/sidebar.rs:1775
 msgid "Cancel"
 msgstr "Ακύρωση"
 
-#: src/sidebar.rs:1420
+#: src/sidebar.rs:1423
 msgid "Rename annotation"
 msgstr "Μετονομασία επισήμανσης"
 
-#: src/sidebar.rs:1432
+#: src/sidebar.rs:1435
 msgid "Edit description"
 msgstr "Επεξεργασία περιγραφής"
 
-#: src/sidebar.rs:1444
+#: src/sidebar.rs:1447
 msgid "Set class"
 msgstr "Ορισμός κατηγορίας"
 
-#: src/sidebar.rs:1458
+#: src/sidebar.rs:1461
 msgid "Mark draft"
 msgstr "Σήμανση ως πρόχειρη"
 
-#: src/sidebar.rs:1459
+#: src/sidebar.rs:1462
 msgid "Mark verified"
 msgstr "Σήμανση ως επαληθευμένη"
 
-#: src/sidebar.rs:1460
+#: src/sidebar.rs:1463
 msgid "Mark rejected"
 msgstr "Σήμανση ως απορριφθείσα"
 
-#: src/sidebar.rs:1476
+#: src/sidebar.rs:1479
 msgid "Move to layer"
 msgstr "Μετακίνηση σε στρώση"
 
-#: src/sidebar.rs:1529
+#: src/sidebar.rs:1532
 msgid "Edit properties"
 msgstr "Επεξεργασία ιδιοτήτων"
 
-#: src/sidebar.rs:1553
+#: src/sidebar.rs:1556
 msgid "Select one annotation to comment on."
 msgstr "Επιλέξτε μία επισήμανση για να τη σχολιάσετε."
 
-#: src/sidebar.rs:1566
+#: src/sidebar.rs:1569
 msgid "Measurements copied."
 msgstr "Οι μετρήσεις αντιγράφηκαν."
 
-#: src/sidebar.rs:1578
+#: src/sidebar.rs:1581
 msgid "Show or hide class"
 msgstr "Εμφάνιση ή απόκρυψη κατηγορίας"
 
-#: src/sidebar.rs:1591
+#: src/sidebar.rs:1594
 msgid "Class opacity"
 msgstr "Αδιαφάνεια κατηγορίας"
 
-#: src/sidebar.rs:1611
+#: src/sidebar.rs:1614
 msgctxt "Dialog title"
 msgid "Delete class"
 msgstr "Διαγραφή κατηγορίας"
 
-#: src/sidebar.rs:1613
+#: src/sidebar.rs:1616
 msgid ""
 "Delete class \"{name}\"? {n} annotation on open slides uses it; it will show "
 "as unclassified. You can undo this."
@@ -2014,14 +2219,14 @@ msgstr[1] ""
 "Διαγραφή της κατηγορίας «{name}»; Τη χρησιμοποιούν {n} επισημάνσεις σε "
 "ανοιχτά πλακίδια· θα εμφανίζονται χωρίς κατηγορία. Μπορείτε να το αναιρέσετε."
 
-#: src/sidebar.rs:1668
+#: src/sidebar.rs:1671
 msgctxt "Dialog title"
 msgid "Clear counts"
 msgstr "Απαλοιφή καταμετρήσεων"
 
 #. Translators: the question of the "Clear counts" dialog, whose
 #. button is "Clear": use the same verb.
-#: src/sidebar.rs:1672
+#: src/sidebar.rs:1675
 msgid "Clear the {n} count point of this slide? You can undo this."
 msgid_plural "Clear all {n} count points of this slide? You can undo this."
 msgstr[0] ""
@@ -2033,36 +2238,36 @@ msgstr[1] ""
 
 #. Translators: the button that removes the count points, in the
 #. "Clear counts" dialog.
-#: src/sidebar.rs:1678
+#: src/sidebar.rs:1681
 msgid "Clear"
 msgstr "Απαλοιφή"
 
-#: src/sidebar.rs:1694
+#: src/sidebar.rs:1697
 msgid "Enter the field area in mm², e.g. {}."
 msgstr "Εισαγάγετε το εμβαδόν του πεδίου σε mm², π.χ. {}."
 
-#: src/sidebar.rs:1702
+#: src/sidebar.rs:1705
 msgid "Enter the field number in mm, e.g. 22."
 msgstr "Εισαγάγετε τον αριθμό πεδίου σε mm, π.χ. 22."
 
-#: src/sidebar.rs:1704
+#: src/sidebar.rs:1707
 msgid "Enter the objective magnification, e.g. 40."
 msgstr "Εισαγάγετε τη μεγέθυνση του αντικειμενικού φακού, π.χ. 40."
 
-#: src/sidebar.rs:1708
+#: src/sidebar.rs:1711
 msgid "That field size is not usable."
 msgstr "Αυτό το μέγεθος πεδίου δεν είναι αξιοποιήσιμο."
 
-#: src/sidebar.rs:1720
+#: src/sidebar.rs:1723
 msgid "There is no database from before eov 1.0 to merge."
 msgstr ""
 "Δεν υπάρχει βάση δεδομένων από εκδόσεις πριν από το eov 1.0 για συγχώνευση."
 
-#: src/sidebar.rs:1737
+#: src/sidebar.rs:1740
 msgid "That slide is not listed any more."
 msgstr "Αυτό το πλακίδιο δεν εμφανίζεται πλέον στη λίστα."
 
-#: src/sidebar.rs:1748
+#: src/sidebar.rs:1751
 msgid ""
 "Attach the annotations of an older slide to the open slide? Use this when "
 "the slide file was re-saved, converted or de-identified. You can undo this."
@@ -2071,7 +2276,7 @@ msgstr ""
 "Χρησιμοποιήστε το όταν το αρχείο του πλακιδίου αποθηκεύτηκε ξανά, "
 "μετατράπηκε ή αποταυτοποιήθηκε. Μπορείτε να το αναιρέσετε."
 
-#: src/sidebar.rs:1753
+#: src/sidebar.rs:1756
 msgid ""
 "Attach the annotations of \"{}\" to the open slide? Use this when the slide "
 "file was re-saved, converted or de-identified. You can undo this."
@@ -2080,7 +2285,7 @@ msgstr ""
 "όταν το αρχείο του πλακιδίου αποθηκεύτηκε ξανά, μετατράπηκε ή "
 "αποταυτοποιήθηκε. Μπορείτε να το αναιρέσετε."
 
-#: src/sidebar.rs:1762
+#: src/sidebar.rs:1765
 msgid ""
 "Warning: the two slides have different sizes, so the annotations may not "
 "line up."
@@ -2088,20 +2293,20 @@ msgstr ""
 "Προειδοποίηση: τα δύο πλακίδια έχουν διαφορετικά μεγέθη, οπότε οι "
 "επισημάνσεις ενδέχεται να μην ευθυγραμμίζονται."
 
-#: src/sidebar.rs:1769
+#: src/sidebar.rs:1772
 msgid "Attach annotations"
 msgstr "Προσάρτηση επισημάνσεων"
 
-#: src/sidebar.rs:1771
+#: src/sidebar.rs:1774
 msgid "Attach"
 msgstr "Προσάρτηση"
 
-#: src/state.rs:501
+#: src/state.rs:503
 msgid "Compared with {}"
 msgstr "Σύγκριση με {}"
 
 #. Translators: {ours} is "1 annotation" or "5 annotations" (translated on its own).
-#: src/state.rs:509
+#: src/state.rs:511
 msgid ""
 "This slide's visible layers ({ours}) against the {n} annotation in {name}, "
 "without HPF fields; counts are this slide's, then the other reader's. Points "
@@ -2127,19 +2332,19 @@ msgstr[1] ""
 "πλήθων)· οι περιοχές με βάση την αλληλοεπικάλυψή τους (Dice = 2 · κοινό "
 "εμβαδόν / άθροισμα των δύο εμβαδών)."
 
-#: src/state.rs:522
+#: src/state.rs:524
 msgid "Check the file: {}"
 msgstr "Ελέγξτε το αρχείο: {}"
 
-#: src/state.rs:664
+#: src/state.rs:666
 msgid "The annotation database is read-only."
 msgstr "Η βάση δεδομένων επισημάνσεων είναι μόνο για ανάγνωση."
 
-#: src/state.rs:665
+#: src/state.rs:667
 msgid "The annotation database is still opening."
 msgstr "Η βάση δεδομένων επισημάνσεων ανοίγει ακόμη."
 
-#: src/state.rs:667
+#: src/state.rs:669
 msgid "The annotation database is unavailable: {}"
 msgstr "Η βάση δεδομένων επισημάνσεων δεν είναι διαθέσιμη: {}"
 
@@ -2288,7 +2493,7 @@ msgstr "Επισημάνσεις (GeoJSON, eov JSON, ASAP / ImageScope XML, NDPA
 msgid "All files"
 msgstr "Όλα τα αρχεία"
 
-#: src/transfer.rs:398 src/transfer.rs:853 src/transfer.rs:1007
+#: src/transfer.rs:398 src/transfer.rs:876 src/transfer.rs:1037
 msgid "Cannot show the file dialog"
 msgstr "Δεν είναι δυνατή η εμφάνιση του παραθύρου διαλόγου αρχείων"
 
@@ -2305,7 +2510,7 @@ msgstr "Εισαγωγή: {}"
 msgid "Reading"
 msgstr "Ανάγνωση"
 
-#: src/transfer.rs:474
+#: src/transfer.rs:482
 msgid ""
 "NDP.view annotations, placed with this slide's offsets from the slide centre "
 "and its pixel size."
@@ -2313,36 +2518,36 @@ msgstr ""
 "Επισημάνσεις NDP.view, τοποθετημένες με βάση τις μετατοπίσεις αυτού του "
 "πλακιδίου από το κέντρο του και το μέγεθος pixel του."
 
-#: src/transfer.rs:486
+#: src/transfer.rs:493
 msgid "Checking the slide"
 msgstr "Έλεγχος του πλακιδίου"
 
-#: src/transfer.rs:489
+#: src/transfer.rs:496
 msgid "cannot read the slide to check the import: {}"
 msgstr ""
 "δεν είναι δυνατή η ανάγνωση του πλακιδίου για τον έλεγχο της εισαγωγής: {}"
 
-#: src/transfer.rs:494
+#: src/transfer.rs:501
 msgid "Made for this slide (checked by content)."
 msgstr "Δημιουργήθηκε για αυτό το πλακίδιο (ελέγχθηκε βάσει περιεχομένου)."
 
-#: src/transfer.rs:497
+#: src/transfer.rs:504
 msgid "Made for a different slide (its checksum does not match)."
 msgstr ""
 "Δημιουργήθηκε για διαφορετικό πλακίδιο (το άθροισμα ελέγχου του δεν "
 "συμφωνεί)."
 
-#: src/transfer.rs:521
+#: src/transfer.rs:528
 msgid "Import cancelled."
 msgstr "Η εισαγωγή ακυρώθηκε."
 
-#: src/transfer.rs:522
+#: src/transfer.rs:529
 msgid "Could not import {}"
 msgstr "Δεν ήταν δυνατή η εισαγωγή του {}"
 
 #. Translators: "Merge a database…" is the item of the Import and export
 #. menu: quote it as it is translated there.
-#: src/transfer.rs:560
+#: src/transfer.rs:567
 msgid ""
 "This archive has no annotations for the current slide. Restore whole backups "
 "with \"Merge a database…\"."
@@ -2350,105 +2555,109 @@ msgstr ""
 "Αυτή η αρχειοθήκη δεν έχει επισημάνσεις για το τρέχον πλακίδιο. Επαναφέρετε "
 "ολόκληρα αντίγραφα ασφαλείας με τη «Συγχώνευση βάσης δεδομένων…»."
 
-#: src/transfer.rs:574
+#: src/transfer.rs:581
 msgid "Import {n} annotation"
 msgid_plural "Import {n} annotations"
 msgstr[0] "Εισαγωγή {n} επισήμανσης"
 msgstr[1] "Εισαγωγή {n} επισημάνσεων"
 
-#: src/transfer.rs:581
+#: src/transfer.rs:588
 msgid "The slide this import was started on is not open any more."
 msgstr ""
 "Το πλακίδιο στο οποίο ξεκίνησε αυτή η εισαγωγή δεν είναι πλέον ανοιχτό."
 
-#: src/transfer.rs:737
+#: src/transfer.rs:744
 msgid "Imported {n} annotation from {file}."
 msgid_plural "Imported {n} annotations from {file}."
 msgstr[0] "Εισήχθη {n} επισήμανση από το {file}."
 msgstr[1] "Εισήχθησαν {n} επισημάνσεις από το {file}."
 
-#: src/transfer.rs:783 src/transfer.rs:818
+#: src/transfer.rs:799 src/transfer.rs:841
 msgid "eov annotations"
 msgstr "Επισημάνσεις eov"
 
-#: src/transfer.rs:811
+#: src/transfer.rs:827
 msgid "DICOM bulk annotations"
 msgstr "Μαζικές επισημάνσεις DICOM"
 
-#: src/transfer.rs:824
+#: src/transfer.rs:834
+msgid "DICOM structured report"
+msgstr "Δομημένη αναφορά DICOM"
+
+#: src/transfer.rs:847
 msgid "Export a blinded copy for another reader"
 msgstr "Εξαγωγή τυφλού αντιγράφου για άλλον αξιολογητή"
 
-#: src/transfer.rs:825
+#: src/transfer.rs:848
 msgid "Export annotations"
 msgstr "Εξαγωγή επισημάνσεων"
 
-#: src/transfer.rs:942
+#: src/transfer.rs:972
 msgid "Exported {n} annotation to {file}."
 msgid_plural "Exported {n} annotations to {file}."
 msgstr[0] "Εξήχθη {n} επισήμανση στο {file}."
 msgstr[1] "Εξήχθησαν {n} επισημάνσεις στο {file}."
 
-#: src/transfer.rs:948
+#: src/transfer.rs:978
 msgid "Could not export to {}"
 msgstr "Δεν ήταν δυνατή η εξαγωγή στο {}"
 
-#: src/transfer.rs:988
+#: src/transfer.rs:1018
 msgid "Compare with another reader's annotations"
 msgstr "Σύγκριση με τις επισημάνσεις άλλου αξιολογητή"
 
-#: src/transfer.rs:990
+#: src/transfer.rs:1020
 msgid "Annotations (eov JSON, GeoJSON, ASAP / ImageScope XML, NDPA, DICOM)"
 msgstr "Επισημάνσεις (eov JSON, GeoJSON, ASAP / ImageScope XML, NDPA, DICOM)"
 
-#: src/transfer.rs:1114
+#: src/transfer.rs:1147
 msgid "Could not compare with {}"
 msgstr "Δεν ήταν δυνατή η σύγκριση με το {}"
 
-#: src/transfer.rs:1123
+#: src/transfer.rs:1156
 msgid "Exporting all annotations"
 msgstr "Εξαγωγή όλων των επισημάνσεων"
 
-#: src/transfer.rs:1176
+#: src/transfer.rs:1209
 msgid "Exported the annotations of {n} slide."
 msgid_plural "Exported the annotations of {n} slides."
 msgstr[0] "Εξήχθησαν οι επισημάνσεις {n} πλακιδίου."
 msgstr[1] "Εξήχθησαν οι επισημάνσεις {n} πλακιδίων."
 
-#: src/transfer.rs:1184
+#: src/transfer.rs:1217
 msgid "Could not export all annotations"
 msgstr "Δεν ήταν δυνατή η εξαγωγή όλων των επισημάνσεων"
 
-#: src/transfer.rs:1201
+#: src/transfer.rs:1234
 msgid "Annotation database backed up."
 msgstr "Δημιουργήθηκε αντίγραφο ασφαλείας της βάσης δεδομένων επισημάνσεων."
 
-#: src/transfer.rs:1203
+#: src/transfer.rs:1236
 msgid "Could not back up the annotation database"
 msgstr ""
 "Δεν ήταν δυνατή η δημιουργία αντιγράφου ασφαλείας της βάσης δεδομένων "
 "επισημάνσεων"
 
-#: src/transfer.rs:1217
+#: src/transfer.rs:1250
 msgid "Merging annotation database"
 msgstr "Συγχώνευση βάσης δεδομένων επισημάνσεων"
 
 #. Translators: {layers} is "in 1 layer" or "in 3 layers", {slides}
 #. is "1 new slide" or "3 new slides" (each translated on its own).
-#: src/transfer.rs:1232
+#: src/transfer.rs:1265
 msgid "Merged {n} annotation {layers} ({slides})."
 msgid_plural "Merged {n} annotations {layers} ({slides})."
 msgstr[0] "Συγχωνεύτηκε {n} επισήμανση {layers} ({slides})."
 msgstr[1] "Συγχωνεύτηκαν {n} επισημάνσεις {layers} ({slides})."
 
 #. Translators: {slides} in "Merged {n} annotations {layers} ({slides})."
-#: src/transfer.rs:1237
+#: src/transfer.rs:1270
 msgid "{n} new slide"
 msgid_plural "{n} new slides"
 msgstr[0] "{n} νέο πλακίδιο"
 msgstr[1] "{n} νέα πλακίδια"
 
-#: src/transfer.rs:1249
+#: src/transfer.rs:1282
 msgid "Could not merge the database"
 msgstr "Δεν ήταν δυνατή η συγχώνευση της βάσης δεδομένων"
 
@@ -2541,295 +2750,300 @@ msgstr "Εξαγωγή ως επισημάνσεις DICOM…"
 
 #: ui/annotations-sidebar.slint:494
 msgctxt "AnnotationsSidebar"
+msgid "Export as DICOM structured report…"
+msgstr "Εξαγωγή ως δομημένη αναφορά DICOM…"
+
+#: ui/annotations-sidebar.slint:495
+msgctxt "AnnotationsSidebar"
 msgid "Export measurements (CSV)…"
 msgstr "Εξαγωγή μετρήσεων (CSV)…"
 
-#: ui/annotations-sidebar.slint:495
+#: ui/annotations-sidebar.slint:496
 msgctxt "AnnotationsSidebar"
 msgid "Export a blinded copy…"
 msgstr "Εξαγωγή τυφλού αντιγράφου…"
 
-#: ui/annotations-sidebar.slint:496
+#: ui/annotations-sidebar.slint:497
 msgctxt "AnnotationsSidebar"
 msgid "Compare with another reader…"
 msgstr "Σύγκριση με άλλον αξιολογητή…"
 
 #. Translators: exports the annotations of every slide in the database to one
 #. annotation archive (a JSON file), not the slide images.
-#: ui/annotations-sidebar.slint:497 ui/annotations-sidebar.slint:1986
+#: ui/annotations-sidebar.slint:498 ui/annotations-sidebar.slint:1979
 msgctxt "AnnotationsSidebar"
 msgid "Export all slides…"
 msgstr "Εξαγωγή όλων των πλακιδίων…"
 
-#: ui/annotations-sidebar.slint:498
+#: ui/annotations-sidebar.slint:499
 msgctxt "AnnotationsSidebar"
 msgid "Back up the database…"
 msgstr "Αντίγραφο ασφαλείας της βάσης δεδομένων…"
 
-#: ui/annotations-sidebar.slint:499
+#: ui/annotations-sidebar.slint:500
 msgctxt "AnnotationsSidebar"
 msgid "Merge a database…"
 msgstr "Συγχώνευση βάσης δεδομένων…"
 
-#: ui/annotations-sidebar.slint:516
+#: ui/annotations-sidebar.slint:518
 msgctxt "AnnotationsSidebar"
 msgid "Field area"
 msgstr "Εμβαδόν πεδίου"
 
-#: ui/annotations-sidebar.slint:516
+#: ui/annotations-sidebar.slint:518
 msgctxt "AnnotationsSidebar"
 msgid "Field number and objective"
 msgstr "Αριθμός πεδίου και αντικειμενικός φακός"
 
-#: ui/annotations-sidebar.slint:600
+#: ui/annotations-sidebar.slint:602
 msgctxt "AnnotationsSidebar"
 msgid "Annotations"
 msgstr "Επισημάνσεις"
 
-#: ui/annotations-sidebar.slint:635
+#: ui/annotations-sidebar.slint:637
 msgctxt "AnnotationsSidebar"
 msgid "Import and export"
 msgstr "Εισαγωγή και εξαγωγή"
 
-#: ui/annotations-sidebar.slint:668
+#: ui/annotations-sidebar.slint:670
 msgctxt "AnnotationsSidebar"
 msgid "Retry"
 msgstr "Νέα προσπάθεια"
 
-#: ui/annotations-sidebar.slint:683
+#: ui/annotations-sidebar.slint:685
 msgctxt "AnnotationsSidebar"
 msgid "Layers"
 msgstr "Στρώσεις"
 
-#: ui/annotations-sidebar.slint:691
+#: ui/annotations-sidebar.slint:693
 msgctxt "AnnotationsSidebar"
 msgid "Classes"
 msgstr "Κατηγορίες"
 
 #. Translators: the tab for counting cells.
-#: ui/annotations-sidebar.slint:700
+#: ui/annotations-sidebar.slint:702
 msgctxt "AnnotationsSidebar"
 msgid "Count"
 msgstr "Καταμέτρηση"
 
-#: ui/annotations-sidebar.slint:708
+#: ui/annotations-sidebar.slint:710
 msgctxt "AnnotationsSidebar"
 msgid "Data"
 msgstr "Δεδομένα"
 
-#: ui/annotations-sidebar.slint:747
+#: ui/annotations-sidebar.slint:749
 msgctxt "AnnotationsSidebar"
 msgid "Filter by name, class, kind or status"
 msgstr "Φιλτράρισμα κατά όνομα, κατηγορία, είδος ή κατάσταση"
 
-#: ui/annotations-sidebar.slint:769
+#: ui/annotations-sidebar.slint:771
 msgctxt "AnnotationsSidebar"
 msgid "Filter annotations"
 msgstr "Φιλτράρισμα επισημάνσεων"
 
-#: ui/annotations-sidebar.slint:786
+#: ui/annotations-sidebar.slint:788
 msgctxt "AnnotationsSidebar"
 msgid "New layer"
 msgstr "Νέα στρώση"
 
-#: ui/annotations-sidebar.slint:870 ui/annotations-sidebar.slint:1079
-#: ui/annotations-sidebar.slint:1500
+#: ui/annotations-sidebar.slint:872 ui/annotations-sidebar.slint:1081
+#: ui/annotations-sidebar.slint:1502
 msgctxt "AnnotationsSidebar"
 msgid "Name"
 msgstr "Όνομα"
 
-#: ui/annotations-sidebar.slint:876 ui/annotations-sidebar.slint:878
+#: ui/annotations-sidebar.slint:878 ui/annotations-sidebar.slint:880
 msgctxt "AnnotationsSidebar"
 msgid "Layer name"
 msgstr "Όνομα στρώσης"
 
-#: ui/annotations-sidebar.slint:889
+#: ui/annotations-sidebar.slint:891
 msgctxt "AnnotationsSidebar"
 msgid "Colour"
 msgstr "Χρώμα"
 
-#: ui/annotations-sidebar.slint:898
+#: ui/annotations-sidebar.slint:900
 msgctxt "AnnotationsSidebar"
 msgid "Layer colour"
 msgstr "Χρώμα στρώσης"
 
-#: ui/annotations-sidebar.slint:906 ui/annotations-sidebar.slint:1518
+#: ui/annotations-sidebar.slint:908 ui/annotations-sidebar.slint:1520
 msgctxt "AnnotationsSidebar"
 msgid "Opacity"
 msgstr "Αδιαφάνεια"
 
-#: ui/annotations-sidebar.slint:912
+#: ui/annotations-sidebar.slint:914
 msgctxt "AnnotationsSidebar"
 msgid "Layer opacity"
 msgstr "Αδιαφάνεια στρώσης"
 
-#: ui/annotations-sidebar.slint:923 ui/annotations-sidebar.slint:1162
+#: ui/annotations-sidebar.slint:925 ui/annotations-sidebar.slint:1164
 msgctxt "AnnotationsSidebar"
 msgid "Notes"
 msgstr "Σημειώσεις"
 
-#: ui/annotations-sidebar.slint:931
+#: ui/annotations-sidebar.slint:933
 msgctxt "AnnotationsSidebar"
 msgid "Notes about this layer"
 msgstr "Σημειώσεις για αυτή τη στρώση"
 
-#: ui/annotations-sidebar.slint:933
+#: ui/annotations-sidebar.slint:935
 msgctxt "AnnotationsSidebar"
 msgid "Layer notes"
 msgstr "Σημειώσεις στρώσης"
 
-#: ui/annotations-sidebar.slint:941
+#: ui/annotations-sidebar.slint:943
 msgctxt "AnnotationsSidebar"
 msgid "Draw into this layer"
 msgstr "Σχεδίαση σε αυτή τη στρώση"
 
-#: ui/annotations-sidebar.slint:942
+#: ui/annotations-sidebar.slint:944
 msgctxt "AnnotationsSidebar"
 msgid "Delete layer…"
 msgstr "Διαγραφή στρώσης…"
 
-#: ui/annotations-sidebar.slint:1020
+#: ui/annotations-sidebar.slint:1022
 msgctxt "AnnotationsSidebar"
 msgid "Zoom to the annotation"
 msgstr "Ζουμ στην επισήμανση"
 
-#: ui/annotations-sidebar.slint:1028
+#: ui/annotations-sidebar.slint:1030
 msgctxt "AnnotationsSidebar"
 msgid "Copy measurements"
 msgstr "Αντιγραφή μετρήσεων"
 
-#: ui/annotations-sidebar.slint:1036
+#: ui/annotations-sidebar.slint:1038
 msgctxt "AnnotationsSidebar"
 msgid "Delete the annotation"
 msgstr "Διαγραφή της επισήμανσης"
 
-#: ui/annotations-sidebar.slint:1036
+#: ui/annotations-sidebar.slint:1038
 msgctxt "AnnotationsSidebar"
 msgid "Delete the selected annotations"
 msgstr "Διαγραφή των επιλεγμένων επισημάνσεων"
 
-#: ui/annotations-sidebar.slint:1065
+#: ui/annotations-sidebar.slint:1067
 msgctxt "AnnotationsSidebar"
 msgid "Repair"
 msgstr "Επιδιόρθωση"
 
-#: ui/annotations-sidebar.slint:1085
+#: ui/annotations-sidebar.slint:1087
 msgctxt "AnnotationsSidebar"
 msgid "Unnamed"
 msgstr "Χωρίς όνομα"
 
-#: ui/annotations-sidebar.slint:1087
+#: ui/annotations-sidebar.slint:1089
 msgctxt "AnnotationsSidebar"
 msgid "Annotation name"
 msgstr "Όνομα επισήμανσης"
 
-#: ui/annotations-sidebar.slint:1098
+#: ui/annotations-sidebar.slint:1100
 msgctxt "AnnotationsSidebar"
 msgid "Class"
 msgstr "Κατηγορία"
 
-#: ui/annotations-sidebar.slint:1104
+#: ui/annotations-sidebar.slint:1106
 msgctxt "AnnotationsSidebar"
 msgid "Annotation class"
 msgstr "Κατηγορία επισήμανσης"
 
-#: ui/annotations-sidebar.slint:1115
+#: ui/annotations-sidebar.slint:1117
 msgctxt "AnnotationsSidebar"
 msgid "Status"
 msgstr "Κατάσταση"
 
-#: ui/annotations-sidebar.slint:1121
+#: ui/annotations-sidebar.slint:1123
 msgctxt "AnnotationsSidebar"
 msgid "Review status"
 msgstr "Κατάσταση ελέγχου"
 
-#: ui/annotations-sidebar.slint:1132
+#: ui/annotations-sidebar.slint:1134
 msgctxt "AnnotationsSidebar"
 msgid "Layer"
 msgstr "Στρώση"
 
-#: ui/annotations-sidebar.slint:1138
+#: ui/annotations-sidebar.slint:1140
 msgctxt "AnnotationsSidebar"
 msgid "Annotation layer"
 msgstr "Στρώση επισήμανσης"
 
-#: ui/annotations-sidebar.slint:1149
+#: ui/annotations-sidebar.slint:1151
 msgctxt "AnnotationsSidebar"
 msgid "Locked"
 msgstr "Κλειδωμένη"
 
-#: ui/annotations-sidebar.slint:1170 ui/annotations-sidebar.slint:1172
+#: ui/annotations-sidebar.slint:1172 ui/annotations-sidebar.slint:1174
 msgctxt "AnnotationsSidebar"
 msgid "Description"
 msgstr "Περιγραφή"
 
-#: ui/annotations-sidebar.slint:1183
+#: ui/annotations-sidebar.slint:1185
 msgctxt "AnnotationsSidebar"
 msgid "MEASUREMENTS"
 msgstr "ΜΕΤΡΗΣΕΙΣ"
 
-#: ui/annotations-sidebar.slint:1213
+#: ui/annotations-sidebar.slint:1215
 msgctxt "AnnotationsSidebar"
 msgid "PROPERTIES"
 msgstr "ΙΔΙΟΤΗΤΕΣ"
 
-#: ui/annotations-sidebar.slint:1224
+#: ui/annotations-sidebar.slint:1226
 msgctxt "AnnotationsSidebar"
 msgid "Property name"
 msgstr "Όνομα ιδιότητας"
 
-#: ui/annotations-sidebar.slint:1233
+#: ui/annotations-sidebar.slint:1235
 msgctxt "AnnotationsSidebar"
 msgid "Value"
 msgstr "Τιμή"
 
-#: ui/annotations-sidebar.slint:1235
+#: ui/annotations-sidebar.slint:1237
 msgctxt "AnnotationsSidebar"
 msgid "Property value"
 msgstr "Τιμή ιδιότητας"
 
-#: ui/annotations-sidebar.slint:1243
+#: ui/annotations-sidebar.slint:1245
 msgctxt "AnnotationsSidebar"
 msgid "Remove property"
 msgstr "Κατάργηση ιδιότητας"
 
-#: ui/annotations-sidebar.slint:1255
+#: ui/annotations-sidebar.slint:1257
 msgctxt "AnnotationsSidebar"
 msgid "Add property"
 msgstr "Προσθήκη ιδιότητας"
 
-#: ui/annotations-sidebar.slint:1268
+#: ui/annotations-sidebar.slint:1270
 msgctxt "AnnotationsSidebar"
 msgid "COMMENTS"
 msgstr "ΣΧΟΛΙΑ"
 
-#: ui/annotations-sidebar.slint:1268
+#: ui/annotations-sidebar.slint:1270
 msgctxt "AnnotationsSidebar"
 msgid "COMMENTS ({})"
 msgstr "ΣΧΟΛΙΑ ({})"
 
-#: ui/annotations-sidebar.slint:1294
+#: ui/annotations-sidebar.slint:1296
 msgctxt "AnnotationsSidebar"
 msgid "Delete comment"
 msgstr "Διαγραφή σχολίου"
 
-#: ui/annotations-sidebar.slint:1314
+#: ui/annotations-sidebar.slint:1316
 msgctxt "AnnotationsSidebar"
 msgid "Add a comment"
 msgstr "Προσθέστε ένα σχόλιο"
 
-#: ui/annotations-sidebar.slint:1316
+#: ui/annotations-sidebar.slint:1318
 msgctxt "AnnotationsSidebar"
 msgid "New comment"
 msgstr "Νέο σχόλιο"
 
 #. Translators: a button that adds the comment typed above.
-#: ui/annotations-sidebar.slint:1324
+#: ui/annotations-sidebar.slint:1326
 msgctxt "AnnotationsSidebar"
 msgid "Comment"
 msgstr "Προσθήκη"
 
-#: ui/annotations-sidebar.slint:1358
+#: ui/annotations-sidebar.slint:1360
 msgctxt "AnnotationsSidebar"
 msgid ""
 "Select an annotation on the slide or in the list to see its details. Double-"
@@ -2839,7 +3053,7 @@ msgstr ""
 "λεπτομέρειές της. Κάντε διπλό κλικ σε μια γραμμή για ζουμ σε αυτήν· το "
 "Ctrl+κλικ επιλέγει πολλές."
 
-#: ui/annotations-sidebar.slint:1379
+#: ui/annotations-sidebar.slint:1381
 msgctxt "AnnotationsSidebar"
 msgid ""
 "New annotations get the active class (●), and the Count tool counts it; "
@@ -2850,57 +3064,57 @@ msgstr ""
 "και το εργαλείο καταμέτρησης· το Shift+κλικ καταμετρά τη δεύτερη κατηγορία "
 "(◐). Με το πάτημα της συντόμευσης μιας κατηγορίας, αυτή γίνεται ενεργή."
 
-#: ui/annotations-sidebar.slint:1418
+#: ui/annotations-sidebar.slint:1420
 msgctxt "AnnotationsSidebar"
 msgid "Colour of {}"
 msgstr "Χρώμα: {}"
 
-#: ui/annotations-sidebar.slint:1457
+#: ui/annotations-sidebar.slint:1459
 msgctxt "AnnotationsSidebar"
 msgid "Hide {}"
 msgstr "Απόκρυψη: {}"
 
-#: ui/annotations-sidebar.slint:1457
+#: ui/annotations-sidebar.slint:1459
 msgctxt "AnnotationsSidebar"
 msgid "Show {}"
 msgstr "Εμφάνιση: {}"
 
-#: ui/annotations-sidebar.slint:1466
+#: ui/annotations-sidebar.slint:1468
 msgctxt "AnnotationsSidebar"
 msgid "Class settings"
 msgstr "Ρυθμίσεις κατηγορίας"
 
-#: ui/annotations-sidebar.slint:1506 ui/annotations-sidebar.slint:1507
+#: ui/annotations-sidebar.slint:1508 ui/annotations-sidebar.slint:1509
 msgctxt "AnnotationsSidebar"
 msgid "Class name"
 msgstr "Όνομα κατηγορίας"
 
-#: ui/annotations-sidebar.slint:1523
+#: ui/annotations-sidebar.slint:1525
 msgctxt "AnnotationsSidebar"
 msgid "Class opacity"
 msgstr "Αδιαφάνεια κατηγορίας"
 
-#: ui/annotations-sidebar.slint:1534
+#: ui/annotations-sidebar.slint:1536
 msgctxt "AnnotationsSidebar"
 msgid "Count with Shift+click"
 msgstr "Καταμέτρηση με Shift+κλικ"
 
-#: ui/annotations-sidebar.slint:1534
+#: ui/annotations-sidebar.slint:1536
 msgctxt "AnnotationsSidebar"
 msgid "Stop counting with Shift+click"
 msgstr "Διακοπή καταμέτρησης με Shift+κλικ"
 
-#: ui/annotations-sidebar.slint:1539
+#: ui/annotations-sidebar.slint:1541
 msgctxt "AnnotationsSidebar"
 msgid "Delete…"
 msgstr "Διαγραφή…"
 
-#: ui/annotations-sidebar.slint:1558
+#: ui/annotations-sidebar.slint:1560
 msgctxt "AnnotationsSidebar"
 msgid "New class"
 msgstr "Νέα κατηγορία"
 
-#: ui/annotations-sidebar.slint:1596
+#: ui/annotations-sidebar.slint:1598
 msgctxt "AnnotationsSidebar"
 msgid ""
 "Pick the Count tool (C) and click cells; Shift+click and Alt+click count the "
@@ -2910,53 +3124,53 @@ msgstr ""
 "Shift+κλικ και το Alt+κλικ καταμετρούν τη δεύτερη και την τρίτη κατηγορία. "
 "Επιλέξτε περιοχές ή πεδία HPF για να καταμετρήσετε μέσα σε αυτά."
 
-#: ui/annotations-sidebar.slint:1601
+#: ui/annotations-sidebar.slint:1603
 msgctxt "AnnotationsSidebar"
 msgid "Count tool (C)"
 msgstr "Εργαλείο καταμέτρησης (C)"
 
-#: ui/annotations-sidebar.slint:1602
+#: ui/annotations-sidebar.slint:1604
 msgctxt "AnnotationsSidebar"
 msgid "HPF field (H)"
 msgstr "Πεδίο HPF (H)"
 
 #. Translators: the class a click with the Count tool counts.
-#: ui/annotations-sidebar.slint:1614
+#: ui/annotations-sidebar.slint:1616
 msgctxt "AnnotationsSidebar"
 msgid "Click"
 msgstr "Κλικ"
 
-#: ui/annotations-sidebar.slint:1620
+#: ui/annotations-sidebar.slint:1622
 msgctxt "AnnotationsSidebar"
 msgid "Class counted by a click"
 msgstr "Κατηγορία που καταμετράται με κλικ"
 
-#: ui/annotations-sidebar.slint:1631
+#: ui/annotations-sidebar.slint:1633
 msgctxt "AnnotationsSidebar"
 msgid "Shift+click"
 msgstr "Shift+κλικ"
 
-#: ui/annotations-sidebar.slint:1636
+#: ui/annotations-sidebar.slint:1638
 msgctxt "AnnotationsSidebar"
 msgid "(same as click)"
 msgstr "(όπως το κλικ)"
 
-#: ui/annotations-sidebar.slint:1637
+#: ui/annotations-sidebar.slint:1639
 msgctxt "AnnotationsSidebar"
 msgid "Class counted by Shift+click"
 msgstr "Κατηγορία που καταμετράται με Shift+κλικ"
 
-#: ui/annotations-sidebar.slint:1648
+#: ui/annotations-sidebar.slint:1650
 msgctxt "AnnotationsSidebar"
 msgid "Alt+click"
 msgstr "Alt+κλικ"
 
-#: ui/annotations-sidebar.slint:1653
+#: ui/annotations-sidebar.slint:1655
 msgctxt "AnnotationsSidebar"
 msgid "(none)"
 msgstr "(καμία)"
 
-#: ui/annotations-sidebar.slint:1654
+#: ui/annotations-sidebar.slint:1656
 msgctxt "AnnotationsSidebar"
 msgid ""
 "Class counted by Alt+click: PD-L1-positive immune cells for the combined "
@@ -2965,7 +3179,7 @@ msgstr ""
 "Κατηγορία που καταμετράται με Alt+κλικ: ανοσοκύτταρα θετικά για PD-L1, για "
 "τη συνδυασμένη θετική βαθμολογία"
 
-#: ui/annotations-sidebar.slint:1662
+#: ui/annotations-sidebar.slint:1664
 msgctxt "AnnotationsSidebar"
 msgid ""
 "Combined positive score: the click and Alt+click classes (PD-L1-positive "
@@ -2976,108 +3190,109 @@ msgstr ""
 "(καρκινικά κύτταρα θετικά για PD-L1 και ανοσοκύτταρα θετικά για PD-L1) ανά "
 "100 καρκινικά κύτταρα (οι κατηγορίες του κλικ και του Shift+κλικ)."
 
-#: ui/annotations-sidebar.slint:1677
+#: ui/annotations-sidebar.slint:1679
 msgctxt "AnnotationsSidebar"
 msgid "Nothing counted here yet."
 msgstr "Δεν έχει καταμετρηθεί τίποτα εδώ ακόμη."
 
-#: ui/annotations-sidebar.slint:1748
+#: ui/annotations-sidebar.slint:1750
 msgctxt "AnnotationsSidebar"
 msgid "Count points in hidden layers"
 msgstr "Καταμέτρηση και των σημείων σε κρυφές στρώσεις"
 
-#: ui/annotations-sidebar.slint:1759
+#: ui/annotations-sidebar.slint:1761
 msgctxt "AnnotationsSidebar"
 msgid "Clear counts…"
 msgstr "Απαλοιφή καταμετρήσεων…"
 
-#: ui/annotations-sidebar.slint:1771
+#: ui/annotations-sidebar.slint:1773
 msgctxt "AnnotationsSidebar"
 msgid "HIGH-POWER FIELDS"
 msgstr "ΟΠΤΙΚΑ ΠΕΔΙΑ ΜΕΓΑΛΗΣ ΜΕΓΕΘΥΝΣΗΣ"
 
-#: ui/annotations-sidebar.slint:1785
+#: ui/annotations-sidebar.slint:1787
 msgctxt "AnnotationsSidebar"
 msgid "How the field size is given"
 msgstr "Τρόπος ορισμού του μεγέθους πεδίου"
 
 #. Translators: FN is the eyepiece's field number, the diameter of the field
 #. of view.
-#: ui/annotations-sidebar.slint:1796
+#: ui/annotations-sidebar.slint:1798
 msgctxt "AnnotationsSidebar"
 msgid "FN (mm)"
 msgstr "FN (mm)"
 
-#: ui/annotations-sidebar.slint:1803
+#: ui/annotations-sidebar.slint:1805
 msgctxt "AnnotationsSidebar"
 msgid "Field number in mm"
 msgstr "Αριθμός πεδίου σε mm"
 
 #. Translators: the magnification of the objective, as in 40×.
-#: ui/annotations-sidebar.slint:1811
+#: ui/annotations-sidebar.slint:1813
 msgctxt "AnnotationsSidebar"
 msgid "Objective ×"
 msgstr "Αντικειμενικός ×"
 
-#: ui/annotations-sidebar.slint:1821
+#: ui/annotations-sidebar.slint:1823
 msgctxt "AnnotationsSidebar"
 msgid "Objective magnification"
 msgstr "Μεγέθυνση αντικειμενικού φακού"
 
-#: ui/annotations-sidebar.slint:1828 ui/annotations-sidebar.slint:1853
+#: ui/annotations-sidebar.slint:1830 ui/annotations-sidebar.slint:1855
 msgctxt "AnnotationsSidebar"
 msgid "Apply"
 msgstr "Εφαρμογή"
 
-#: ui/annotations-sidebar.slint:1839
+#: ui/annotations-sidebar.slint:1841
 msgctxt "AnnotationsSidebar"
 msgid "Area (mm²)"
 msgstr "Εμβαδόν (mm²)"
 
-#: ui/annotations-sidebar.slint:1846
+#: ui/annotations-sidebar.slint:1848
 msgctxt "AnnotationsSidebar"
 msgid "Field area in square millimetres"
 msgstr "Εμβαδόν πεδίου σε τετραγωνικά χιλιοστόμετρα"
 
-#: ui/annotations-sidebar.slint:1873
+#: ui/annotations-sidebar.slint:1875
 msgctxt "AnnotationsSidebar"
 msgid "{n} field placed on this slide."
 msgid_plural "{n} fields placed on this slide."
 msgstr[0] "Έχει τοποθετηθεί {n} πεδίο σε αυτό το πλακίδιο."
 msgstr[1] "Έχουν τοποθετηθεί {n} πεδία σε αυτό το πλακίδιο."
 
-#: ui/annotations-sidebar.slint:1885
+#: ui/annotations-sidebar.slint:1887
 msgctxt "AnnotationsSidebar"
 msgid "Select all fields"
 msgstr "Επιλογή όλων των πεδίων"
 
-#: ui/annotations-sidebar.slint:1924
+#: ui/annotations-sidebar.slint:1926
 msgctxt "AnnotationsSidebar"
 msgid "IMPORT AND EXPORT"
 msgstr "ΕΙΣΑΓΩΓΗ ΚΑΙ ΕΞΑΓΩΓΗ"
 
-#: ui/annotations-sidebar.slint:1928
+#: ui/annotations-sidebar.slint:1930
 msgctxt "AnnotationsSidebar"
 msgid ""
 "Imports: GeoJSON (QuPath and others), eov JSON, ASAP XML, Aperio ImageScope "
-"XML, Hamamatsu NDPA and DICOM bulk annotations. Coordinates are level-0 "
-"pixels with y pointing down."
+"XML, Hamamatsu NDPA, DICOM bulk annotations and DICOM structured reports. "
+"Coordinates are level-0 pixels with y pointing down."
 msgstr ""
 "Εισαγωγή από: GeoJSON (QuPath και άλλα), eov JSON, ASAP XML, Aperio "
-"ImageScope XML, Hamamatsu NDPA και μαζικές επισημάνσεις DICOM. Οι "
-"συντεταγμένες είναι pixel επιπέδου 0, με τον άξονα y προς τα κάτω."
+"ImageScope XML, Hamamatsu NDPA, μαζικές επισημάνσεις DICOM και δομημένες "
+"αναφορές DICOM. Οι συντεταγμένες είναι pixel επιπέδου 0, με τον άξονα y προς "
+"τα κάτω."
 
-#: ui/annotations-sidebar.slint:1935
+#: ui/annotations-sidebar.slint:1937
 msgctxt "AnnotationsSidebar"
 msgid "Import…"
 msgstr "Εισαγωγή…"
 
-#: ui/annotations-sidebar.slint:1991
+#: ui/annotations-sidebar.slint:1984
 msgctxt "AnnotationsSidebar"
 msgid "Back up…"
 msgstr "Αντίγραφο ασφαλείας…"
 
-#: ui/annotations-sidebar.slint:1992
+#: ui/annotations-sidebar.slint:1985
 msgctxt "AnnotationsSidebar"
 msgid "Merge…"
 msgstr "Συγχώνευση…"
@@ -3086,12 +3301,12 @@ msgstr "Συγχώνευση…"
 #. annotates a blinded copy independently so two readers can be compared (as
 #. in a reader study); use the word for an observer or annotator, not the
 #. clinical term for a second diagnostic opinion.
-#: ui/annotations-sidebar.slint:2009
+#: ui/annotations-sidebar.slint:2002
 msgctxt "AnnotationsSidebar"
 msgid "SECOND READER"
 msgstr "ΔΕΥΤΕΡΟΣ ΑΞΙΟΛΟΓΗΤΗΣ"
 
-#: ui/annotations-sidebar.slint:2013
+#: ui/annotations-sidebar.slint:2006
 msgctxt "AnnotationsSidebar"
 msgid ""
 "A blinded copy holds the visible layers' shapes, classes and names, without "
@@ -3105,47 +3320,47 @@ msgstr ""
 "συγκρίνει με τις ορατές στρώσεις: αριθμούς ανά κατηγορία, αντιστοιχισμένα "
 "σημεία και περιοχές που αλληλοεπικαλύπτονται."
 
-#: ui/annotations-sidebar.slint:2018
+#: ui/annotations-sidebar.slint:2011
 msgctxt "AnnotationsSidebar"
 msgid "Blinded copy…"
 msgstr "Τυφλό αντίγραφο…"
 
-#: ui/annotations-sidebar.slint:2019
+#: ui/annotations-sidebar.slint:2012
 msgctxt "AnnotationsSidebar"
 msgid "Compare…"
 msgstr "Σύγκριση…"
 
 #. Translators: a button: compare with the same file again.
-#: ui/annotations-sidebar.slint:2022
+#: ui/annotations-sidebar.slint:2015
 msgctxt "AnnotationsSidebar"
 msgid "Again"
 msgstr "Ξανά"
 
 #. Translators: a button: remove the comparison.
-#: ui/annotations-sidebar.slint:2029
+#: ui/annotations-sidebar.slint:2022
 msgctxt "AnnotationsSidebar"
 msgid "Clear"
 msgstr "Απαλοιφή"
 
-#: ui/annotations-sidebar.slint:2066
+#: ui/annotations-sidebar.slint:2059
 msgctxt "AnnotationsSidebar"
 msgid "Neither reader has points or regions in the compared layers."
 msgstr ""
 "Κανένας από τους δύο αξιολογητές δεν έχει σημεία ή περιοχές στις στρώσεις "
 "που συγκρίνονται."
 
-#: ui/annotations-sidebar.slint:2126
+#: ui/annotations-sidebar.slint:2119
 msgctxt "AnnotationsSidebar"
 msgid "DATABASE"
 msgstr "ΒΑΣΗ ΔΕΔΟΜΕΝΩΝ"
 
-#: ui/annotations-sidebar.slint:2150
+#: ui/annotations-sidebar.slint:2143
 msgctxt "AnnotationsSidebar"
 msgid "Database file"
 msgstr "Αρχείο βάσης δεδομένων"
 
 #. Translators: {} is the path of the old database file.
-#: ui/annotations-sidebar.slint:2167
+#: ui/annotations-sidebar.slint:2160
 msgctxt "AnnotationsSidebar"
 msgid ""
 "Annotations made with eov before 1.0 are in {}. Bring them into this "
@@ -3154,112 +3369,112 @@ msgstr ""
 "Οι επισημάνσεις που έγιναν με το eov πριν από την 1.0 βρίσκονται στο {}. "
 "Μεταφέρετέ τις σε αυτή τη βάση δεδομένων (το παλιό αρχείο δεν αλλάζει):"
 
-#: ui/annotations-sidebar.slint:2179
+#: ui/annotations-sidebar.slint:2172
 msgctxt "AnnotationsSidebar"
 msgid "Bring them in"
 msgstr "Μεταφορά"
 
-#: ui/annotations-sidebar.slint:2195
+#: ui/annotations-sidebar.slint:2188
 msgctxt "AnnotationsSidebar"
 msgid "OTHER SLIDES"
 msgstr "ΑΛΛΑ ΠΛΑΚΙΔΙΑ"
 
 #. Translators: a button that lists the other slides in the database.
-#: ui/annotations-sidebar.slint:2202
+#: ui/annotations-sidebar.slint:2195
 msgctxt "AnnotationsSidebar"
 msgid "List"
 msgstr "Λίστα"
 
 #. Translators: a button: attach the annotations of this slide to the open
 #. slide.
-#: ui/annotations-sidebar.slint:2236
+#: ui/annotations-sidebar.slint:2229
 msgctxt "AnnotationsSidebar"
 msgid "Attach"
 msgstr "Προσάρτηση"
 
-#: ui/annotations-sidebar.slint:2258
+#: ui/annotations-sidebar.slint:2251
 msgctxt "AnnotationsSidebar"
 msgid "AUTHOR AND EXPORTS"
 msgstr "ΣΥΝΤΑΚΤΗΣ ΚΑΙ ΕΞΑΓΩΓΕΣ"
 
-#: ui/annotations-sidebar.slint:2265 ui/annotations-sidebar.slint:2273
+#: ui/annotations-sidebar.slint:2258 ui/annotations-sidebar.slint:2266
 msgctxt "AnnotationsSidebar"
 msgid "Author"
 msgstr "Συντάκτης"
 
-#: ui/annotations-sidebar.slint:2272
+#: ui/annotations-sidebar.slint:2265
 msgctxt "AnnotationsSidebar"
 msgid "Your name or initials"
 msgstr "Το όνομα ή τα αρχικά σας"
 
-#: ui/annotations-sidebar.slint:2284 ui/annotations-sidebar.slint:2291
+#: ui/annotations-sidebar.slint:2277 ui/annotations-sidebar.slint:2284
 msgctxt "AnnotationsSidebar"
 msgid "Organization"
 msgstr "Οργανισμός"
 
-#: ui/annotations-sidebar.slint:2302 ui/annotations-sidebar.slint:2309
+#: ui/annotations-sidebar.slint:2295 ui/annotations-sidebar.slint:2302
 msgctxt "AnnotationsSidebar"
 msgid "Project"
 msgstr "Έργο"
 
-#: ui/annotations-sidebar.slint:2320 ui/annotations-sidebar.slint:2328
+#: ui/annotations-sidebar.slint:2313 ui/annotations-sidebar.slint:2321
 msgctxt "AnnotationsSidebar"
 msgid "License"
 msgstr "Άδεια χρήσης"
 
-#: ui/annotations-sidebar.slint:2327
+#: ui/annotations-sidebar.slint:2320
 msgctxt "AnnotationsSidebar"
 msgid "e.g. CC-BY-4.0"
 msgstr "π.χ. CC-BY-4.0"
 
-#: ui/annotations-sidebar.slint:2336
+#: ui/annotations-sidebar.slint:2329
 msgctxt "AnnotationsSidebar"
 msgid "Include the slide's file name in exports"
 msgstr "Συμπερίληψη του ονόματος αρχείου του πλακιδίου στις εξαγωγές"
 
-#: ui/annotations-sidebar.slint:2346
+#: ui/annotations-sidebar.slint:2339
 msgctxt "AnnotationsSidebar"
 msgid "DISPLAY"
 msgstr "ΕΜΦΑΝΙΣΗ"
 
-#: ui/annotations-sidebar.slint:2350
+#: ui/annotations-sidebar.slint:2343
 msgctxt "AnnotationsSidebar"
 msgid "Show names on the slide"
 msgstr "Εμφάνιση ονομάτων στο πλακίδιο"
 
-#: ui/annotations-sidebar.slint:2361 ui/annotations-sidebar.slint:2369
+#: ui/annotations-sidebar.slint:2354 ui/annotations-sidebar.slint:2362
 msgctxt "AnnotationsSidebar"
 msgid "Point size"
 msgstr "Μέγεθος σημείου"
 
-#: ui/annotations-sidebar.slint:2380 ui/annotations-sidebar.slint:2386
+#: ui/annotations-sidebar.slint:2373 ui/annotations-sidebar.slint:2379
 msgctxt "AnnotationsSidebar"
 msgid "Fill opacity"
 msgstr "Αδιαφάνεια γεμίσματος"
 
 #. Translators: S is the brush tool's key.
-#: ui/annotations-sidebar.slint:2397
+#: ui/annotations-sidebar.slint:2390
 msgctxt "AnnotationsSidebar"
 msgid "BRUSH (S)"
 msgstr "ΠΙΝΕΛΟ (S)"
 
 #. Translators: the size of the brush.
-#: ui/annotations-sidebar.slint:2405
+#: ui/annotations-sidebar.slint:2398
 msgctxt "AnnotationsSidebar"
 msgid "Size"
 msgstr "Μέγεθος"
 
-#: ui/annotations-sidebar.slint:2413
+#: ui/annotations-sidebar.slint:2406
 msgctxt "AnnotationsSidebar"
 msgid "Brush size"
 msgstr "Μέγεθος πινέλου"
 
-#: ui/annotations-sidebar.slint:2429
+#: ui/annotations-sidebar.slint:2422
 msgctxt "AnnotationsSidebar"
 msgid "Erase from the selected region"
 msgstr "Σβήσιμο από την επιλεγμένη περιοχή"
 
-#: ui/annotations-sidebar.slint:2437
+#: ui/annotations-sidebar.slint:2430
 msgctxt "AnnotationsSidebar"
 msgid ""
 "Paint over a selected region to extend it, elsewhere to make a new one. Hold "
@@ -3269,7 +3484,7 @@ msgstr ""
 "δημιουργήσετε νέα. Κρατήστε πατημένο το Alt για σβήσιμο· τα [ και ] αλλάζουν "
 "το μέγεθος."
 
-#: ui/annotations-sidebar.slint:2557
+#: ui/annotations-sidebar.slint:2550
 msgctxt "AnnotationsSidebar"
 msgid "Colours"
 msgstr "Χρώματα"
