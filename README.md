@@ -1,7 +1,8 @@
 # Annotations plugin for eov
 
 [![CI](https://github.com/eosin-platform/eov-annotations-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/eosin-platform/eov-annotations-plugin/actions/workflows/ci.yml)
-[![License: MIT OR Apache-2.0 OR GPL-3.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0%20OR%20GPL--3.0-0366d6)](#license)
+[![Release](https://github.com/eosin-platform/eov-annotations-plugin/actions/workflows/release.yml/badge.svg)](https://github.com/eosin-platform/eov-annotations-plugin/actions/workflows/release.yml)
+[![License: MIT OR Apache-2.0 OR GPL-3.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0%20OR%20GPL--3.0-0366d6)](https://github.com/eosin-platform/eov-annotations-plugin#license)
 
 Annotations for [eov](https://github.com/eosin-platform/eov), the whole-slide
 image viewer: points, regions, lines and text, reusable classes, cell
