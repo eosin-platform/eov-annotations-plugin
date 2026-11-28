@@ -1068,7 +1068,8 @@ fn measurement_groups<'a>(item: &'a DataSet, depth: usize, out: &mut Vec<&'a Dat
 }
 
 /// A NUM content item as an annotation property (`[name] [unit]` → value,
-/// as for the measurements of bulk annotations).
+/// as for the measurements of bulk annotations; the values of its concept
+/// modifiers, such as its derivation, in parentheses after its name).
 fn measurement(item: &DataSet) -> Option<(String, String)> {
     let name = concept(item)
         .map(|c| c.label())
@@ -1094,6 +1095,27 @@ fn measurement(item: &DataSet) -> Option<(String, String)> {
                 .and_then(|t| t.split('\\').next().map(|v| v.trim().to_string()))
                 .filter(|v| !v.is_empty())
         })?;
+    // What tells measurements of one thing apart (a derivation: "Mean").
+    let modifiers: Vec<String> = item
+        .items(tag::CONTENT_SEQUENCE)
+        .iter()
+        .filter(|c| {
+            c.text(tag::RELATIONSHIP_TYPE).as_deref() == Some("HAS CONCEPT MOD")
+                && value_type(c) == "CODE"
+        })
+        .filter_map(|c| {
+            c.items(tag::CONCEPT_CODE_SEQUENCE)
+                .first()
+                .and_then(Coded::of)
+        })
+        .map(|c| c.label())
+        .filter(|l| !l.is_empty())
+        .collect();
+    let name = if modifiers.is_empty() {
+        name
+    } else {
+        format!("{name} ({})", modifiers.join(", "))
+    };
     let key = if unit.is_empty() || unit == "1" {
         name
     } else {
@@ -1216,6 +1238,50 @@ fn shapes(
             return Err(tr!("annotation of graphic type {}", isolate(other)));
         }
     })
+}
+
+/// The rectangle a polygon's four points are the corners of (within
+/// `tolerance` pixels).
+fn rectangle_of(points: &[[f64; 2]], tolerance: f64) -> Option<Geometry> {
+    if points.len() != 4 {
+        return None;
+    }
+    let b = Bounds::of_points(points);
+    let corners = [
+        [b.min_x, b.min_y],
+        [b.max_x, b.min_y],
+        [b.max_x, b.max_y],
+        [b.min_x, b.max_y],
+    ];
+    let near = |p: &[f64; 2], q: &[f64; 2]| {
+        (p[0] - q[0]).abs() <= tolerance && (p[1] - q[1]).abs() <= tolerance
+    };
+    let corner = |p: &[f64; 2]| corners.iter().any(|c| near(p, c));
+    let reached = |c: &[f64; 2]| points.iter().any(|p| near(p, c));
+    (points.iter().all(corner) && corners.iter().all(reached)).then_some(Geometry::Rectangle {
+        x: b.min_x,
+        y: b.min_y,
+        width: b.width(),
+        height: b.height(),
+    })
+}
+
+/// The ellipse a polygon's points lie on (within `tolerance` pixels), its
+/// axes along the image's: the one that fits its bounding box.
+fn ellipse_of(points: &[[f64; 2]], tolerance: f64) -> Option<Geometry> {
+    let b = Bounds::of_points(points);
+    let [cx, cy] = b.center();
+    let (rx, ry) = (b.width() / 2.0, b.height() / 2.0);
+    if points.len() < 8 || rx <= 0.0 || ry <= 0.0 {
+        return None;
+    }
+    let on = points.iter().all(|p| {
+        let (dx, dy) = (p[0] - cx, p[1] - cy);
+        // The distance to the ellipse along the ray from its centre.
+        let q = (dx / rx).hypot(dy / ry);
+        q > 0.0 && dx.hypot(dy) * (1.0 - 1.0 / q).abs() <= tolerance
+    });
+    on.then_some(Geometry::Ellipse { cx, cy, rx, ry })
 }
 
 /// Why a region was not read.
@@ -1549,7 +1615,10 @@ impl<'a> Reader<'a> {
         }
     }
 
-    /// An annotation eov wrote, with what its private attributes kept.
+    /// An annotation eov wrote, with what its private attributes kept. Its
+    /// shape comes from the content, which another program may have edited:
+    /// a polygon is a rectangle or an ellipse again only while its points
+    /// still lie on one, and stays a polygon otherwise.
     fn restore(
         &mut self,
         entry: &PrivateEntry,
@@ -1562,29 +1631,19 @@ impl<'a> Reader<'a> {
             .as_ref()
             .map(|p| p.frame_of_reference.clone())
             .unwrap_or_default();
-        let bounds = |points: &[[f64; 2]]| Bounds::of_points(points);
+        // Well over the rounding of 32-bit floats (a few hundredths of a
+        // pixel), well under what anyone edits.
+        let tolerance = self
+            .slide
+            .as_ref()
+            .map_or(0.5, |s| (4.0 * s.precision_px(80.0)).max(0.5));
         let geometry = match (entry.kind.as_str(), geometry) {
             ("text", Geometry::Point { x, y }) => Geometry::Text { x, y },
-            ("rectangle", Geometry::Polygon { exterior, .. }) => {
-                let b = bounds(&exterior);
-                Geometry::Rectangle {
-                    x: b.min_x,
-                    y: b.min_y,
-                    width: b.width(),
-                    height: b.height(),
-                }
+            ("rectangle", Geometry::Polygon { exterior, holes }) => {
+                rectangle_of(&exterior, tolerance).unwrap_or(Geometry::Polygon { exterior, holes })
             }
-            // Its bounding box: exact for the ends of its axes and for the
-            // polygon of a rotated slide, which passes through them.
-            ("ellipse", Geometry::Polygon { exterior, .. }) => {
-                let b = bounds(&exterior);
-                let [cx, cy] = b.center();
-                Geometry::Ellipse {
-                    cx,
-                    cy,
-                    rx: b.width() / 2.0,
-                    ry: b.height() / 2.0,
-                }
+            ("ellipse", Geometry::Polygon { exterior, holes }) => {
+                ellipse_of(&exterior, tolerance).unwrap_or(Geometry::Polygon { exterior, holes })
             }
             (_, Geometry::Polygon { exterior, .. }) if !entry.holes.is_empty() => {
                 let mut holes = Vec::new();
@@ -1684,7 +1743,7 @@ pub fn parse(
 ) -> Result<ImportDoc, String> {
     if !READ_SOP_CLASSES.contains(&sop_class) {
         return Err(tr!(
-            "This DICOM structured report is of a kind that holds no image annotations (SOP class {}). eov reads measurement reports in Enhanced, Comprehensive, Comprehensive 3D and Extensible SR.",
+            "This DICOM structured report is of a kind eov does not read (SOP class {}). eov reads measurement reports in Enhanced, Comprehensive, Comprehensive 3D and Extensible SR.",
             isolate(sop_class)
         ));
     }

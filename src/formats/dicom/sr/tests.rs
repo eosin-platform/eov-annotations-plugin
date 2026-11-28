@@ -1037,6 +1037,102 @@ fn regions_of_rotated_slides_come_back_as_they_were() {
     assert!(near(*x, 0.5 + (10.1 - 0.5) / 2.0) && near(*y, 0.5 + (20.2 - 0.5) / 2.0));
 }
 
+/// The report with the region of the group named `name` edited (its
+/// coordinates in millimetres).
+fn with_region(bytes: &[u8], name: &str, edit: &dyn Fn(&mut Vec<f32>)) -> Vec<u8> {
+    fn walk(item: &DataSet, name: &str, edit: &dyn Fn(&mut Vec<f32>)) -> DataSet {
+        let mut out = item.clone();
+        let named = item.items(tag::CONTENT_SEQUENCE).iter().any(|c| {
+            concept(c).is_some_and(|c| c.is(&TRACKING_IDENTIFIER))
+                && c.text(tag::TEXT_VALUE).as_deref() == Some(name)
+        });
+        let content: Vec<DataSet> = item
+            .items(tag::CONTENT_SEQUENCE)
+            .iter()
+            .map(|c| {
+                if named && value_type(c) == "SCOORD3D" {
+                    let mut region = c.clone();
+                    let mut values = c.f32s(tag::GRAPHIC_DATA).unwrap().unwrap();
+                    edit(&mut values);
+                    region.put_f32s(tag::GRAPHIC_DATA, Vr::FL, &values);
+                    region
+                } else {
+                    walk(c, name, edit)
+                }
+            })
+            .collect();
+        if !content.is_empty() {
+            out.put_items(tag::CONTENT_SEQUENCE, content);
+        }
+        out
+    }
+    let file = read(bytes);
+    write(&walk(&file.dataset, name, edit), SOP_CLASS_UID)
+}
+
+#[test]
+fn shapes_edited_by_other_programs_stay_what_they_became() {
+    // A rectangle whose corner was moved is a polygon now; its other
+    // attributes are kept.
+    let bytes = exported().bytes;
+    let doc = parse_for(&bytes, "case", &slide_props()).unwrap();
+    // A corner moved, in the first point and in the one that closes the ring.
+    let edited = with_region(&bytes, "Box", &|v| {
+        v[0] += 0.02;
+        let last = v.len() - 3;
+        v[last] += 0.02;
+    });
+    let doc2 = parse_for(&edited, "case", &slide_props()).unwrap();
+    let box_of = |doc: &ImportDoc| {
+        doc.layers
+            .iter()
+            .flat_map(|l| &l.annotations)
+            .find(|a| a.name == "Box")
+            .unwrap()
+            .clone()
+    };
+    let (before, after) = (box_of(&doc), box_of(&doc2));
+    assert!(matches!(before.geometry, Geometry::Rectangle { .. }));
+    let Geometry::Polygon { exterior, holes } = &after.geometry else {
+        panic!("{:?}", after.geometry)
+    };
+    assert!(exterior.len() == 4 && holes.is_empty());
+    assert_eq!(before.class, after.class);
+    assert_eq!(after.class.as_deref(), Some("Stroma"));
+    // Rounding is not an edit.
+    let nudged = with_region(&bytes, "Box", &|v| {
+        for value in v.iter_mut() {
+            *value += 1e-6;
+        }
+    });
+    let doc3 = parse_for(&nudged, "case", &slide_props()).unwrap();
+    assert!(matches!(box_of(&doc3).geometry, Geometry::Rectangle { .. }));
+    // Polygons of ellipses (on a slide turned against its axes), likewise.
+    let props = props_with(&[
+        "0.8660254037844386",
+        "0.5",
+        "0",
+        "-0.5",
+        "0.8660254037844386",
+        "0",
+    ]);
+    let (slide, classes) = sample();
+    let bytes = export(&slide, &classes, &options(), &props).unwrap().bytes;
+    let doc = parse_for(&bytes, "case", &props).unwrap();
+    let kinds = |doc: &ImportDoc| {
+        doc.layers
+            .iter()
+            .flat_map(|l| &l.annotations)
+            .filter(|a| a.name == "Wide")
+            .map(|a| a.geometry.kind())
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(kinds(&doc), [GeometryKind::Ellipse]);
+    let edited = with_region(&bytes, "Wide", &|v| v[30] += 0.01);
+    let doc2 = parse_for(&edited, "case", &props).unwrap();
+    assert_eq!(kinds(&doc2), [GeometryKind::Polygon]);
+}
+
 #[test]
 fn big_regions_are_written_in_implicit_vr() {
     // 8 000 vertices: 24 000 floats, more than explicit VR's FL holds.
@@ -1392,6 +1488,13 @@ fn slim_report() -> DataSet {
         ("1155720004", "SCT", "Grade 2"),
     ));
     tumor.push(region);
+    let mut derived = code_item_of(
+        "HAS CONCEPT MOD",
+        ("121401", "DCM", "Derivation"),
+        ("373098007", "SCT", "Mean"),
+    );
+    derived.put_text(tag::RELATIONSHIP_TYPE, Vr::CS, "HAS CONCEPT MOD");
+    tumor.push(num("Intensity", "128.5", "[hnsf'U]", vec![derived]));
     tumor.push(num("Area", "12.5", "mm2", vec![]));
     tumor.push(num("Cells", "40", "1", vec![]));
     let mut note = item("CONTAINS", "TEXT", ("121106", "DCM", "Comment"));
@@ -1480,6 +1583,10 @@ fn a_report_of_slim_or_highdicom_is_placed_by_its_frame_of_reference() {
             .map(|(_, v)| v.clone())
     };
     assert_eq!(property(tumor, "Area [mm2]").as_deref(), Some("12.5"));
+    assert_eq!(
+        property(tumor, "Intensity (Mean) [[hnsf'U]]").as_deref(),
+        Some("128.5")
+    );
     assert_eq!(property(tumor, "Cells").as_deref(), Some("40"));
     assert_eq!(property(tumor, "Finding Site").as_deref(), Some("Lung"));
     assert_eq!(property(tumor, "Grade").as_deref(), Some("Grade 2"));
@@ -1947,13 +2054,13 @@ fn unusable_reports_are_refused_with_a_reason() {
         (
             report("1.2.840.10008.5.1.4.1.1.88.11", vec![point()], |_| {}),
             "1.2.840.10008.5.1.4.1.1.88.11",
-            "holds no image annotations",
+            "eov does not read",
         ),
         // Key Object Selection, Radiation Dose SR: other kinds.
         (
             report("1.2.840.10008.5.1.4.1.1.88.59", vec![point()], |_| {}),
             "1.2.840.10008.5.1.4.1.1.88.59",
-            "holds no image annotations",
+            "eov does not read",
         ),
         (
             report(SOP_CLASS_UID, vec![], |_| {}),
