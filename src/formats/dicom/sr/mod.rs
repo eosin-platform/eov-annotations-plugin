@@ -11,11 +11,12 @@
 //! - The root is an Imaging Measurement Report (TID 1500). Its observation
 //!   context (TID 1001) names the person observer (the *Author* setting,
 //!   with the *Organization*) when there is one, and eov as device observer
-//!   (TID 1002–1004); when the slide describes exactly one specimen, the
-//!   specimen is the subject (TID 1006 and 1009: Specimen UID, Specimen
-//!   Identifier, Specimen Container Identifier), else the subject is the
-//!   patient (Slim shows only reports about a specimen). The procedure
-//!   reported is (112703, DCM, "Whole Slide Imaging").
+//!   (TID 1002–1004); when the slide describes exactly one specimen with its
+//!   identifiers, the specimen is the subject (TID 1006 and 1009: Specimen
+//!   UID, Specimen Identifier, Specimen Container Identifier), else the
+//!   subject is the patient (Slim shows only reports about a specimen, and
+//!   needs these three). The procedure reported is (112703, DCM, "Whole
+//!   Slide Imaging").
 //! - Its Imaging Measurements container holds one Planar ROI measurement
 //!   group (TID 1410) per annotation: the annotation's name as Tracking
 //!   Identifier, a Tracking Unique Identifier made from the annotation's
@@ -842,16 +843,16 @@ fn root_content(
             code_item(&SPECIMEN),
         ));
         items.push(uid_item(context, &SPECIMEN_UID, &specimen.uid));
-        if let Some(identifier) = &specimen.identifier {
-            items.push(text_item(context, &SPECIMEN_IDENTIFIER, identifier));
-        }
-        if let Some(container) = &specimen.container {
-            items.push(text_item(
-                context,
-                &SPECIMEN_CONTAINER_IDENTIFIER,
-                container,
-            ));
-        }
+        items.push(text_item(
+            context,
+            &SPECIMEN_IDENTIFIER,
+            &specimen.identifier,
+        ));
+        items.push(text_item(
+            context,
+            &SPECIMEN_CONTAINER_IDENTIFIER,
+            &specimen.container,
+        ));
     }
     items.push(code_value_item(
         "HAS CONCEPT MOD",
@@ -940,7 +941,7 @@ fn notes(losses: &Losses, source: &Source, specimen: bool) -> Vec<String> {
     ));
     if !specimen {
         notes.push(tr!(
-            "The slide does not describe exactly one specimen, so the report is about the patient; viewers that show only reports about a specimen (such as Slim) do not show it."
+            "The slide does not describe exactly one specimen with its identifiers, so the report is about the patient; viewers that show only reports about a specimen (such as Slim) do not show it."
         ));
     }
     if losses.skipped > 0 {

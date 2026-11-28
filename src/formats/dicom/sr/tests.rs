@@ -1253,13 +1253,34 @@ fn reports_about_several_specimens_are_about_the_patient() {
         .any(|c| concept(c).is_some_and(|c| c.meaning == "Subject Class"));
     assert!(!subject);
     assert!(out.notes.join(" ").contains("Slim"), "{:?}", out.notes);
-    // Without a usable Specimen UID, none either.
-    let mut props = slide_props();
-    props.insert(
-        "dicom.SpecimenDescriptionSequence[0].SpecimenUID".into(),
-        "not a uid".into(),
+    // Without a usable Specimen UID, none either; nor without one of the
+    // identifiers that Slim reads from each.
+    for (key, value) in [
+        (
+            "dicom.SpecimenDescriptionSequence[0].SpecimenUID",
+            Some("not a uid"),
+        ),
+        (
+            "dicom.SpecimenDescriptionSequence[0].SpecimenIdentifier",
+            None,
+        ),
+        ("dicom.ContainerIdentifier", None),
+    ] {
+        let mut props = slide_props();
+        props.remove(key);
+        if let Some(value) = value {
+            props.insert(key.to_string(), value.to_string());
+        }
+        assert_eq!(Specimen::of_slide(&props), None, "{key}");
+    }
+    assert_eq!(
+        Specimen::of_slide(&slide_props()),
+        Some(Specimen {
+            uid: "1.2.826.0.1.3680043.10.6".into(),
+            identifier: "BLOCK-1".into(),
+            container: "SLIDE-1".into(),
+        })
     );
-    assert_eq!(Specimen::of_slide(&props), None);
     // And without an author, the device observer alone.
     let mut anonymous = options();
     anonymous.author.clear();

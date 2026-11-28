@@ -228,18 +228,20 @@ impl SlideGeometry {
     }
 }
 
-/// The one specimen a slide shows, the subject of a report about it
-/// (Slim shows only reports about a specimen).
+/// The one specimen a slide shows with its identifiers, the subject of a
+/// report about it (Slim shows only reports about a specimen, and reads
+/// these three from each).
 #[derive(Debug, Clone, PartialEq)]
 pub struct Specimen {
     pub uid: String,
-    pub identifier: Option<String>,
-    pub container: Option<String>,
+    pub identifier: String,
+    pub container: String,
 }
 
 impl Specimen {
-    /// The specimen of a DICOM slide that describes exactly one (with its
-    /// UID); `None` for none or several.
+    /// The specimen of a DICOM slide that describes exactly one with its
+    /// UID, identifier and container identifier (which the VL Whole Slide
+    /// Microscopy IOD requires); `None` otherwise.
     pub fn of_slide(props: &PropertyMap) -> Option<Specimen> {
         let several = props
             .keys()
@@ -247,15 +249,16 @@ impl Specimen {
         if several {
             return None;
         }
-        let uid = text(props, "dicom.SpecimenDescriptionSequence[0].SpecimenUID")
-            .filter(|u| is_uid(u))?;
-        Some(Specimen {
-            uid,
-            identifier: text(
+        let of_sequence = |key: &str| {
+            text(
                 props,
-                "dicom.SpecimenDescriptionSequence[0].SpecimenIdentifier",
-            ),
-            container: text(props, "dicom.ContainerIdentifier"),
+                &format!("dicom.SpecimenDescriptionSequence[0].{key}"),
+            )
+        };
+        Some(Specimen {
+            uid: of_sequence("SpecimenUID").filter(|u| is_uid(u))?,
+            identifier: of_sequence("SpecimenIdentifier")?,
+            container: text(props, "dicom.ContainerIdentifier")?,
         })
     }
 }

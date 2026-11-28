@@ -335,7 +335,8 @@ names and texts are cut to the limits.
     would not stay perpendicular in 32-bit floats; eov reads them back as
     ellipses). The observer is the *Author* setting, with its organization,
     and eov; the subject is the specimen when the slide describes exactly
-    one (Slim shows only reports about a specimen), else the patient.
+    one with its UID, identifier and container identifier (Slim shows only
+    reports about a specimen), else the patient.
   - *What other viewers do not see.* In slide coordinates a TID 1410 region
     cannot be a line, so **lines and arrows are left out** of a report for
     other viewers, and so are holes, descriptions and statuses, which have
