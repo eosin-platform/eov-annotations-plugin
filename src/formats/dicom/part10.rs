@@ -7,7 +7,10 @@
 //!   syntax that encodes the data set that way, such as the compressed
 //!   pixel data syntaxes) or in implicit VR little endian; deflated and
 //!   big-endian data sets are refused. They are written in explicit VR
-//!   little endian, sequences and items with defined lengths.
+//!   little endian, sequences and items with defined lengths, or, for
+//!   values longer than explicit VR's 16-bit lengths allow (a long `FL`
+//!   list), in implicit VR little endian ([`write_implicit`]), sequences
+//!   and items with undefined lengths.
 //! - Sequences and their items may have defined or undefined lengths. An
 //!   explicit VR `UN` element of undefined length is a sequence encoded in
 //!   implicit VR (PS3.5 6.2.2), and so is a defined-length `UN` element of
@@ -65,14 +68,16 @@ pub const IMPLEMENTATION_VERSION_NAME: Tag = Tag(0x0002, 0x0013);
 
 /// The sequences an implicit VR data set is read into (implicit VR has no
 /// VRs, so these are known by their tags): the ones of annotation objects
-/// and the common ones around them.
+/// and structured reports, and the common ones around them.
 pub const SEQUENCES: &[Tag] = &[
     Tag(0x0008, 0x0110), // Coding Scheme Identification Sequence
     Tag(0x0008, 0x1032), // Procedure Code Sequence
+    Tag(0x0008, 0x103F), // Series Description Code Sequence
     Tag(0x0008, 0x1111), // Referenced Performed Procedure Step Sequence
     Tag(0x0008, 0x1115), // Referenced Series Sequence
     Tag(0x0008, 0x1140), // Referenced Image Sequence
     Tag(0x0008, 0x114A), // Referenced Instance Sequence
+    Tag(0x0008, 0x1199), // Referenced SOP Sequence
     Tag(0x0008, 0x1200), // Studies Containing Other Referenced Instances Sequence
     Tag(0x0008, 0x2218), // Anatomic Region Sequence
     Tag(0x0008, 0x2220), // Anatomic Region Modifier Sequence
@@ -86,7 +91,22 @@ pub const SEQUENCES: &[Tag] = &[
     Tag(0x0040, 0x0560), // Specimen Description Sequence
     Tag(0x0040, 0x08EA), // Measurement Units Code Sequence
     Tag(0x0040, 0xA043), // Concept Name Code Sequence
+    Tag(0x0040, 0xA073), // Verifying Observer Sequence
+    Tag(0x0040, 0xA078), // Author Observer Sequence
+    Tag(0x0040, 0xA07A), // Participant Sequence
+    Tag(0x0040, 0xA07C), // Custodial Organization Sequence
+    Tag(0x0040, 0xA088), // Verifying Observer Identification Code Sequence
     Tag(0x0040, 0xA168), // Concept Code Sequence
+    Tag(0x0040, 0xA170), // Purpose of Reference Code Sequence
+    Tag(0x0040, 0xA300), // Measured Value Sequence
+    Tag(0x0040, 0xA301), // Numeric Value Qualifier Code Sequence
+    Tag(0x0040, 0xA360), // Predecessor Documents Sequence
+    Tag(0x0040, 0xA370), // Referenced Request Sequence
+    Tag(0x0040, 0xA372), // Performed Procedure Code Sequence
+    Tag(0x0040, 0xA375), // Current Requested Procedure Evidence Sequence
+    Tag(0x0040, 0xA385), // Pertinent Other Evidence Sequence
+    Tag(0x0040, 0xA504), // Content Template Sequence
+    Tag(0x0040, 0xA525), // Identical Documents Sequence
     Tag(0x0040, 0xA730), // Content Sequence
     Tag(0x0066, 0x002F), // Algorithm Family Code Sequence
     Tag(0x0066, 0x0030), // Algorithm Name Code Sequence
@@ -872,9 +892,73 @@ fn encode_dataset(dataset: &DataSet, out: &mut Vec<u8>) -> Result<(), String> {
     Ok(())
 }
 
+/// An element in implicit VR little endian: values with 32-bit lengths,
+/// sequences and items with undefined lengths (so that any reader takes
+/// them for sequences, whether or not it knows the tag).
+fn encode_element_implicit(tag: Tag, element: &Element, out: &mut Vec<u8>) -> Result<(), String> {
+    let marker = |out: &mut Vec<u8>, tag: Tag, length: u32| {
+        out.extend_from_slice(&tag.0.to_le_bytes());
+        out.extend_from_slice(&tag.1.to_le_bytes());
+        out.extend_from_slice(&length.to_le_bytes());
+    };
+    match &element.value {
+        Value::Bytes(bytes) => {
+            let padded = bytes.len() + bytes.len() % 2;
+            let length = u32::try_from(padded)
+                .ok()
+                .filter(|l| *l != UNDEFINED)
+                .ok_or_else(|| format!("{tag} is too long for a DICOM element"))?;
+            marker(out, tag, length);
+            out.extend_from_slice(bytes);
+            if bytes.len() % 2 == 1 {
+                out.push(element.vr.padding());
+            }
+        }
+        Value::Items(items) => {
+            marker(out, tag, UNDEFINED);
+            for item in items {
+                marker(out, ITEM, UNDEFINED);
+                for (tag, element) in &item.elements {
+                    encode_element_implicit(*tag, element, out)?;
+                }
+                marker(out, ITEM_DELIMITATION, 0);
+            }
+            marker(out, SEQUENCE_DELIMITATION, 0);
+        }
+    }
+    Ok(())
+}
+
+/// Whether every value of `dataset` (and of its sequences) fits the 16-bit
+/// length that explicit VR gives most value representations (65 534
+/// bytes); a longer value, such as a long `FL` list, needs implicit VR.
+pub fn fits_explicit(dataset: &DataSet) -> bool {
+    dataset
+        .elements
+        .values()
+        .all(|element| match &element.value {
+            Value::Bytes(bytes) => {
+                element.vr.has_long_length()
+                    || bytes.len() + bytes.len() % 2 <= usize::from(u16::MAX - 1)
+            }
+            Value::Items(items) => items.iter().all(fits_explicit),
+        })
+}
+
 /// A Part 10 file: preamble, `DICM`, the file meta group and `dataset` in
 /// explicit VR little endian.
 pub fn write(meta: &FileMeta<'_>, dataset: &DataSet) -> Result<Vec<u8>, String> {
+    write_as(meta, dataset, Syntax::ExplicitLittle)
+}
+
+/// A Part 10 file whose data set is in implicit VR little endian (the file
+/// meta group is explicit VR, as always), for data sets that do not
+/// [`fits_explicit`].
+pub fn write_implicit(meta: &FileMeta<'_>, dataset: &DataSet) -> Result<Vec<u8>, String> {
+    write_as(meta, dataset, Syntax::ImplicitLittle)
+}
+
+fn write_as(meta: &FileMeta<'_>, dataset: &DataSet, syntax: Syntax) -> Result<Vec<u8>, String> {
     let mut group = DataSet::default();
     group.put_bytes(FILE_META_INFORMATION_VERSION, Vr::OB, vec![0x00, 0x01]);
     group.put_text(MEDIA_STORAGE_SOP_CLASS_UID, Vr::UI, meta.sop_class_uid);
@@ -883,7 +967,14 @@ pub fn write(meta: &FileMeta<'_>, dataset: &DataSet) -> Result<Vec<u8>, String> 
         Vr::UI,
         meta.sop_instance_uid,
     );
-    group.put_text(TRANSFER_SYNTAX_UID, Vr::UI, EXPLICIT_VR_LITTLE_ENDIAN);
+    group.put_text(
+        TRANSFER_SYNTAX_UID,
+        Vr::UI,
+        match syntax {
+            Syntax::ExplicitLittle => EXPLICIT_VR_LITTLE_ENDIAN,
+            Syntax::ImplicitLittle => IMPLICIT_VR_LITTLE_ENDIAN,
+        },
+    );
     group.put_text(
         IMPLEMENTATION_CLASS_UID,
         Vr::UI,
@@ -908,7 +999,14 @@ pub fn write(meta: &FileMeta<'_>, dataset: &DataSet) -> Result<Vec<u8>, String> 
         &mut out,
     )?;
     out.extend_from_slice(&body);
-    encode_dataset(dataset, &mut out)?;
+    match syntax {
+        Syntax::ExplicitLittle => encode_dataset(dataset, &mut out)?,
+        Syntax::ImplicitLittle => {
+            for (tag, element) in &dataset.elements {
+                encode_element_implicit(*tag, element, &mut out)?;
+            }
+        }
+    }
     Ok(out)
 }
 
@@ -1281,6 +1379,69 @@ mod tests {
     fn values_too_long_for_their_vr_are_refused() {
         let mut ds = DataSet::new();
         ds.put_text(Tag(0x0010, 0x0010), Vr::LO, &"x".repeat(70_000));
+        assert!(!fits_explicit(&ds));
         assert!(write(&META, &ds).is_err());
+    }
+
+    #[test]
+    fn long_short_vr_values_are_written_in_implicit_vr() {
+        // 20 000 32-bit floats (80 000 bytes) do not fit explicit VR's FL,
+        // nested in a sequence as the Graphic Data of an SR content item.
+        let floats: Vec<f32> = (0..20_000).map(|i| i as f32 * 0.25).collect();
+        let mut item = DataSet::new();
+        item.put_f32s(Tag(0x0070, 0x0022), Vr::FL, &floats);
+        item.put_text(Tag(0x0070, 0x0023), Vr::CS, "POLYGON");
+        let mut code = DataSet::new();
+        code.put_text(Tag(0x0008, 0x0104), Vr::LO, "Image Region");
+        item.put_items(Tag(0x0040, 0xA043), vec![code]);
+        let mut ds = sample();
+        ds.put_items(Tag(0x0040, 0xA730), vec![item, DataSet::new()]);
+        ds.put_items(Tag(0x0040, 0xA372), vec![]);
+        assert!(fits_explicit(&sample()));
+        assert!(!fits_explicit(&ds));
+        assert!(write(&META, &ds).unwrap_err().contains("65 534"));
+        let bytes = write_implicit(&META, &ds).unwrap();
+        assert_eq!(bytes.len() % 2, 0);
+        let file = read(&bytes).unwrap();
+        assert_eq!(file.syntax, Syntax::ImplicitLittle);
+        assert_eq!(
+            file.meta.text(TRANSFER_SYNTAX_UID).as_deref(),
+            Some(IMPLICIT_VR_LITTLE_ENDIAN)
+        );
+        let read_ds = &file.dataset;
+        let items = read_ds.items(Tag(0x0040, 0xA730));
+        assert_eq!(items.len(), 2);
+        assert_eq!(items[0].f32s(Tag(0x0070, 0x0022)).unwrap().unwrap(), floats);
+        assert_eq!(
+            items[0].text(Tag(0x0070, 0x0023)).as_deref(),
+            Some("POLYGON")
+        );
+        assert_eq!(
+            items[0].items(Tag(0x0040, 0xA043))[0]
+                .text(Tag(0x0008, 0x0104))
+                .as_deref(),
+            Some("Image Region")
+        );
+        assert!(items[1].is_empty());
+        // An empty sequence stays one, and the rest reads as before.
+        assert!(read_ds.contains(Tag(0x0040, 0xA372)));
+        assert!(read_ds.items(Tag(0x0040, 0xA372)).is_empty());
+        let groups = read_ds.items(Tag(0x006A, 0x0002));
+        assert_eq!(groups.len(), 2);
+        assert_eq!(
+            groups[0].f32s(Tag(0x0066, 0x0016)).unwrap().unwrap(),
+            vec![0.5, 1.5, 2.25, 3.0]
+        );
+        assert_eq!(groups[0].uint(Tag(0x0040, 0xA180)), Some(7));
+        // Implicit VR has no VRs: the private text reads as UN, trimmed
+        // like other texts.
+        assert_eq!(
+            read_ds.text(Tag(0x0077, 0x1001)).as_deref(),
+            Some("leading space kept")
+        );
+        // Truncated anywhere, it never panics.
+        for end in (0..bytes.len()).step_by(97) {
+            let _ = read(&bytes[..end]);
+        }
     }
 }
