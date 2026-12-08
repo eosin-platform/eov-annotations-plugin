@@ -286,6 +286,7 @@ fn interactions(
     step("Data", "tab-changed", vec![json!(3)], report);
     step("Import…", "menu", vec![json!("import")], report);
     step("Back up…", "menu", vec![json!("backup")], report);
+    step("DICOM SR…", "menu", vec![json!("export-dicom-sr")], report);
     step("Classes", "tab-changed", vec![json!(1)], report);
     step("New class", "class-new", vec![], report);
     step("Layers", "tab-changed", vec![json!(0)], report);

@@ -640,6 +640,27 @@ pub fn export_imagescope(slide: &ExportSlide, classes: &[Class]) -> String {
 mod tests {
     use super::*;
 
+    /// XML files come from anywhere: elements nested thousands deep must not
+    /// overflow the stack of the thread that imports them.
+    #[test]
+    fn deeply_nested_files_do_not_overflow_the_stack() {
+        let depth = 100_000;
+        let xml = format!(
+            "<ASAP_Annotations>{}{}</ASAP_Annotations>",
+            "<a>".repeat(depth),
+            "</a>".repeat(depth)
+        );
+        std::thread::Builder::new()
+            .stack_size(1024 * 1024)
+            .spawn(move || {
+                // Read or refused, but not aborted.
+                let _ = parse(&xml, "deep");
+            })
+            .unwrap()
+            .join()
+            .expect("no stack overflow");
+    }
+
     const ASAP: &str = r##"<?xml version="1.0"?>
 <ASAP_Annotations>
   <Annotations>

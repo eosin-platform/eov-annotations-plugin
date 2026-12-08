@@ -22,18 +22,20 @@ msgstr "Anotacije"
 msgctxt "plugin.toml"
 msgid ""
 "Point, region, line and text annotations with reusable classes, cell "
-"counting, HPF fields and measurements; GeoJSON (QuPath) import and export, "
-"ASAP and Aperio ImageScope XML import."
+"counting, HPF fields and measurements; imports and exports GeoJSON (QuPath), "
+"ASAP and Aperio ImageScope XML and DICOM annotations (bulk annotations and "
+"structured reports), and imports Hamamatsu NDPA."
 msgstr ""
 "Anotacije s točkami, območji, črtami in besedilom ter razredi za večkratno "
-"uporabo, štetje celic, polja HPF in meritve; uvoz in izvoz GeoJSON (QuPath) "
-"ter uvoz XML iz programov ASAP in Aperio ImageScope."
+"uporabo, štetje celic, polja HPF in meritve; uvoz in izvoz GeoJSON (QuPath), "
+"XML programov ASAP in Aperio ImageScope ter anotacij DICOM (množične "
+"anotacije in strukturirana poročila), uvoz Hamamatsu NDPA."
 
 #: src/actions.rs:23
 msgid "The annotations of this slide are still loading; try again in a moment."
 msgstr "Anotacije tega preparata se še nalagajo; poskusite znova čez trenutek."
 
-#: src/actions.rs:27 src/sidebar.rs:1390 src/sidebar.rs:1474
+#: src/actions.rs:27 src/sidebar.rs:1393 src/sidebar.rs:1477
 msgid "That layer no longer exists."
 msgstr "Ta plast ne obstaja več."
 
@@ -41,11 +43,11 @@ msgstr "Ta plast ne obstaja več."
 msgid "That annotation no longer exists."
 msgstr "Ta anotacija ne obstaja več."
 
-#: src/actions.rs:35 src/sidebar.rs:1605
+#: src/actions.rs:35 src/sidebar.rs:1608
 msgid "That class no longer exists."
 msgstr "Ta razred ne obstaja več."
 
-#: src/actions.rs:39 src/transfer.rs:648 src/transfer.rs:658
+#: src/actions.rs:39 src/transfer.rs:655 src/transfer.rs:665
 msgid "Layer \"{}\" is locked."
 msgstr "Plast »{}« je zaklenjena."
 
@@ -84,7 +86,7 @@ msgstr ""
 msgid "Count cell"
 msgstr "Štetje celice"
 
-#: src/actions.rs:218 src/lib.rs:613
+#: src/actions.rs:218 src/lib.rs:614
 msgid "Add point"
 msgstr "Dodajanje točke"
 
@@ -322,7 +324,7 @@ msgstr "Nastavitev bližnjice razreda"
 msgid "Change class colour"
 msgstr "Sprememba barve razreda"
 
-#: src/actions.rs:1190 src/sidebar.rs:1358
+#: src/actions.rs:1190 src/sidebar.rs:1361
 msgid "\"{}\" is not a colour."
 msgstr "»{}« ni barva."
 
@@ -334,7 +336,7 @@ msgstr "Brisanje razreda"
 msgid "Delete class \"{}\""
 msgstr "Brisanje razreda »{}«"
 
-#: src/actions.rs:1243 src/lib.rs:96 src/overlay.rs:164 src/sidebar.rs:151
+#: src/actions.rs:1243 src/lib.rs:97 src/overlay.rs:164 src/sidebar.rs:151
 #: src/sidebar.rs:384
 msgid "Unclassified"
 msgstr "Nerazvrščeno"
@@ -683,7 +685,7 @@ msgstr[3] ""
 #. Translators: a number of annotations on its own, in two texts: {annotations} in
 #. "Upgraded the annotation database from the pre-1.0 format: {slides}, {annotations}, …"
 #. and {ours} in "This slide's visible layers ({ours}) against the {n} annotations in {name}, …".
-#: src/db/mod.rs:153 src/state.rs:516
+#: src/db/mod.rs:153 src/state.rs:518
 msgid "{n} annotation"
 msgid_plural "{n} annotations"
 msgstr[0] "{n} anotacija"
@@ -712,23 +714,23 @@ msgstr "datoteke {file} ni mogoče prebrati: {error}"
 msgid "{file} is {size} MB; imports are limited to {limit} MB"
 msgstr "{file} ima {size} MB; uvoz je omejen na {limit} MB"
 
-#: src/formats/dicom/mod.rs:605
+#: src/formats/dicom/mod.rs:640
 msgid "There are too many coordinates for one DICOM annotation group."
 msgstr "Za eno skupino anotacij DICOM je preveč koordinat."
 
-#: src/formats/dicom/mod.rs:674
+#: src/formats/dicom/mod.rs:709
 msgid "There are too many annotation groups."
 msgstr "Skupin anotacij je preveč."
 
-#: src/formats/dicom/mod.rs:695
+#: src/formats/dicom/mod.rs:730
 msgid "There are too many annotations in one group."
 msgstr "V eni skupini je preveč anotacij."
 
-#: src/formats/dicom/mod.rs:736
+#: src/formats/dicom/mod.rs:771 src/formats/dicom/sr/mod.rs:537
 msgid "The slide has no annotations to export."
 msgstr "Preparat nima anotacij za izvoz."
 
-#: src/formats/dicom/mod.rs:872
+#: src/formats/dicom/mod.rs:907 src/formats/dicom/sr/mod.rs:897
 msgid ""
 "It refers to this slide's DICOM image (series {}) and joins its study; the "
 "patient and study attributes are the slide's."
@@ -737,7 +739,7 @@ msgstr ""
 "pridruži njeni študiji; atributi pacienta in študije so prevzeti od "
 "preparata."
 
-#: src/formats/dicom/mod.rs:876
+#: src/formats/dicom/mod.rs:911
 msgid ""
 "This slide is not a DICOM image, so the file refers to no image: it is a "
 "study of its own with empty patient attributes, and DICOM viewers cannot "
@@ -750,7 +752,7 @@ msgstr ""
 #. Translators: an item of the list in "DICOM bulk annotations cannot
 #. hold {}: …"; {regions} is "in 1 region" or "in 2 regions"; "drawn
 #. without it/them": other viewers draw these regions without their holes.
-#: src/formats/dicom/mod.rs:886
+#: src/formats/dicom/mod.rs:921 src/formats/dicom/sr/mod.rs:906
 msgid "{n} hole {regions} (drawn without it)"
 msgid_plural "{n} holes {regions} (drawn without them)"
 msgstr[0] "{n} luknja {regions} (narisano brez nje)"
@@ -759,7 +761,7 @@ msgstr[2] "{n} luknje {regions} (narisano brez njih)"
 msgstr[3] "{n} lukenj {regions} (narisano brez njih)"
 
 #. Translators: in "{n} holes {regions} (drawn without them)".
-#: src/formats/dicom/mod.rs:890
+#: src/formats/dicom/mod.rs:925 src/formats/dicom/sr/mod.rs:910
 msgid "in {n} region"
 msgid_plural "in {n} regions"
 msgstr[0] "v {n} območju"
@@ -768,7 +770,7 @@ msgstr[2] "v {n} območjih"
 msgstr[3] "v {n} območjih"
 
 #. Translators: an item of the list in "DICOM bulk annotations cannot hold {}: …".
-#: src/formats/dicom/mod.rs:897
+#: src/formats/dicom/mod.rs:932
 msgid "the text of {n} text label (written as points)"
 msgid_plural "the text of {n} text labels (written as points)"
 msgstr[0] "besedilo {n} besedilne oznake (zapisano kot točke)"
@@ -777,7 +779,7 @@ msgstr[2] "besedilo {n} besedilnih oznak (zapisano kot točke)"
 msgstr[3] "besedilo {n} besedilnih oznak (zapisano kot točke)"
 
 #. Translators: an item of the list in "DICOM bulk annotations cannot hold {}: …".
-#: src/formats/dicom/mod.rs:904
+#: src/formats/dicom/mod.rs:939
 msgid "the heads of {n} arrow (written as lines)"
 msgid_plural "the heads of {n} arrows (written as lines)"
 msgstr[0] "konica {n} puščice (zapisana kot črte)"
@@ -786,7 +788,7 @@ msgstr[2] "konice {n} puščic (zapisane kot črte)"
 msgstr[3] "konice {n} puščic (zapisane kot črte)"
 
 #. Translators: an item of the list in "DICOM bulk annotations cannot hold {}: …".
-#: src/formats/dicom/mod.rs:911
+#: src/formats/dicom/mod.rs:946
 msgid "the names, descriptions and statuses of {n} annotation"
 msgid_plural "the names, descriptions and statuses of {n} annotations"
 msgstr[0] "imena, opisi in stanja {n} anotacije"
@@ -796,7 +798,7 @@ msgstr[3] "imena, opisi in stanja {n} anotacij"
 
 #. Translators: {} lists what is lost, such as "the heads of 2 arrows (written
 #. as lines) and the text of 1 text label (written as points)".
-#: src/formats/dicom/mod.rs:919
+#: src/formats/dicom/mod.rs:954
 msgid ""
 "DICOM bulk annotations cannot hold {}: other viewers do not see them, but "
 "eov reads them back from its private attributes."
@@ -805,7 +807,7 @@ msgstr ""
 "pregledovalniki tega ne vidijo, eov pa to obnovi iz svojih zasebnih "
 "atributov."
 
-#: src/formats/dicom/mod.rs:924
+#: src/formats/dicom/mod.rs:959
 msgid ""
 "Each layer, class and kind of shape is a group labelled with its class (or "
 "its layer). Authors, comments, properties and times are not exported (eov "
@@ -815,7 +817,7 @@ msgstr ""
 "svojim razredom (ali plastjo). Avtorji, komentarji, lastnosti in časovni "
 "žigi se ne izvozijo (eov JSON ohrani vse)."
 
-#: src/formats/dicom/mod.rs:928
+#: src/formats/dicom/mod.rs:963 src/formats/dicom/sr/mod.rs:949
 msgid ""
 "{n} annotation with too few points or unusable coordinates was left out."
 msgid_plural ""
@@ -834,16 +836,20 @@ msgstr[3] ""
 "izpuščenih."
 
 #. Translators: the end of a list, "a, b and c": {first} is "a, b".
-#: src/formats/dicom/mod.rs:943
+#: src/formats/dicom/mod.rs:978
 msgid "{first} and {last}"
 msgstr "{first} in {last}"
 
 #. Translators: between the items of a list ("a, b and c").
-#: src/formats/dicom/mod.rs:946
+#: src/formats/dicom/mod.rs:981
 msgid ", "
 msgstr ", "
 
-#: src/formats/dicom/mod.rs:978
+#: src/formats/dicom/mod.rs:1021
+msgid "Made for this slide (its DICOM frame of reference)."
+msgstr "Ustvarjeno za ta preparat (njegov referenčni okvir DICOM)."
+
+#: src/formats/dicom/mod.rs:1029
 msgid ""
 "Made for a DICOM slide; this one is not a DICOM image, so whether the "
 "annotations belong to it cannot be checked. Coordinates are taken as level-0 "
@@ -853,15 +859,15 @@ msgstr ""
 "preveriti, ali anotacije spadajo k njemu. Koordinate se upoštevajo kot "
 "slikovne pike ravni 0 tega preparata."
 
-#: src/formats/dicom/mod.rs:987
+#: src/formats/dicom/mod.rs:1038
 msgid "Made for this slide (its DICOM image)."
 msgstr "Ustvarjeno za ta preparat (njegovo sliko DICOM)."
 
-#: src/formats/dicom/mod.rs:994
+#: src/formats/dicom/mod.rs:1045
 msgid "Made for this slide (its DICOM series)."
 msgstr "Ustvarjeno za ta preparat (njegovo serijo DICOM)."
 
-#: src/formats/dicom/mod.rs:998
+#: src/formats/dicom/mod.rs:1049
 msgid ""
 "Made for another image of this slide's DICOM series (another resolution "
 "level?), whose pixels may not be level-0 pixels."
@@ -869,54 +875,47 @@ msgstr ""
 "Ustvarjeno za drugo sliko serije DICOM tega preparata (drugo raven "
 "ločljivosti?), katere slikovne pike morda niso slikovne pike ravni 0."
 
-#: src/formats/dicom/mod.rs:1005
+#: src/formats/dicom/mod.rs:1056
 msgid "Made for a different DICOM slide (it refers to other images)."
 msgstr "Ustvarjeno za drug preparat DICOM (sklicuje se na druge slike)."
 
-#: src/formats/dicom/mod.rs:1014
+#: src/formats/dicom/mod.rs:1066
 msgid ""
 "This DICOM file is a slide image (VL Whole Slide Microscopy), not "
 "annotations: open it as a slide. Annotations are read from Microscopy Bulk "
-"Simple Annotations objects (modality ANN)."
+"Simple Annotations (modality ANN) and structured reports (modality SR)."
 msgstr ""
 "Ta datoteka DICOM je slika preparata (VL Whole Slide Microscopy), ne "
 "anotacije: odprite jo kot preparat. Anotacije se berejo iz objektov "
-"Microscopy Bulk Simple Annotations (modaliteta ANN)."
+"Microscopy Bulk Simple Annotations (modaliteta ANN) in strukturiranih "
+"poročil (modaliteta SR)."
 
-#: src/formats/dicom/mod.rs:1018
-msgid ""
-"This DICOM file is a structured report (SR). eov reads DICOM annotations "
-"from Microscopy Bulk Simple Annotations objects (modality ANN), not from "
-"structured reports."
-msgstr ""
-"Ta datoteka DICOM je strukturirano poročilo (SR). eov bere anotacije DICOM "
-"iz objektov Microscopy Bulk Simple Annotations (modaliteta ANN), ne iz "
-"strukturiranih poročil."
-
-#: src/formats/dicom/mod.rs:1021
+#: src/formats/dicom/mod.rs:1069
 msgid "This DICOM file does not say what it holds (it has no SOP Class UID)."
 msgstr "Ta datoteka DICOM ne navaja, kaj vsebuje (nima SOP Class UID)."
 
-#: src/formats/dicom/mod.rs:1024
+#: src/formats/dicom/mod.rs:1072
 msgid ""
 "This DICOM file is not an annotation object (SOP class {}); eov reads "
-"Microscopy Bulk Simple Annotations (modality ANN)."
+"Microscopy Bulk Simple Annotations (modality ANN) and structured reports "
+"(modality SR)."
 msgstr ""
 "Ta datoteka DICOM ni objekt anotacij (razred SOP {}); eov bere objekte "
-"Microscopy Bulk Simple Annotations (modaliteta ANN)."
+"Microscopy Bulk Simple Annotations (modaliteta ANN) in strukturirana "
+"poročila (modaliteta SR)."
 
-#: src/formats/dicom/mod.rs:1047
+#: src/formats/dicom/mod.rs:1095
 msgid "eov's private description of the slide is unreadable and was ignored."
 msgstr ""
 "Zasebnega opisa preparata, ki ga je zapisal eov, ni mogoče prebrati, zato je "
 "bil prezrt."
 
 #. Translators: {} says what is wrong with the file, in English.
-#: src/formats/dicom/mod.rs:1080
+#: src/formats/dicom/mod.rs:1142
 msgid "The DICOM file cannot be read: {}."
 msgstr "Datoteke DICOM ni mogoče prebrati: {}."
 
-#: src/formats/dicom/mod.rs:1099
+#: src/formats/dicom/mod.rs:1164
 msgid ""
 "This file holds 3D annotations: their coordinates are millimetres in the "
 "slide's frame of reference (DICOM SCOORD3D), and eov places annotations by "
@@ -927,7 +926,7 @@ msgstr ""
 "slikovnih pikah ravni 0. Uvoziti je mogoče samo 2D-anotacije (v slikovnih "
 "pikah)."
 
-#: src/formats/dicom/mod.rs:1104
+#: src/formats/dicom/mod.rs:1169
 msgid ""
 "The file does not say whether its coordinates are 2D or 3D (Annotation "
 "Coordinate Type is missing)."
@@ -935,14 +934,14 @@ msgstr ""
 "Datoteka ne navaja, ali so njene koordinate 2D ali 3D (manjka Annotation "
 "Coordinate Type)."
 
-#: src/formats/dicom/mod.rs:1109
+#: src/formats/dicom/mod.rs:1174
 msgid ""
 "The file's coordinates are of an unknown type (\"{}\"); 2D annotations can "
 "be imported."
 msgstr ""
 "Koordinate datoteke so neznane vrste (»{}«); uvoziti je mogoče 2D-anotacije."
 
-#: src/formats/dicom/mod.rs:1126
+#: src/formats/dicom/mod.rs:1191
 msgid ""
 "The annotations' pixel coordinates are relative to single frames (tiles) of "
 "the image (Pixel Origin Interpretation FRAME), which eov cannot place; "
@@ -953,7 +952,7 @@ msgstr ""
 "umestiti; uvoziti je mogoče koordinate, ki se nanašajo na celotno sliko "
 "(VOLUME)."
 
-#: src/formats/dicom/mod.rs:1130
+#: src/formats/dicom/mod.rs:1195 src/formats/dicom/sr/mod.rs:1843
 msgid ""
 "Unknown pixel origin interpretation \"{}\"; coordinates are taken relative "
 "to the whole image."
@@ -961,11 +960,11 @@ msgstr ""
 "Neznana interpretacija izhodišča slikovnih pik »{}«; koordinate se "
 "upoštevajo glede na celotno sliko."
 
-#: src/formats/dicom/mod.rs:1136
+#: src/formats/dicom/mod.rs:1201
 msgid "The DICOM file has no annotation groups."
 msgstr "Datoteka DICOM nima skupin anotacij."
 
-#: src/formats/dicom/mod.rs:1146
+#: src/formats/dicom/mod.rs:1211 src/formats/dicom/sr/mod.rs:1854
 msgid ""
 "{n} rectangle or ellipse not aligned with the image axes became a polygon."
 msgid_plural ""
@@ -983,20 +982,20 @@ msgstr[3] ""
 "{n} oblik (pravokotniki in elipse), ki niso poravnane z osema slike, je bilo "
 "pretvorjenih v mnogokotnike."
 
-#: src/formats/dicom/mod.rs:1178
+#: src/formats/dicom/mod.rs:1243
 msgid "annotation group with lines or polygons without a point index list"
 msgstr "skupina anotacij s črtami ali mnogokotniki brez seznama indeksov točk"
 
-#: src/formats/dicom/mod.rs:1182
+#: src/formats/dicom/mod.rs:1247
 msgid "annotation group with an unreadable point index list"
 msgstr "skupina anotacij z neberljivim seznamom indeksov točk"
 
-#: src/formats/dicom/mod.rs:1197
+#: src/formats/dicom/mod.rs:1262
 msgid "annotation group with lines or polygons with an empty point index list"
 msgstr ""
 "skupina anotacij s črtami ali mnogokotniki s praznim seznamom indeksov točk"
 
-#: src/formats/dicom/mod.rs:1211
+#: src/formats/dicom/mod.rs:1276
 msgid ""
 "The point index list of \"{}\" counts points rather than coordinate values; "
 "it was read that way."
@@ -1004,7 +1003,7 @@ msgstr ""
 "Seznam indeksov točk skupine »{}« šteje točke namesto koordinatnih "
 "vrednosti; tako je bil tudi prebran."
 
-#: src/formats/dicom/mod.rs:1217
+#: src/formats/dicom/mod.rs:1282
 msgid ""
 "annotation group with a point index list that does not fit its coordinates"
 msgstr ""
@@ -1012,44 +1011,44 @@ msgstr ""
 "koordinatami"
 
 #. Translators: a reason why a measurement of an imported file was skipped.
-#: src/formats/dicom/mod.rs:1333
+#: src/formats/dicom/mod.rs:1398
 msgid "measurement without values"
 msgstr "meritev brez vrednosti"
 
-#: src/formats/dicom/mod.rs:1340
+#: src/formats/dicom/mod.rs:1405
 msgid "measurement with unreadable values"
 msgstr "meritev z neberljivimi vrednostmi"
 
-#: src/formats/dicom/mod.rs:1352
+#: src/formats/dicom/mod.rs:1417
 msgid "measurement that does not match its annotations"
 msgstr "meritev, ki se ne ujema s svojimi anotacijami"
 
 #. Translators: a reason why a group of an imported file was skipped.
-#: src/formats/dicom/mod.rs:1398
+#: src/formats/dicom/mod.rs:1463
 msgid "annotation group without coordinates"
 msgstr "skupina anotacij brez koordinat"
 
-#: src/formats/dicom/mod.rs:1402
+#: src/formats/dicom/mod.rs:1467
 msgid "annotation group with unreadable coordinates"
 msgstr "skupina anotacij z neberljivimi koordinatami"
 
-#: src/formats/dicom/mod.rs:1408
+#: src/formats/dicom/mod.rs:1473
 msgid "annotation group whose coordinates are not (column, row) pairs"
 msgstr "skupina anotacij, katere koordinate niso pari (stolpec, vrstica)"
 
-#: src/formats/dicom/mod.rs:1426
+#: src/formats/dicom/mod.rs:1491
 msgid "rectangles or ellipses without four points each"
 msgstr "pravokotniki ali elipse, ki nimajo po štirih točk"
 
-#: src/formats/dicom/mod.rs:1439
+#: src/formats/dicom/mod.rs:1504
 msgid "annotation group without a graphic type"
 msgstr "skupina anotacij brez grafične vrste"
 
-#: src/formats/dicom/mod.rs:1443
+#: src/formats/dicom/mod.rs:1508
 msgid "annotation group of graphic type {}"
 msgstr "skupina anotacij grafične vrste {}"
 
-#: src/formats/dicom/mod.rs:1451
+#: src/formats/dicom/mod.rs:1516
 msgid ""
 "\"{name}\" says it has {n} annotation, but its coordinates hold {held}; the "
 "coordinates were read."
@@ -1069,7 +1068,7 @@ msgstr[3] ""
 "»{name}« navaja {n} anotacij, koordinate pa jih vsebujejo {held}; upoštevane "
 "so bile koordinate."
 
-#: src/formats/dicom/mod.rs:1463
+#: src/formats/dicom/mod.rs:1528
 msgid ""
 "eov's private attributes of \"{}\" are unreadable; the group was read from "
 "its DICOM attributes alone."
@@ -1077,13 +1076,220 @@ msgstr ""
 "Zasebnih atributov eov za »{}« ni mogoče prebrati; skupina je bila prebrana "
 "samo iz atributov DICOM."
 
-#: src/formats/dicom/mod.rs:1529
+#: src/formats/dicom/mod.rs:1594 src/formats/dicom/sr/mod.rs:1479
 msgid "annotations beyond the limit of {} per file"
 msgstr "anotacije nad omejitvijo {} na datoteko"
 
-#: src/formats/dicom/mod.rs:1537
+#: src/formats/dicom/mod.rs:1602 src/formats/dicom/sr/mod.rs:1147
+#: src/formats/dicom/sr/mod.rs:1422
 msgid "annotation with non-finite coordinates"
 msgstr "anotacija z nekončnimi koordinatami"
+
+#: src/formats/dicom/sr/mod.rs:347
+msgid ""
+"A DICOM structured report places annotations in the slide coordinates "
+"(millimetres) of a DICOM slide, and this slide is not a DICOM image. Export "
+"DICOM bulk annotations or eov JSON instead."
+msgstr ""
+"Strukturirano poročilo DICOM postavlja anotacije v koordinate stekla "
+"preparata (milimetri) preparata DICOM, ta preparat pa ni slika DICOM. "
+"Namesto tega izvozite množične anotacije DICOM ali eov JSON."
+
+#. Translators: {} is the name of a DICOM attribute, in English
+#. ("Image Orientation (Slide)").
+#: src/formats/dicom/sr/mod.rs:352
+msgid ""
+"A DICOM structured report places annotations in the slide coordinates "
+"(millimetres) of a DICOM slide, and this slide does not give a usable {}. "
+"Export DICOM bulk annotations instead."
+msgstr ""
+"Strukturirano poročilo DICOM postavlja anotacije v koordinate stekla "
+"preparata (milimetri) preparata DICOM, ta preparat pa ne daje uporabnega "
+"atributa {}. Namesto tega izvozite množične anotacije DICOM."
+
+#: src/formats/dicom/sr/mod.rs:651
+msgid ""
+"None of the slide's annotations can be a region of a DICOM structured report "
+"(lines and arrows cannot). Export DICOM bulk annotations instead."
+msgstr ""
+"Nobena anotacija preparata ne more biti območje strukturiranega poročila "
+"DICOM (črte in puščice ne morejo biti). Namesto tega izvozite množične "
+"anotacije DICOM."
+
+#: src/formats/dicom/sr/mod.rs:779
+msgid ""
+"There are too many annotations for one DICOM structured report, which holds "
+"a measurement group for each. Export DICOM bulk annotations instead."
+msgstr ""
+"Anotacij je preveč za eno strukturirano poročilo DICOM, ki za vsako vsebuje "
+"skupino meritev. Namesto tega izvozite množične anotacije DICOM."
+
+#. Translators: an item of the list in "A DICOM structured report cannot
+#. hold {}: …" (lines and arrows are annotations drawn on the slide).
+#: src/formats/dicom/sr/mod.rs:918
+msgid "{n} line or arrow"
+msgid_plural "{n} lines and arrows"
+msgstr[0] "{n} črta ali puščica"
+msgstr[1] "{n} črti in puščici"
+msgstr[2] "{n} črte in puščice"
+msgstr[3] "{n} črt in puščic"
+
+#. Translators: an item of the list in "A DICOM structured report cannot
+#. hold {}: …"; statuses are review statuses (draft, verified, rejected).
+#: src/formats/dicom/sr/mod.rs:925
+msgid "the descriptions and statuses of {n} annotation"
+msgid_plural "the descriptions and statuses of {n} annotations"
+msgstr[0] "opis in stanje {n} anotacije"
+msgstr[1] "opisi in stanja {n} anotacij"
+msgstr[2] "opisi in stanja {n} anotacij"
+msgstr[3] "opisi in stanja {n} anotacij"
+
+#. Translators: {} lists what is lost, such as "2 holes in 1 region (drawn
+#. without them) and 1 line or arrow".
+#: src/formats/dicom/sr/mod.rs:933
+msgid ""
+"A DICOM structured report cannot hold {}: other viewers do not see them, but "
+"eov reads them back from its private attributes."
+msgstr ""
+"Strukturirano poročilo DICOM ne more vsebovati naslednjega: {}. Drugi "
+"pregledovalniki tega ne vidijo, eov pa to obnovi iz svojih zasebnih "
+"atributov."
+
+#. Translators: "measurement group", "tracking identifier" and "finding" are
+#. the names DICOM gives these parts of a structured report.
+#: src/formats/dicom/sr/mod.rs:940
+msgid ""
+"Each annotation is a measurement group in the slide's coordinates, with its "
+"name as tracking identifier and its class as finding. Authors, comments, "
+"properties and times are not exported (eov JSON keeps everything)."
+msgstr ""
+"Vsaka anotacija je skupina meritev v koordinatah preparata, njeno ime je "
+"sledilni identifikator, njen razred pa najdba. Avtorji, komentarji, "
+"lastnosti in časovni žigi se ne izvozijo (eov JSON ohrani vse)."
+
+#: src/formats/dicom/sr/mod.rs:944
+msgid ""
+"The slide does not describe exactly one specimen with its identifiers, so "
+"the report is about the patient; viewers that show only reports about a "
+"specimen (such as Slim) do not show it."
+msgstr ""
+"Preparat ne opisuje natanko enega vzorca z njegovimi identifikatorji, zato "
+"je poročilo o bolniku; pregledovalniki, ki prikazujejo le poročila o vzorcu "
+"(na primer Slim), ga ne prikažejo."
+
+#: src/formats/dicom/sr/mod.rs:1133 src/formats/dicom/sr/mod.rs:1192
+#: src/formats/dicom/sr/mod.rs:1366 src/formats/dicom/sr/mod.rs:1398
+#: src/formats/dicom/sr/mod.rs:1692
+msgid "annotation with unusable coordinates"
+msgstr "anotacija z neuporabnimi koordinatami"
+
+#. Translators: a reason why an annotation of an imported file was
+#. skipped; {} is a DICOM graphic type ("ELLIPSOID", "CIRCLE").
+#: src/formats/dicom/sr/mod.rs:1239
+msgid "annotation of graphic type {}"
+msgstr "anotacija grafične vrste {}"
+
+#. Translators: a reason why an annotation of an imported file was
+#. skipped: its coordinates are relative to one tile of the image.
+#: src/formats/dicom/sr/mod.rs:1350
+msgid "annotation relative to a single frame (tile) of the image"
+msgstr "anotacija, ki se nanaša na en sam okvir (ploščico) slike"
+
+#: src/formats/dicom/sr/mod.rs:1569
+msgid "measurement group without spatial coordinates"
+msgstr "skupina meritev brez prostorskih koordinat"
+
+#: src/formats/dicom/sr/mod.rs:1726
+msgid ""
+"The structured report places its annotations in the slide coordinates "
+"(millimetres) of a DICOM slide, and this slide is not a DICOM image, so they "
+"cannot be placed on it."
+msgstr ""
+"Strukturirano poročilo postavlja svoje anotacije v koordinate stekla "
+"preparata (milimetri) preparata DICOM, ta preparat pa ni slika DICOM, zato "
+"jih nanj ni mogoče postaviti."
+
+#. Translators: {} is the name of a DICOM attribute, in English
+#. ("Image Orientation (Slide)").
+#: src/formats/dicom/sr/mod.rs:1731
+msgid ""
+"The structured report places its annotations in slide coordinates "
+"(millimetres), and this slide does not give a usable {}, which is needed to "
+"convert them to pixels."
+msgstr ""
+"Strukturirano poročilo postavlja svoje anotacije v koordinate stekla "
+"preparata (milimetri), ta preparat pa ne daje uporabnega atributa {}, "
+"potrebnega za pretvorbo v slikovne pike."
+
+#: src/formats/dicom/sr/mod.rs:1747
+msgid ""
+"This DICOM structured report is of a kind eov does not read (SOP class {}). "
+"eov reads measurement reports in Enhanced, Comprehensive, Comprehensive 3D "
+"and Extensible SR."
+msgstr ""
+"To strukturirano poročilo DICOM je vrste, ki je eov ne bere (razred SOP {}). "
+"eov bere poročila o meritvah Enhanced, Comprehensive, Comprehensive 3D in "
+"Extensible SR."
+
+#: src/formats/dicom/sr/mod.rs:1755
+msgid ""
+"This structured report holds no measurement groups (it is not a TID 1500 "
+"measurement report), so it has no annotations eov can read."
+msgstr ""
+"To strukturirano poročilo ne vsebuje skupin meritev (ni poročilo o meritvah "
+"TID 1500), zato v njem ni anotacij, ki bi jih eov lahko prebral."
+
+#: src/formats/dicom/sr/mod.rs:1767
+msgid ""
+"eov's private attributes in this report are unreadable; it was read from its "
+"DICOM content alone."
+msgstr ""
+"Zasebni atributi eov v tem poročilu niso berljivi; prebrano je bilo le iz "
+"vsebine DICOM."
+
+#: src/formats/dicom/sr/mod.rs:1809
+msgid ""
+"The structured report's measurement groups have no image regions (spatial "
+"coordinates), so there is nothing to draw."
+msgstr ""
+"Skupine meritev strukturiranega poročila nimajo območij slike (prostorskih "
+"koordinat), zato ni ničesar za narisati."
+
+#. Translators: a reason why an annotation of an imported file was
+#. skipped: its coordinates are millimetres on the glass slide.
+#: src/formats/dicom/sr/mod.rs:1823
+msgid ""
+"annotation in slide coordinates (millimetres), which cannot be placed on "
+"this slide"
+msgstr ""
+"anotacija v koordinatah stekla preparata (milimetri), ki je ni mogoče "
+"postaviti na ta preparat"
+
+#: src/formats/dicom/sr/mod.rs:1830
+msgid ""
+"The structured report's annotations are in the slide coordinates of another "
+"DICOM slide (another frame of reference), so they cannot be placed on this "
+"one."
+msgstr ""
+"Anotacije strukturiranega poročila so v koordinatah stekla drugega preparata "
+"DICOM (drugega referenčnega okvira), zato jih na ta preparat ni mogoče "
+"postaviti."
+
+#. Translators: a reason why an annotation of an imported file was skipped.
+#: src/formats/dicom/sr/mod.rs:1836
+msgid "annotation in the slide coordinates of another DICOM slide"
+msgstr "anotacija v koordinatah drugega preparata DICOM"
+
+#: src/formats/dicom/sr/mod.rs:1849
+msgid ""
+"Some annotations drawn on a whole slide image do not say whether their pixel "
+"coordinates are relative to the whole image or to one frame (Pixel Origin "
+"Interpretation is missing); they were placed relative to the whole image."
+msgstr ""
+"Nekatere anotacije, narisane na sliki celotnega preparata, ne navajajo, ali "
+"se njihove koordinate v slikovnih pikah nanašajo na celotno sliko ali na en "
+"okvir (manjka Pixel Origin Interpretation); postavljene so bile glede na "
+"celotno sliko."
 
 #: src/formats/eov.rs:209
 msgid ""
@@ -1193,32 +1399,33 @@ msgstr "lastnosti nad omejitvijo {} na anotacijo"
 msgid "The GeoJSON file contains no features."
 msgstr "Datoteka GeoJSON ne vsebuje nobenega objekta Feature."
 
-#: src/formats/mod.rs:240
+#: src/formats/mod.rs:251
 msgid "This .dcm file is not a DICOM file (\"DICM\" is missing at byte 128)."
 msgstr "Ta datoteka .dcm ni datoteka DICOM (na bajtu 128 manjka »DICM«)."
 
-#: src/formats/mod.rs:242
+#: src/formats/mod.rs:253
 msgid ""
 "The file is not UTF-8 text or DICOM, so it is not a supported annotation "
 "file."
 msgstr ""
 "Datoteka ni besedilo UTF-8 ali DICOM, zato ni podprta datoteka z anotacijami."
 
-#: src/formats/mod.rs:250
+#: src/formats/mod.rs:261
 msgid "The file is not valid JSON: {}"
 msgstr "Datoteka ni veljaven JSON: {}"
 
-#: src/formats/mod.rs:257
+#: src/formats/mod.rs:268
 msgid "This JSON file is neither GeoJSON nor an eov annotation export."
 msgstr "Ta datoteka JSON ni niti GeoJSON niti izvoz anotacij iz programa eov."
 
-#: src/formats/mod.rs:263
+#: src/formats/mod.rs:274
 msgid ""
-"Unsupported file: expected GeoJSON, eov JSON, ASAP XML, ImageScope XML, NDPA "
-"or DICOM bulk annotations."
+"Unsupported file: expected GeoJSON, eov JSON, ASAP XML, ImageScope XML, "
+"NDPA, DICOM bulk annotations or a DICOM structured report."
 msgstr ""
 "Nepodprta datoteka: pričakovane so anotacije GeoJSON, eov JSON, ASAP XML, "
-"ImageScope XML, NDPA ali množične anotacije DICOM."
+"ImageScope XML, NDPA, množične anotacije DICOM ali strukturirano poročilo "
+"DICOM."
 
 #: src/formats/ndpa.rs:62
 msgid ""
@@ -1366,32 +1573,32 @@ msgstr "Mnogokotnik ne obdaja nobene površine."
 msgid "The polygon is outside the slide."
 msgstr "Mnogokotnik je zunaj preparata."
 
-#: src/lib.rs:80 src/lib.rs:202
+#: src/lib.rs:81 src/lib.rs:203
 msgid "Annotations"
 msgstr "Anotacije"
 
-#: src/lib.rs:85
+#: src/lib.rs:86
 msgid "Show or hide annotations on this slide"
 msgstr "Pokaži ali skrij anotacije na tem preparatu"
 
-#: src/lib.rs:102
+#: src/lib.rs:103
 msgid "Counting {}"
 msgstr "Štetje: {}"
 
-#: src/lib.rs:104
+#: src/lib.rs:105
 msgid "Counting {class}, Shift+click: {alternate}"
 msgstr "Štetje: {class}, Shift+klik: {alternate}"
 
-#: src/lib.rs:109
+#: src/lib.rs:110
 msgid "Counting {class}, Alt+click: {immune}"
 msgstr "Štetje: {class}, Alt+klik: {immune}"
 
-#: src/lib.rs:114
+#: src/lib.rs:115
 msgid "Counting {class}, Shift+click: {alternate}, Alt+click: {immune}"
 msgstr "Štetje: {class}, Shift+klik: {alternate}, Alt+klik: {immune}"
 
 #. Translators: HPF is a high-power field.
-#: src/lib.rs:123
+#: src/lib.rs:124
 msgid ""
 "The dashed circle is one HPF: click to place a field, drag to pan, Esc to "
 "leave"
@@ -1399,24 +1606,24 @@ msgstr ""
 "Črtkani krog je eno polje HPF: kliknite, da postavite polje, povlecite, da "
 "premaknete pogled, Esc za izhod"
 
-#: src/lib.rs:125
+#: src/lib.rs:126
 msgid "Click to select, drag to select several; drag handles to edit"
 msgstr ""
 "Kliknite za izbiro, povlecite za izbiro več anotacij; za urejanje povlecite "
 "ročice"
 
-#: src/lib.rs:127
+#: src/lib.rs:128
 msgid "Drawing {}"
 msgstr "Risanje: {}"
 
 #. Translators: {} is the name of a file format ("GeoJSON").
-#: src/lib.rs:441
+#: src/lib.rs:442
 msgid "{} · cannot be placed on this slide"
 msgstr "{} · ni mogoče postaviti na ta preparat"
 
 #. Translators: {format} is the name of a file format ("GeoJSON");
 #. {layers} is "in 1 layer" or "in 3 layers" (translated on its own).
-#: src/lib.rs:448
+#: src/lib.rs:449
 msgid "{format} · {n} annotation {layers}"
 msgid_plural "{format} · {n} annotations {layers}"
 msgstr[0] "{format} · {n} anotacija {layers}"
@@ -1424,7 +1631,7 @@ msgstr[1] "{format} · {n} anotaciji {layers}"
 msgstr[2] "{format} · {n} anotacije {layers}"
 msgstr[3] "{format} · {n} anotacij {layers}"
 
-#: src/lib.rs:455
+#: src/lib.rs:456
 msgid "{n} class"
 msgid_plural "{n} classes"
 msgstr[0] "{n} razred"
@@ -1432,60 +1639,60 @@ msgstr[1] "{n} razreda"
 msgstr[2] "{n} razredi"
 msgstr[3] "{n} razredov"
 
-#: src/lib.rs:465
+#: src/lib.rs:466
 msgid "Layers with the same name already exist: {}"
 msgstr "Plasti z enakim imenom že obstajajo: {}"
 
-#: src/lib.rs:497 src/transfer.rs:373
+#: src/lib.rs:498 src/transfer.rs:373
 msgid "Import annotations"
 msgstr "Uvoz anotacij"
 
-#: src/lib.rs:507
+#: src/lib.rs:508
 msgid "Cannot show the import dialog"
 msgstr "Pogovornega okna za uvoz ni mogoče prikazati"
 
-#: src/lib.rs:641 src/sidebar.rs:1490
+#: src/lib.rs:642 src/sidebar.rs:1493
 msgid "Lock"
 msgstr "Zaklepanje"
 
-#: src/lib.rs:643 src/sidebar.rs:1492
+#: src/lib.rs:644 src/sidebar.rs:1495
 msgid "Unlock"
 msgstr "Odklepanje"
 
-#: src/lib.rs:789
+#: src/lib.rs:790
 msgid "Could not save the annotation settings"
 msgstr "Nastavitev anotacij ni bilo mogoče shraniti"
 
-#: src/lib.rs:1063
+#: src/lib.rs:1064
 msgid "Show in annotations panel"
 msgstr "Pokaži na plošči anotacij"
 
-#: src/lib.rs:1064
+#: src/lib.rs:1065
 msgid "Copy measurements"
 msgstr "Kopiraj meritve"
 
-#: src/lib.rs:1066
+#: src/lib.rs:1067
 msgid "Unlock annotation"
 msgstr "Odkleni anotacijo"
 
-#: src/lib.rs:1068
+#: src/lib.rs:1069
 msgid "Lock annotation"
 msgstr "Zakleni anotacijo"
 
-#: src/lib.rs:1077
+#: src/lib.rs:1078
 msgctxt "Context menu"
 msgid "Delete annotation"
 msgstr "Izbriši anotacijo"
 
-#: src/lib.rs:1083
+#: src/lib.rs:1084
 msgid "Add point here"
 msgstr "Dodaj točko tukaj"
 
-#: src/lib.rs:1084
+#: src/lib.rs:1085
 msgid "Place HPF field here"
 msgstr "Postavi polje HPF tukaj"
 
-#: src/lib.rs:1085
+#: src/lib.rs:1086
 msgid "Annotations panel"
 msgstr "Plošča anotacij"
 
@@ -1525,19 +1732,19 @@ msgstr "Ni velikosti slikovne pike: vrednosti v slikovnih pikah ravni 0"
 msgid "One pixel axis missing; assumed square pixels"
 msgstr "Ena os slikovne pike manjka; privzete so kvadratne slikovne pike"
 
-#: src/model.rs:49 ui/annotations-sidebar.slint:515
+#: src/model.rs:49 ui/annotations-sidebar.slint:517
 msgctxt "Review status"
 msgid "Draft"
 msgstr "Osnutek"
 
 #: src/model.rs:50 ui/annotations-sidebar.slint:284
-#: ui/annotations-sidebar.slint:515
+#: ui/annotations-sidebar.slint:517
 msgctxt "Review status"
 msgid "Verified"
 msgstr "Preverjeno"
 
 #: src/model.rs:51 ui/annotations-sidebar.slint:284
-#: ui/annotations-sidebar.slint:515
+#: ui/annotations-sidebar.slint:517
 msgctxt "Review status"
 msgid "Rejected"
 msgstr "Zavrnjeno"
@@ -1961,67 +2168,67 @@ msgstr "Potrditve ni mogoče zahtevati"
 msgid "Open a slide first."
 msgstr "Najprej odprite preparat."
 
-#: src/sidebar.rs:1213
+#: src/sidebar.rs:1216
 msgid "Compare with another reader's file first."
 msgstr "Najprej primerjajte z datoteko drugega ocenjevalca."
 
-#: src/sidebar.rs:1219
+#: src/sidebar.rs:1222
 msgid "Export all annotations"
 msgstr "Izvoz vseh anotacij"
 
-#: src/sidebar.rs:1222
+#: src/sidebar.rs:1225
 msgid "eov annotation archive"
 msgstr "Arhiv anotacij eov"
 
-#: src/sidebar.rs:1229
+#: src/sidebar.rs:1232
 msgid "Back up the annotation database"
 msgstr "Varnostno kopiranje zbirke podatkov anotacij"
 
-#: src/sidebar.rs:1232 src/sidebar.rs:1242
+#: src/sidebar.rs:1235 src/sidebar.rs:1245
 msgid "SQLite database"
 msgstr "Zbirka podatkov SQLite"
 
-#: src/sidebar.rs:1239
+#: src/sidebar.rs:1242
 msgid ""
 "Merge an annotation database (a backup, or annotations.db of eov before 1.0)"
 msgstr ""
 "Združitev zbirke podatkov anotacij (varnostne kopije ali datoteke "
 "annotations.db iz programa eov pred različico 1.0)"
 
-#: src/sidebar.rs:1308
+#: src/sidebar.rs:1311
 msgid "Show or hide layer"
 msgstr "Prikaz ali skritje plasti"
 
-#: src/sidebar.rs:1322
+#: src/sidebar.rs:1325
 msgid "Layer opacity"
 msgstr "Neprosojnost plasti"
 
-#: src/sidebar.rs:1337
+#: src/sidebar.rs:1340
 msgid "Lock layer"
 msgstr "Zaklepanje plasti"
 
-#: src/sidebar.rs:1339
+#: src/sidebar.rs:1342
 msgid "Unlock layer"
 msgstr "Odklepanje plasti"
 
-#: src/sidebar.rs:1354
+#: src/sidebar.rs:1357
 msgid "Change layer colour"
 msgstr "Sprememba barve plasti"
 
-#: src/sidebar.rs:1370
+#: src/sidebar.rs:1373
 msgid "Edit layer notes"
 msgstr "Urejanje opomb plasti"
 
-#: src/sidebar.rs:1387
+#: src/sidebar.rs:1390
 msgid "The slide is still loading."
 msgstr "Preparat se še nalaga."
 
-#: src/sidebar.rs:1396
+#: src/sidebar.rs:1399
 msgctxt "Dialog title"
 msgid "Delete layer"
 msgstr "Brisanje plasti"
 
-#: src/sidebar.rs:1398
+#: src/sidebar.rs:1401
 msgid ""
 "Delete layer \"{name}\" and its {n} annotation? You can undo this with "
 "Ctrl+Z (⌘Z)."
@@ -2041,69 +2248,69 @@ msgstr[3] ""
 "Ali želite izbrisati plast »{name}« in njenih {n} anotacij? To lahko "
 "razveljavite s Ctrl+Z (⌘Z)."
 
-#: src/sidebar.rs:1403 src/sidebar.rs:1620
+#: src/sidebar.rs:1406 src/sidebar.rs:1623
 msgid "Delete"
 msgstr "Izbriši"
 
-#: src/sidebar.rs:1404 src/sidebar.rs:1621 src/sidebar.rs:1679
-#: src/sidebar.rs:1772
+#: src/sidebar.rs:1407 src/sidebar.rs:1624 src/sidebar.rs:1682
+#: src/sidebar.rs:1775
 msgid "Cancel"
 msgstr "Prekliči"
 
-#: src/sidebar.rs:1420
+#: src/sidebar.rs:1423
 msgid "Rename annotation"
 msgstr "Preimenovanje anotacije"
 
-#: src/sidebar.rs:1432
+#: src/sidebar.rs:1435
 msgid "Edit description"
 msgstr "Urejanje opisa"
 
-#: src/sidebar.rs:1444
+#: src/sidebar.rs:1447
 msgid "Set class"
 msgstr "Nastavitev razreda"
 
-#: src/sidebar.rs:1458
+#: src/sidebar.rs:1461
 msgid "Mark draft"
 msgstr "Označitev kot osnutek"
 
-#: src/sidebar.rs:1459
+#: src/sidebar.rs:1462
 msgid "Mark verified"
 msgstr "Označitev kot preverjeno"
 
-#: src/sidebar.rs:1460
+#: src/sidebar.rs:1463
 msgid "Mark rejected"
 msgstr "Označitev kot zavrnjeno"
 
-#: src/sidebar.rs:1476
+#: src/sidebar.rs:1479
 msgid "Move to layer"
 msgstr "Premik v plast"
 
-#: src/sidebar.rs:1529
+#: src/sidebar.rs:1532
 msgid "Edit properties"
 msgstr "Urejanje lastnosti"
 
-#: src/sidebar.rs:1553
+#: src/sidebar.rs:1556
 msgid "Select one annotation to comment on."
 msgstr "Izberite eno anotacijo, ki jo želite komentirati."
 
-#: src/sidebar.rs:1566
+#: src/sidebar.rs:1569
 msgid "Measurements copied."
 msgstr "Meritve so kopirane."
 
-#: src/sidebar.rs:1578
+#: src/sidebar.rs:1581
 msgid "Show or hide class"
 msgstr "Prikaz ali skritje razreda"
 
-#: src/sidebar.rs:1591
+#: src/sidebar.rs:1594
 msgid "Class opacity"
 msgstr "Neprosojnost razreda"
 
-#: src/sidebar.rs:1611
+#: src/sidebar.rs:1614
 msgctxt "Dialog title"
 msgid "Delete class"
 msgstr "Brisanje razreda"
 
-#: src/sidebar.rs:1613
+#: src/sidebar.rs:1616
 msgid ""
 "Delete class \"{name}\"? {n} annotation on open slides uses it; it will show "
 "as unclassified. You can undo this."
@@ -2123,14 +2330,14 @@ msgstr[3] ""
 "Ali želite izbrisati razred »{name}«? Na odprtih preparatih ga uporablja {n} "
 "anotacij; prikazane bodo kot nerazvrščene. To lahko razveljavite."
 
-#: src/sidebar.rs:1668
+#: src/sidebar.rs:1671
 msgctxt "Dialog title"
 msgid "Clear counts"
 msgstr "Čiščenje štetja"
 
 #. Translators: the question of the "Clear counts" dialog, whose
 #. button is "Clear": use the same verb.
-#: src/sidebar.rs:1672
+#: src/sidebar.rs:1675
 msgid "Clear the {n} count point of this slide? You can undo this."
 msgid_plural "Clear all {n} count points of this slide? You can undo this."
 msgstr[0] ""
@@ -2146,37 +2353,37 @@ msgstr[3] ""
 
 #. Translators: the button that removes the count points, in the
 #. "Clear counts" dialog.
-#: src/sidebar.rs:1678
+#: src/sidebar.rs:1681
 msgid "Clear"
 msgstr "Počisti"
 
-#: src/sidebar.rs:1694
+#: src/sidebar.rs:1697
 msgid "Enter the field area in mm², e.g. {}."
 msgstr "Vnesite površino polja v mm², npr. {}."
 
-#: src/sidebar.rs:1702
+#: src/sidebar.rs:1705
 msgid "Enter the field number in mm, e.g. 22."
 msgstr "Vnesite številko vidnega polja v mm, npr. 22."
 
-#: src/sidebar.rs:1704
+#: src/sidebar.rs:1707
 msgid "Enter the objective magnification, e.g. 40."
 msgstr "Vnesite povečavo objektiva, npr. 40."
 
-#: src/sidebar.rs:1708
+#: src/sidebar.rs:1711
 msgid "That field size is not usable."
 msgstr "Te velikosti polja ni mogoče uporabiti."
 
-#: src/sidebar.rs:1720
+#: src/sidebar.rs:1723
 msgid "There is no database from before eov 1.0 to merge."
 msgstr ""
 "Ni zbirke podatkov iz programa eov pred različico 1.0, ki bi jo bilo mogoče "
 "združiti."
 
-#: src/sidebar.rs:1737
+#: src/sidebar.rs:1740
 msgid "That slide is not listed any more."
 msgstr "Ta preparat ni več na seznamu."
 
-#: src/sidebar.rs:1748
+#: src/sidebar.rs:1751
 msgid ""
 "Attach the annotations of an older slide to the open slide? Use this when "
 "the slide file was re-saved, converted or de-identified. You can undo this."
@@ -2186,7 +2393,7 @@ msgstr ""
 "oziroma so bili iz nje odstranjeni identifikacijski podatki. To lahko "
 "razveljavite."
 
-#: src/sidebar.rs:1753
+#: src/sidebar.rs:1756
 msgid ""
 "Attach the annotations of \"{}\" to the open slide? Use this when the slide "
 "file was re-saved, converted or de-identified. You can undo this."
@@ -2196,7 +2403,7 @@ msgstr ""
 "oziroma so bili iz nje odstranjeni identifikacijski podatki. To lahko "
 "razveljavite."
 
-#: src/sidebar.rs:1762
+#: src/sidebar.rs:1765
 msgid ""
 "Warning: the two slides have different sizes, so the annotations may not "
 "line up."
@@ -2204,20 +2411,20 @@ msgstr ""
 "Opozorilo: preparata sta različnih velikosti, zato se anotacije morda ne "
 "bodo ujemale."
 
-#: src/sidebar.rs:1769
+#: src/sidebar.rs:1772
 msgid "Attach annotations"
 msgstr "Pripenjanje anotacij"
 
-#: src/sidebar.rs:1771
+#: src/sidebar.rs:1774
 msgid "Attach"
 msgstr "Pripni"
 
-#: src/state.rs:501
+#: src/state.rs:503
 msgid "Compared with {}"
 msgstr "Primerjava z datoteko {}"
 
 #. Translators: {ours} is "1 annotation" or "5 annotations" (translated on its own).
-#: src/state.rs:509
+#: src/state.rs:511
 msgid ""
 "This slide's visible layers ({ours}) against the {n} annotation in {name}, "
 "without HPF fields; counts are this slide's, then the other reader's. Points "
@@ -2253,19 +2460,19 @@ msgstr[3] ""
 "ujemajoče / vsota obeh števil); območja po prekrivanju (Dice = 2 · skupna "
 "površina / vsota obeh površin)."
 
-#: src/state.rs:522
+#: src/state.rs:524
 msgid "Check the file: {}"
 msgstr "Preverite datoteko: {}"
 
-#: src/state.rs:664
+#: src/state.rs:666
 msgid "The annotation database is read-only."
 msgstr "Zbirka podatkov anotacij je samo za branje."
 
-#: src/state.rs:665
+#: src/state.rs:667
 msgid "The annotation database is still opening."
 msgstr "Zbirka podatkov anotacij se še odpira."
 
-#: src/state.rs:667
+#: src/state.rs:669
 msgid "The annotation database is unavailable: {}"
 msgstr "Zbirka podatkov anotacij ni na voljo: {}"
 
@@ -2421,7 +2628,7 @@ msgstr "Anotacije (GeoJSON, eov JSON, ASAP / ImageScope XML, NDPA, DICOM)"
 msgid "All files"
 msgstr "Vse datoteke"
 
-#: src/transfer.rs:398 src/transfer.rs:853 src/transfer.rs:1007
+#: src/transfer.rs:398 src/transfer.rs:876 src/transfer.rs:1037
 msgid "Cannot show the file dialog"
 msgstr "Pogovornega okna za datoteke ni mogoče prikazati"
 
@@ -2438,7 +2645,7 @@ msgstr "Uvažanje: {}"
 msgid "Reading"
 msgstr "Branje"
 
-#: src/transfer.rs:474
+#: src/transfer.rs:482
 msgid ""
 "NDP.view annotations, placed with this slide's offsets from the slide centre "
 "and its pixel size."
@@ -2446,33 +2653,33 @@ msgstr ""
 "Anotacije NDP.view, postavljene z odmiki tega preparata od središča "
 "preparata in z njegovo velikostjo slikovne pike."
 
-#: src/transfer.rs:486
+#: src/transfer.rs:493
 msgid "Checking the slide"
 msgstr "Preverjanje preparata"
 
-#: src/transfer.rs:489
+#: src/transfer.rs:496
 msgid "cannot read the slide to check the import: {}"
 msgstr "preparata ni mogoče prebrati za preverjanje uvoza: {}"
 
-#: src/transfer.rs:494
+#: src/transfer.rs:501
 msgid "Made for this slide (checked by content)."
 msgstr "Ustvarjeno za ta preparat (preverjeno po vsebini)."
 
-#: src/transfer.rs:497
+#: src/transfer.rs:504
 msgid "Made for a different slide (its checksum does not match)."
 msgstr "Ustvarjeno za drug preparat (kontrolna vsota se ne ujema)."
 
-#: src/transfer.rs:521
+#: src/transfer.rs:528
 msgid "Import cancelled."
 msgstr "Uvoz je preklican."
 
-#: src/transfer.rs:522
+#: src/transfer.rs:529
 msgid "Could not import {}"
 msgstr "Datoteke {} ni bilo mogoče uvoziti"
 
 #. Translators: "Merge a database…" is the item of the Import and export
 #. menu: quote it as it is translated there.
-#: src/transfer.rs:560
+#: src/transfer.rs:567
 msgid ""
 "This archive has no annotations for the current slide. Restore whole backups "
 "with \"Merge a database…\"."
@@ -2480,7 +2687,7 @@ msgstr ""
 "Ta arhiv nima anotacij za trenutni preparat. Celotne varnostne kopije "
 "obnovite z ukazom »Združi zbirko podatkov …«."
 
-#: src/transfer.rs:574
+#: src/transfer.rs:581
 msgid "Import {n} annotation"
 msgid_plural "Import {n} annotations"
 msgstr[0] "Uvoz {n} anotacije"
@@ -2488,11 +2695,11 @@ msgstr[1] "Uvoz {n} anotacij"
 msgstr[2] "Uvoz {n} anotacij"
 msgstr[3] "Uvoz {n} anotacij"
 
-#: src/transfer.rs:581
+#: src/transfer.rs:588
 msgid "The slide this import was started on is not open any more."
 msgstr "Preparat, na katerem se je ta uvoz začel, ni več odprt."
 
-#: src/transfer.rs:737
+#: src/transfer.rs:744
 msgid "Imported {n} annotation from {file}."
 msgid_plural "Imported {n} annotations from {file}."
 msgstr[0] "Iz datoteke {file} je bila uvožena {n} anotacija."
@@ -2500,23 +2707,27 @@ msgstr[1] "Iz datoteke {file} sta bili uvoženi {n} anotaciji."
 msgstr[2] "Iz datoteke {file} so bile uvožene {n} anotacije."
 msgstr[3] "Iz datoteke {file} je bilo uvoženih {n} anotacij."
 
-#: src/transfer.rs:783 src/transfer.rs:818
+#: src/transfer.rs:799 src/transfer.rs:841
 msgid "eov annotations"
 msgstr "Anotacije eov"
 
-#: src/transfer.rs:811
+#: src/transfer.rs:827
 msgid "DICOM bulk annotations"
 msgstr "Množične anotacije DICOM"
 
-#: src/transfer.rs:824
+#: src/transfer.rs:834
+msgid "DICOM structured report"
+msgstr "Strukturirano poročilo DICOM"
+
+#: src/transfer.rs:847
 msgid "Export a blinded copy for another reader"
 msgstr "Izvoz zaslepljene kopije za drugega ocenjevalca"
 
-#: src/transfer.rs:825
+#: src/transfer.rs:848
 msgid "Export annotations"
 msgstr "Izvoz anotacij"
 
-#: src/transfer.rs:942
+#: src/transfer.rs:972
 msgid "Exported {n} annotation to {file}."
 msgid_plural "Exported {n} annotations to {file}."
 msgstr[0] "V datoteko {file} je bila izvožena {n} anotacija."
@@ -2524,27 +2735,27 @@ msgstr[1] "V datoteko {file} sta bili izvoženi {n} anotaciji."
 msgstr[2] "V datoteko {file} so bile izvožene {n} anotacije."
 msgstr[3] "V datoteko {file} je bilo izvoženih {n} anotacij."
 
-#: src/transfer.rs:948
+#: src/transfer.rs:978
 msgid "Could not export to {}"
 msgstr "Izvoz v datoteko {} ni uspel"
 
-#: src/transfer.rs:988
+#: src/transfer.rs:1018
 msgid "Compare with another reader's annotations"
 msgstr "Primerjava z anotacijami drugega ocenjevalca"
 
-#: src/transfer.rs:990
+#: src/transfer.rs:1020
 msgid "Annotations (eov JSON, GeoJSON, ASAP / ImageScope XML, NDPA, DICOM)"
 msgstr "Anotacije (eov JSON, GeoJSON, ASAP / ImageScope XML, NDPA, DICOM)"
 
-#: src/transfer.rs:1114
+#: src/transfer.rs:1147
 msgid "Could not compare with {}"
 msgstr "Primerjava z datoteko {} ni uspela"
 
-#: src/transfer.rs:1123
+#: src/transfer.rs:1156
 msgid "Exporting all annotations"
 msgstr "Izvažanje vseh anotacij"
 
-#: src/transfer.rs:1176
+#: src/transfer.rs:1209
 msgid "Exported the annotations of {n} slide."
 msgid_plural "Exported the annotations of {n} slides."
 msgstr[0] "Izvožene so anotacije {n} preparata."
@@ -2552,25 +2763,25 @@ msgstr[1] "Izvožene so anotacije {n} preparatov."
 msgstr[2] "Izvožene so anotacije {n} preparatov."
 msgstr[3] "Izvožene so anotacije {n} preparatov."
 
-#: src/transfer.rs:1184
+#: src/transfer.rs:1217
 msgid "Could not export all annotations"
 msgstr "Vseh anotacij ni bilo mogoče izvoziti"
 
-#: src/transfer.rs:1201
+#: src/transfer.rs:1234
 msgid "Annotation database backed up."
 msgstr "Varnostna kopija zbirke podatkov anotacij je ustvarjena."
 
-#: src/transfer.rs:1203
+#: src/transfer.rs:1236
 msgid "Could not back up the annotation database"
 msgstr "Varnostne kopije zbirke podatkov anotacij ni bilo mogoče ustvariti"
 
-#: src/transfer.rs:1217
+#: src/transfer.rs:1250
 msgid "Merging annotation database"
 msgstr "Združevanje zbirke podatkov anotacij"
 
 #. Translators: {layers} is "in 1 layer" or "in 3 layers", {slides}
 #. is "1 new slide" or "3 new slides" (each translated on its own).
-#: src/transfer.rs:1232
+#: src/transfer.rs:1265
 msgid "Merged {n} annotation {layers} ({slides})."
 msgid_plural "Merged {n} annotations {layers} ({slides})."
 msgstr[0] "Združena je {n} anotacija {layers} ({slides})."
@@ -2579,7 +2790,7 @@ msgstr[2] "Združene so {n} anotacije {layers} ({slides})."
 msgstr[3] "Združenih je {n} anotacij {layers} ({slides})."
 
 #. Translators: {slides} in "Merged {n} annotations {layers} ({slides})."
-#: src/transfer.rs:1237
+#: src/transfer.rs:1270
 msgid "{n} new slide"
 msgid_plural "{n} new slides"
 msgstr[0] "{n} nov preparat"
@@ -2587,7 +2798,7 @@ msgstr[1] "{n} nova preparata"
 msgstr[2] "{n} novi preparati"
 msgstr[3] "{n} novih preparatov"
 
-#: src/transfer.rs:1249
+#: src/transfer.rs:1282
 msgid "Could not merge the database"
 msgstr "Zbirke podatkov ni bilo mogoče združiti"
 
@@ -2680,295 +2891,300 @@ msgstr "Izvozi kot anotacije DICOM …"
 
 #: ui/annotations-sidebar.slint:494
 msgctxt "AnnotationsSidebar"
+msgid "Export as DICOM structured report…"
+msgstr "Izvozi kot strukturirano poročilo DICOM …"
+
+#: ui/annotations-sidebar.slint:495
+msgctxt "AnnotationsSidebar"
 msgid "Export measurements (CSV)…"
 msgstr "Izvozi meritve (CSV) …"
 
-#: ui/annotations-sidebar.slint:495
+#: ui/annotations-sidebar.slint:496
 msgctxt "AnnotationsSidebar"
 msgid "Export a blinded copy…"
 msgstr "Izvozi zaslepljeno kopijo …"
 
-#: ui/annotations-sidebar.slint:496
+#: ui/annotations-sidebar.slint:497
 msgctxt "AnnotationsSidebar"
 msgid "Compare with another reader…"
 msgstr "Primerjaj z drugim ocenjevalcem …"
 
 #. Translators: exports the annotations of every slide in the database to one
 #. annotation archive (a JSON file), not the slide images.
-#: ui/annotations-sidebar.slint:497 ui/annotations-sidebar.slint:1986
+#: ui/annotations-sidebar.slint:498 ui/annotations-sidebar.slint:1979
 msgctxt "AnnotationsSidebar"
 msgid "Export all slides…"
 msgstr "Izvozi vse preparate …"
 
-#: ui/annotations-sidebar.slint:498
+#: ui/annotations-sidebar.slint:499
 msgctxt "AnnotationsSidebar"
 msgid "Back up the database…"
 msgstr "Varnostno kopiraj zbirko podatkov …"
 
-#: ui/annotations-sidebar.slint:499
+#: ui/annotations-sidebar.slint:500
 msgctxt "AnnotationsSidebar"
 msgid "Merge a database…"
 msgstr "Združi zbirko podatkov …"
 
-#: ui/annotations-sidebar.slint:516
+#: ui/annotations-sidebar.slint:518
 msgctxt "AnnotationsSidebar"
 msgid "Field area"
 msgstr "Površina polja"
 
-#: ui/annotations-sidebar.slint:516
+#: ui/annotations-sidebar.slint:518
 msgctxt "AnnotationsSidebar"
 msgid "Field number and objective"
 msgstr "Številka vidnega polja in objektiv"
 
-#: ui/annotations-sidebar.slint:600
+#: ui/annotations-sidebar.slint:602
 msgctxt "AnnotationsSidebar"
 msgid "Annotations"
 msgstr "Anotacije"
 
-#: ui/annotations-sidebar.slint:635
+#: ui/annotations-sidebar.slint:637
 msgctxt "AnnotationsSidebar"
 msgid "Import and export"
 msgstr "Uvoz in izvoz"
 
-#: ui/annotations-sidebar.slint:668
+#: ui/annotations-sidebar.slint:670
 msgctxt "AnnotationsSidebar"
 msgid "Retry"
 msgstr "Poskusi znova"
 
-#: ui/annotations-sidebar.slint:683
+#: ui/annotations-sidebar.slint:685
 msgctxt "AnnotationsSidebar"
 msgid "Layers"
 msgstr "Plasti"
 
-#: ui/annotations-sidebar.slint:691
+#: ui/annotations-sidebar.slint:693
 msgctxt "AnnotationsSidebar"
 msgid "Classes"
 msgstr "Razredi"
 
 #. Translators: the tab for counting cells.
-#: ui/annotations-sidebar.slint:700
+#: ui/annotations-sidebar.slint:702
 msgctxt "AnnotationsSidebar"
 msgid "Count"
 msgstr "Štetje"
 
-#: ui/annotations-sidebar.slint:708
+#: ui/annotations-sidebar.slint:710
 msgctxt "AnnotationsSidebar"
 msgid "Data"
 msgstr "Podatki"
 
-#: ui/annotations-sidebar.slint:747
+#: ui/annotations-sidebar.slint:749
 msgctxt "AnnotationsSidebar"
 msgid "Filter by name, class, kind or status"
 msgstr "Filtriraj po imenu, razredu, vrsti ali stanju"
 
-#: ui/annotations-sidebar.slint:769
+#: ui/annotations-sidebar.slint:771
 msgctxt "AnnotationsSidebar"
 msgid "Filter annotations"
 msgstr "Filtriraj anotacije"
 
-#: ui/annotations-sidebar.slint:786
+#: ui/annotations-sidebar.slint:788
 msgctxt "AnnotationsSidebar"
 msgid "New layer"
 msgstr "Nova plast"
 
-#: ui/annotations-sidebar.slint:870 ui/annotations-sidebar.slint:1079
-#: ui/annotations-sidebar.slint:1500
+#: ui/annotations-sidebar.slint:872 ui/annotations-sidebar.slint:1081
+#: ui/annotations-sidebar.slint:1502
 msgctxt "AnnotationsSidebar"
 msgid "Name"
 msgstr "Ime"
 
-#: ui/annotations-sidebar.slint:876 ui/annotations-sidebar.slint:878
+#: ui/annotations-sidebar.slint:878 ui/annotations-sidebar.slint:880
 msgctxt "AnnotationsSidebar"
 msgid "Layer name"
 msgstr "Ime plasti"
 
-#: ui/annotations-sidebar.slint:889
+#: ui/annotations-sidebar.slint:891
 msgctxt "AnnotationsSidebar"
 msgid "Colour"
 msgstr "Barva"
 
-#: ui/annotations-sidebar.slint:898
+#: ui/annotations-sidebar.slint:900
 msgctxt "AnnotationsSidebar"
 msgid "Layer colour"
 msgstr "Barva plasti"
 
-#: ui/annotations-sidebar.slint:906 ui/annotations-sidebar.slint:1518
+#: ui/annotations-sidebar.slint:908 ui/annotations-sidebar.slint:1520
 msgctxt "AnnotationsSidebar"
 msgid "Opacity"
 msgstr "Neprosojnost"
 
-#: ui/annotations-sidebar.slint:912
+#: ui/annotations-sidebar.slint:914
 msgctxt "AnnotationsSidebar"
 msgid "Layer opacity"
 msgstr "Neprosojnost plasti"
 
-#: ui/annotations-sidebar.slint:923 ui/annotations-sidebar.slint:1162
+#: ui/annotations-sidebar.slint:925 ui/annotations-sidebar.slint:1164
 msgctxt "AnnotationsSidebar"
 msgid "Notes"
 msgstr "Opombe"
 
-#: ui/annotations-sidebar.slint:931
+#: ui/annotations-sidebar.slint:933
 msgctxt "AnnotationsSidebar"
 msgid "Notes about this layer"
 msgstr "Opombe o tej plasti"
 
-#: ui/annotations-sidebar.slint:933
+#: ui/annotations-sidebar.slint:935
 msgctxt "AnnotationsSidebar"
 msgid "Layer notes"
 msgstr "Opombe plasti"
 
-#: ui/annotations-sidebar.slint:941
+#: ui/annotations-sidebar.slint:943
 msgctxt "AnnotationsSidebar"
 msgid "Draw into this layer"
 msgstr "Riši v to plast"
 
-#: ui/annotations-sidebar.slint:942
+#: ui/annotations-sidebar.slint:944
 msgctxt "AnnotationsSidebar"
 msgid "Delete layer…"
 msgstr "Izbriši plast …"
 
-#: ui/annotations-sidebar.slint:1020
+#: ui/annotations-sidebar.slint:1022
 msgctxt "AnnotationsSidebar"
 msgid "Zoom to the annotation"
 msgstr "Povečaj na anotacijo"
 
-#: ui/annotations-sidebar.slint:1028
+#: ui/annotations-sidebar.slint:1030
 msgctxt "AnnotationsSidebar"
 msgid "Copy measurements"
 msgstr "Kopiraj meritve"
 
-#: ui/annotations-sidebar.slint:1036
+#: ui/annotations-sidebar.slint:1038
 msgctxt "AnnotationsSidebar"
 msgid "Delete the annotation"
 msgstr "Izbriši anotacijo"
 
-#: ui/annotations-sidebar.slint:1036
+#: ui/annotations-sidebar.slint:1038
 msgctxt "AnnotationsSidebar"
 msgid "Delete the selected annotations"
 msgstr "Izbriši izbrane anotacije"
 
-#: ui/annotations-sidebar.slint:1065
+#: ui/annotations-sidebar.slint:1067
 msgctxt "AnnotationsSidebar"
 msgid "Repair"
 msgstr "Popravi"
 
-#: ui/annotations-sidebar.slint:1085
+#: ui/annotations-sidebar.slint:1087
 msgctxt "AnnotationsSidebar"
 msgid "Unnamed"
 msgstr "Neimenovano"
 
-#: ui/annotations-sidebar.slint:1087
+#: ui/annotations-sidebar.slint:1089
 msgctxt "AnnotationsSidebar"
 msgid "Annotation name"
 msgstr "Ime anotacije"
 
-#: ui/annotations-sidebar.slint:1098
+#: ui/annotations-sidebar.slint:1100
 msgctxt "AnnotationsSidebar"
 msgid "Class"
 msgstr "Razred"
 
-#: ui/annotations-sidebar.slint:1104
+#: ui/annotations-sidebar.slint:1106
 msgctxt "AnnotationsSidebar"
 msgid "Annotation class"
 msgstr "Razred anotacije"
 
-#: ui/annotations-sidebar.slint:1115
+#: ui/annotations-sidebar.slint:1117
 msgctxt "AnnotationsSidebar"
 msgid "Status"
 msgstr "Stanje"
 
-#: ui/annotations-sidebar.slint:1121
+#: ui/annotations-sidebar.slint:1123
 msgctxt "AnnotationsSidebar"
 msgid "Review status"
 msgstr "Stanje pregleda"
 
-#: ui/annotations-sidebar.slint:1132
+#: ui/annotations-sidebar.slint:1134
 msgctxt "AnnotationsSidebar"
 msgid "Layer"
 msgstr "Plast"
 
-#: ui/annotations-sidebar.slint:1138
+#: ui/annotations-sidebar.slint:1140
 msgctxt "AnnotationsSidebar"
 msgid "Annotation layer"
 msgstr "Plast anotacije"
 
-#: ui/annotations-sidebar.slint:1149
+#: ui/annotations-sidebar.slint:1151
 msgctxt "AnnotationsSidebar"
 msgid "Locked"
 msgstr "Zaklenjeno"
 
-#: ui/annotations-sidebar.slint:1170 ui/annotations-sidebar.slint:1172
+#: ui/annotations-sidebar.slint:1172 ui/annotations-sidebar.slint:1174
 msgctxt "AnnotationsSidebar"
 msgid "Description"
 msgstr "Opis"
 
-#: ui/annotations-sidebar.slint:1183
+#: ui/annotations-sidebar.slint:1185
 msgctxt "AnnotationsSidebar"
 msgid "MEASUREMENTS"
 msgstr "MERITVE"
 
-#: ui/annotations-sidebar.slint:1213
+#: ui/annotations-sidebar.slint:1215
 msgctxt "AnnotationsSidebar"
 msgid "PROPERTIES"
 msgstr "LASTNOSTI"
 
-#: ui/annotations-sidebar.slint:1224
+#: ui/annotations-sidebar.slint:1226
 msgctxt "AnnotationsSidebar"
 msgid "Property name"
 msgstr "Ime lastnosti"
 
-#: ui/annotations-sidebar.slint:1233
+#: ui/annotations-sidebar.slint:1235
 msgctxt "AnnotationsSidebar"
 msgid "Value"
 msgstr "Vrednost"
 
-#: ui/annotations-sidebar.slint:1235
+#: ui/annotations-sidebar.slint:1237
 msgctxt "AnnotationsSidebar"
 msgid "Property value"
 msgstr "Vrednost lastnosti"
 
-#: ui/annotations-sidebar.slint:1243
+#: ui/annotations-sidebar.slint:1245
 msgctxt "AnnotationsSidebar"
 msgid "Remove property"
 msgstr "Odstrani lastnost"
 
-#: ui/annotations-sidebar.slint:1255
+#: ui/annotations-sidebar.slint:1257
 msgctxt "AnnotationsSidebar"
 msgid "Add property"
 msgstr "Dodaj lastnost"
 
-#: ui/annotations-sidebar.slint:1268
+#: ui/annotations-sidebar.slint:1270
 msgctxt "AnnotationsSidebar"
 msgid "COMMENTS"
 msgstr "KOMENTARJI"
 
-#: ui/annotations-sidebar.slint:1268
+#: ui/annotations-sidebar.slint:1270
 msgctxt "AnnotationsSidebar"
 msgid "COMMENTS ({})"
 msgstr "KOMENTARJI ({})"
 
-#: ui/annotations-sidebar.slint:1294
+#: ui/annotations-sidebar.slint:1296
 msgctxt "AnnotationsSidebar"
 msgid "Delete comment"
 msgstr "Izbriši komentar"
 
-#: ui/annotations-sidebar.slint:1314
+#: ui/annotations-sidebar.slint:1316
 msgctxt "AnnotationsSidebar"
 msgid "Add a comment"
 msgstr "Dodajte komentar"
 
-#: ui/annotations-sidebar.slint:1316
+#: ui/annotations-sidebar.slint:1318
 msgctxt "AnnotationsSidebar"
 msgid "New comment"
 msgstr "Nov komentar"
 
 #. Translators: a button that adds the comment typed above.
-#: ui/annotations-sidebar.slint:1324
+#: ui/annotations-sidebar.slint:1326
 msgctxt "AnnotationsSidebar"
 msgid "Comment"
 msgstr "Komentiraj"
 
-#: ui/annotations-sidebar.slint:1358
+#: ui/annotations-sidebar.slint:1360
 msgctxt "AnnotationsSidebar"
 msgid ""
 "Select an annotation on the slide or in the list to see its details. Double-"
@@ -2977,7 +3193,7 @@ msgstr ""
 "Izberite anotacijo na preparatu ali na seznamu, da vidite njene podrobnosti. "
 "Dvokliknite vrstico, da povečate nanjo; s Ctrl+klikom izberete več anotacij."
 
-#: ui/annotations-sidebar.slint:1379
+#: ui/annotations-sidebar.slint:1381
 msgctxt "AnnotationsSidebar"
 msgid ""
 "New annotations get the active class (●), and the Count tool counts it; "
@@ -2988,57 +3204,57 @@ msgstr ""
 "Shift+klik šteje drugi razred (◐). S pritiskom bližnjice razreda ta razred "
 "postane aktiven."
 
-#: ui/annotations-sidebar.slint:1418
+#: ui/annotations-sidebar.slint:1420
 msgctxt "AnnotationsSidebar"
 msgid "Colour of {}"
 msgstr "Barva razreda {}"
 
-#: ui/annotations-sidebar.slint:1457
+#: ui/annotations-sidebar.slint:1459
 msgctxt "AnnotationsSidebar"
 msgid "Hide {}"
 msgstr "Skrij {}"
 
-#: ui/annotations-sidebar.slint:1457
+#: ui/annotations-sidebar.slint:1459
 msgctxt "AnnotationsSidebar"
 msgid "Show {}"
 msgstr "Pokaži {}"
 
-#: ui/annotations-sidebar.slint:1466
+#: ui/annotations-sidebar.slint:1468
 msgctxt "AnnotationsSidebar"
 msgid "Class settings"
 msgstr "Nastavitve razreda"
 
-#: ui/annotations-sidebar.slint:1506 ui/annotations-sidebar.slint:1507
+#: ui/annotations-sidebar.slint:1508 ui/annotations-sidebar.slint:1509
 msgctxt "AnnotationsSidebar"
 msgid "Class name"
 msgstr "Ime razreda"
 
-#: ui/annotations-sidebar.slint:1523
+#: ui/annotations-sidebar.slint:1525
 msgctxt "AnnotationsSidebar"
 msgid "Class opacity"
 msgstr "Neprosojnost razreda"
 
-#: ui/annotations-sidebar.slint:1534
+#: ui/annotations-sidebar.slint:1536
 msgctxt "AnnotationsSidebar"
 msgid "Count with Shift+click"
 msgstr "Štej s Shift+klikom"
 
-#: ui/annotations-sidebar.slint:1534
+#: ui/annotations-sidebar.slint:1536
 msgctxt "AnnotationsSidebar"
 msgid "Stop counting with Shift+click"
 msgstr "Prenehaj šteti s Shift+klikom"
 
-#: ui/annotations-sidebar.slint:1539
+#: ui/annotations-sidebar.slint:1541
 msgctxt "AnnotationsSidebar"
 msgid "Delete…"
 msgstr "Izbriši …"
 
-#: ui/annotations-sidebar.slint:1558
+#: ui/annotations-sidebar.slint:1560
 msgctxt "AnnotationsSidebar"
 msgid "New class"
 msgstr "Nov razred"
 
-#: ui/annotations-sidebar.slint:1596
+#: ui/annotations-sidebar.slint:1598
 msgctxt "AnnotationsSidebar"
 msgid ""
 "Pick the Count tool (C) and click cells; Shift+click and Alt+click count the "
@@ -3048,53 +3264,53 @@ msgstr ""
 "štejeta drugi in tretji razred. Izberite območja ali polja HPF, da štejete "
 "znotraj njih."
 
-#: ui/annotations-sidebar.slint:1601
+#: ui/annotations-sidebar.slint:1603
 msgctxt "AnnotationsSidebar"
 msgid "Count tool (C)"
 msgstr "Orodje Štetje (C)"
 
-#: ui/annotations-sidebar.slint:1602
+#: ui/annotations-sidebar.slint:1604
 msgctxt "AnnotationsSidebar"
 msgid "HPF field (H)"
 msgstr "Polje HPF (H)"
 
 #. Translators: the class a click with the Count tool counts.
-#: ui/annotations-sidebar.slint:1614
+#: ui/annotations-sidebar.slint:1616
 msgctxt "AnnotationsSidebar"
 msgid "Click"
 msgstr "Klik"
 
-#: ui/annotations-sidebar.slint:1620
+#: ui/annotations-sidebar.slint:1622
 msgctxt "AnnotationsSidebar"
 msgid "Class counted by a click"
 msgstr "Razred, ki ga šteje klik"
 
-#: ui/annotations-sidebar.slint:1631
+#: ui/annotations-sidebar.slint:1633
 msgctxt "AnnotationsSidebar"
 msgid "Shift+click"
 msgstr "Shift+klik"
 
-#: ui/annotations-sidebar.slint:1636
+#: ui/annotations-sidebar.slint:1638
 msgctxt "AnnotationsSidebar"
 msgid "(same as click)"
 msgstr "(enako kot klik)"
 
-#: ui/annotations-sidebar.slint:1637
+#: ui/annotations-sidebar.slint:1639
 msgctxt "AnnotationsSidebar"
 msgid "Class counted by Shift+click"
 msgstr "Razred, ki ga šteje Shift+klik"
 
-#: ui/annotations-sidebar.slint:1648
+#: ui/annotations-sidebar.slint:1650
 msgctxt "AnnotationsSidebar"
 msgid "Alt+click"
 msgstr "Alt+klik"
 
-#: ui/annotations-sidebar.slint:1653
+#: ui/annotations-sidebar.slint:1655
 msgctxt "AnnotationsSidebar"
 msgid "(none)"
 msgstr "(brez)"
 
-#: ui/annotations-sidebar.slint:1654
+#: ui/annotations-sidebar.slint:1656
 msgctxt "AnnotationsSidebar"
 msgid ""
 "Class counted by Alt+click: PD-L1-positive immune cells for the combined "
@@ -3103,7 +3319,7 @@ msgstr ""
 "Razred, ki ga šteje Alt+klik: PD-L1-pozitivne imunske celice za kombinirano "
 "pozitivno oceno (CPS)"
 
-#: ui/annotations-sidebar.slint:1662
+#: ui/annotations-sidebar.slint:1664
 msgctxt "AnnotationsSidebar"
 msgid ""
 "Combined positive score: the click and Alt+click classes (PD-L1-positive "
@@ -3114,70 +3330,70 @@ msgstr ""
 "tumorske celice in PD-L1-pozitivne imunske celice) na 100 tumorskih celic "
 "(razreda klika in Shift+klika)."
 
-#: ui/annotations-sidebar.slint:1677
+#: ui/annotations-sidebar.slint:1679
 msgctxt "AnnotationsSidebar"
 msgid "Nothing counted here yet."
 msgstr "Tukaj še ni nič preštetega."
 
-#: ui/annotations-sidebar.slint:1748
+#: ui/annotations-sidebar.slint:1750
 msgctxt "AnnotationsSidebar"
 msgid "Count points in hidden layers"
 msgstr "Štej točke v skritih plasteh"
 
-#: ui/annotations-sidebar.slint:1759
+#: ui/annotations-sidebar.slint:1761
 msgctxt "AnnotationsSidebar"
 msgid "Clear counts…"
 msgstr "Počisti štetje …"
 
-#: ui/annotations-sidebar.slint:1771
+#: ui/annotations-sidebar.slint:1773
 msgctxt "AnnotationsSidebar"
 msgid "HIGH-POWER FIELDS"
 msgstr "VIDNA POLJA VELIKE POVEČAVE"
 
-#: ui/annotations-sidebar.slint:1785
+#: ui/annotations-sidebar.slint:1787
 msgctxt "AnnotationsSidebar"
 msgid "How the field size is given"
 msgstr "Način podajanja velikosti polja"
 
 #. Translators: FN is the eyepiece's field number, the diameter of the field
 #. of view.
-#: ui/annotations-sidebar.slint:1796
+#: ui/annotations-sidebar.slint:1798
 msgctxt "AnnotationsSidebar"
 msgid "FN (mm)"
 msgstr "FN (mm)"
 
-#: ui/annotations-sidebar.slint:1803
+#: ui/annotations-sidebar.slint:1805
 msgctxt "AnnotationsSidebar"
 msgid "Field number in mm"
 msgstr "Številka vidnega polja v mm"
 
 #. Translators: the magnification of the objective, as in 40×.
-#: ui/annotations-sidebar.slint:1811
+#: ui/annotations-sidebar.slint:1813
 msgctxt "AnnotationsSidebar"
 msgid "Objective ×"
 msgstr "Objektiv ×"
 
-#: ui/annotations-sidebar.slint:1821
+#: ui/annotations-sidebar.slint:1823
 msgctxt "AnnotationsSidebar"
 msgid "Objective magnification"
 msgstr "Povečava objektiva"
 
-#: ui/annotations-sidebar.slint:1828 ui/annotations-sidebar.slint:1853
+#: ui/annotations-sidebar.slint:1830 ui/annotations-sidebar.slint:1855
 msgctxt "AnnotationsSidebar"
 msgid "Apply"
 msgstr "Uporabi"
 
-#: ui/annotations-sidebar.slint:1839
+#: ui/annotations-sidebar.slint:1841
 msgctxt "AnnotationsSidebar"
 msgid "Area (mm²)"
 msgstr "Površina (mm²)"
 
-#: ui/annotations-sidebar.slint:1846
+#: ui/annotations-sidebar.slint:1848
 msgctxt "AnnotationsSidebar"
 msgid "Field area in square millimetres"
 msgstr "Površina polja v kvadratnih milimetrih"
 
-#: ui/annotations-sidebar.slint:1873
+#: ui/annotations-sidebar.slint:1875
 msgctxt "AnnotationsSidebar"
 msgid "{n} field placed on this slide."
 msgid_plural "{n} fields placed on this slide."
@@ -3186,38 +3402,38 @@ msgstr[1] "Na tem preparatu sta postavljeni {n} polji."
 msgstr[2] "Na tem preparatu so postavljena {n} polja."
 msgstr[3] "Na tem preparatu je postavljenih {n} polj."
 
-#: ui/annotations-sidebar.slint:1885
+#: ui/annotations-sidebar.slint:1887
 msgctxt "AnnotationsSidebar"
 msgid "Select all fields"
 msgstr "Izberi vsa polja"
 
-#: ui/annotations-sidebar.slint:1924
+#: ui/annotations-sidebar.slint:1926
 msgctxt "AnnotationsSidebar"
 msgid "IMPORT AND EXPORT"
 msgstr "UVOZ IN IZVOZ"
 
-#: ui/annotations-sidebar.slint:1928
+#: ui/annotations-sidebar.slint:1930
 msgctxt "AnnotationsSidebar"
 msgid ""
 "Imports: GeoJSON (QuPath and others), eov JSON, ASAP XML, Aperio ImageScope "
-"XML, Hamamatsu NDPA and DICOM bulk annotations. Coordinates are level-0 "
-"pixels with y pointing down."
+"XML, Hamamatsu NDPA, DICOM bulk annotations and DICOM structured reports. "
+"Coordinates are level-0 pixels with y pointing down."
 msgstr ""
 "Uvoz: GeoJSON (QuPath in drugi), eov JSON, ASAP XML, Aperio ImageScope XML, "
-"Hamamatsu NDPA in množične anotacije DICOM. Koordinate so slikovne pike "
-"ravni 0, os y kaže navzdol."
+"Hamamatsu NDPA, množične anotacije DICOM in strukturirana poročila DICOM. "
+"Koordinate so slikovne pike ravni 0, os y kaže navzdol."
 
-#: ui/annotations-sidebar.slint:1935
+#: ui/annotations-sidebar.slint:1937
 msgctxt "AnnotationsSidebar"
 msgid "Import…"
 msgstr "Uvozi …"
 
-#: ui/annotations-sidebar.slint:1991
+#: ui/annotations-sidebar.slint:1984
 msgctxt "AnnotationsSidebar"
 msgid "Back up…"
 msgstr "Varnostno kopiraj …"
 
-#: ui/annotations-sidebar.slint:1992
+#: ui/annotations-sidebar.slint:1985
 msgctxt "AnnotationsSidebar"
 msgid "Merge…"
 msgstr "Združi …"
@@ -3226,12 +3442,12 @@ msgstr "Združi …"
 #. annotates a blinded copy independently so two readers can be compared (as
 #. in a reader study); use the word for an observer or annotator, not the
 #. clinical term for a second diagnostic opinion.
-#: ui/annotations-sidebar.slint:2009
+#: ui/annotations-sidebar.slint:2002
 msgctxt "AnnotationsSidebar"
 msgid "SECOND READER"
 msgstr "DRUGI OCENJEVALEC"
 
-#: ui/annotations-sidebar.slint:2013
+#: ui/annotations-sidebar.slint:2006
 msgctxt "AnnotationsSidebar"
 msgid ""
 "A blinded copy holds the visible layers' shapes, classes and names, without "
@@ -3244,45 +3460,45 @@ msgstr ""
 "izvoz drugega ocenjevalca in ga primerja z vidnimi plastmi: števila po "
 "razredih, ujemajoče se točke in prekrivajoča se območja."
 
-#: ui/annotations-sidebar.slint:2018
+#: ui/annotations-sidebar.slint:2011
 msgctxt "AnnotationsSidebar"
 msgid "Blinded copy…"
 msgstr "Zaslepljena kopija …"
 
-#: ui/annotations-sidebar.slint:2019
+#: ui/annotations-sidebar.slint:2012
 msgctxt "AnnotationsSidebar"
 msgid "Compare…"
 msgstr "Primerjaj …"
 
 #. Translators: a button: compare with the same file again.
-#: ui/annotations-sidebar.slint:2022
+#: ui/annotations-sidebar.slint:2015
 msgctxt "AnnotationsSidebar"
 msgid "Again"
 msgstr "Znova"
 
 #. Translators: a button: remove the comparison.
-#: ui/annotations-sidebar.slint:2029
+#: ui/annotations-sidebar.slint:2022
 msgctxt "AnnotationsSidebar"
 msgid "Clear"
 msgstr "Počisti"
 
-#: ui/annotations-sidebar.slint:2066
+#: ui/annotations-sidebar.slint:2059
 msgctxt "AnnotationsSidebar"
 msgid "Neither reader has points or regions in the compared layers."
 msgstr "Nobeden od ocenjevalcev nima točk ali območij v primerjanih plasteh."
 
-#: ui/annotations-sidebar.slint:2126
+#: ui/annotations-sidebar.slint:2119
 msgctxt "AnnotationsSidebar"
 msgid "DATABASE"
 msgstr "ZBIRKA PODATKOV"
 
-#: ui/annotations-sidebar.slint:2150
+#: ui/annotations-sidebar.slint:2143
 msgctxt "AnnotationsSidebar"
 msgid "Database file"
 msgstr "Datoteka zbirke podatkov"
 
 #. Translators: {} is the path of the old database file.
-#: ui/annotations-sidebar.slint:2167
+#: ui/annotations-sidebar.slint:2160
 msgctxt "AnnotationsSidebar"
 msgid ""
 "Annotations made with eov before 1.0 are in {}. Bring them into this "
@@ -3291,112 +3507,112 @@ msgstr ""
 "Anotacije, ustvarjene s programom eov pred različico 1.0, so v {}. Prenesite "
 "jih v to zbirko podatkov (stara datoteka se ne spremeni):"
 
-#: ui/annotations-sidebar.slint:2179
+#: ui/annotations-sidebar.slint:2172
 msgctxt "AnnotationsSidebar"
 msgid "Bring them in"
 msgstr "Prenesi"
 
-#: ui/annotations-sidebar.slint:2195
+#: ui/annotations-sidebar.slint:2188
 msgctxt "AnnotationsSidebar"
 msgid "OTHER SLIDES"
 msgstr "DRUGI PREPARATI"
 
 #. Translators: a button that lists the other slides in the database.
-#: ui/annotations-sidebar.slint:2202
+#: ui/annotations-sidebar.slint:2195
 msgctxt "AnnotationsSidebar"
 msgid "List"
 msgstr "Seznam"
 
 #. Translators: a button: attach the annotations of this slide to the open
 #. slide.
-#: ui/annotations-sidebar.slint:2236
+#: ui/annotations-sidebar.slint:2229
 msgctxt "AnnotationsSidebar"
 msgid "Attach"
 msgstr "Pripni"
 
-#: ui/annotations-sidebar.slint:2258
+#: ui/annotations-sidebar.slint:2251
 msgctxt "AnnotationsSidebar"
 msgid "AUTHOR AND EXPORTS"
 msgstr "AVTOR IN IZVOZI"
 
-#: ui/annotations-sidebar.slint:2265 ui/annotations-sidebar.slint:2273
+#: ui/annotations-sidebar.slint:2258 ui/annotations-sidebar.slint:2266
 msgctxt "AnnotationsSidebar"
 msgid "Author"
 msgstr "Avtor"
 
-#: ui/annotations-sidebar.slint:2272
+#: ui/annotations-sidebar.slint:2265
 msgctxt "AnnotationsSidebar"
 msgid "Your name or initials"
 msgstr "Vaše ime ali začetnice"
 
-#: ui/annotations-sidebar.slint:2284 ui/annotations-sidebar.slint:2291
+#: ui/annotations-sidebar.slint:2277 ui/annotations-sidebar.slint:2284
 msgctxt "AnnotationsSidebar"
 msgid "Organization"
 msgstr "Organizacija"
 
-#: ui/annotations-sidebar.slint:2302 ui/annotations-sidebar.slint:2309
+#: ui/annotations-sidebar.slint:2295 ui/annotations-sidebar.slint:2302
 msgctxt "AnnotationsSidebar"
 msgid "Project"
 msgstr "Projekt"
 
-#: ui/annotations-sidebar.slint:2320 ui/annotations-sidebar.slint:2328
+#: ui/annotations-sidebar.slint:2313 ui/annotations-sidebar.slint:2321
 msgctxt "AnnotationsSidebar"
 msgid "License"
 msgstr "Licenca"
 
-#: ui/annotations-sidebar.slint:2327
+#: ui/annotations-sidebar.slint:2320
 msgctxt "AnnotationsSidebar"
 msgid "e.g. CC-BY-4.0"
 msgstr "npr. CC-BY-4.0"
 
-#: ui/annotations-sidebar.slint:2336
+#: ui/annotations-sidebar.slint:2329
 msgctxt "AnnotationsSidebar"
 msgid "Include the slide's file name in exports"
 msgstr "V izvoze vključi ime datoteke preparata"
 
-#: ui/annotations-sidebar.slint:2346
+#: ui/annotations-sidebar.slint:2339
 msgctxt "AnnotationsSidebar"
 msgid "DISPLAY"
 msgstr "PRIKAZ"
 
-#: ui/annotations-sidebar.slint:2350
+#: ui/annotations-sidebar.slint:2343
 msgctxt "AnnotationsSidebar"
 msgid "Show names on the slide"
 msgstr "Pokaži imena na preparatu"
 
-#: ui/annotations-sidebar.slint:2361 ui/annotations-sidebar.slint:2369
+#: ui/annotations-sidebar.slint:2354 ui/annotations-sidebar.slint:2362
 msgctxt "AnnotationsSidebar"
 msgid "Point size"
 msgstr "Velikost točke"
 
-#: ui/annotations-sidebar.slint:2380 ui/annotations-sidebar.slint:2386
+#: ui/annotations-sidebar.slint:2373 ui/annotations-sidebar.slint:2379
 msgctxt "AnnotationsSidebar"
 msgid "Fill opacity"
 msgstr "Neprosojnost polnila"
 
 #. Translators: S is the brush tool's key.
-#: ui/annotations-sidebar.slint:2397
+#: ui/annotations-sidebar.slint:2390
 msgctxt "AnnotationsSidebar"
 msgid "BRUSH (S)"
 msgstr "ČOPIČ (S)"
 
 #. Translators: the size of the brush.
-#: ui/annotations-sidebar.slint:2405
+#: ui/annotations-sidebar.slint:2398
 msgctxt "AnnotationsSidebar"
 msgid "Size"
 msgstr "Velikost"
 
-#: ui/annotations-sidebar.slint:2413
+#: ui/annotations-sidebar.slint:2406
 msgctxt "AnnotationsSidebar"
 msgid "Brush size"
 msgstr "Velikost čopiča"
 
-#: ui/annotations-sidebar.slint:2429
+#: ui/annotations-sidebar.slint:2422
 msgctxt "AnnotationsSidebar"
 msgid "Erase from the selected region"
 msgstr "Briši iz izbranega območja"
 
-#: ui/annotations-sidebar.slint:2437
+#: ui/annotations-sidebar.slint:2430
 msgctxt "AnnotationsSidebar"
 msgid ""
 "Paint over a selected region to extend it, elsewhere to make a new one. Hold "
@@ -3405,7 +3621,7 @@ msgstr ""
 "Rišite čez izbrano območje, da ga razširite, drugje pa, da ustvarite novo. "
 "Za brisanje držite Alt; [ in ] spremenita velikost."
 
-#: ui/annotations-sidebar.slint:2557
+#: ui/annotations-sidebar.slint:2550
 msgctxt "AnnotationsSidebar"
 msgid "Colours"
 msgstr "Barve"

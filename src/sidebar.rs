@@ -1198,6 +1198,9 @@ pub fn callback(
                     transfer::start_export(core, need_file()?, ExportFormat::ImageScope)
                 }
                 "export-dicom" => transfer::start_export(core, need_file()?, ExportFormat::Dicom),
+                "export-dicom-sr" => {
+                    transfer::start_export(core, need_file()?, ExportFormat::DicomSr)
+                }
                 "export-blinded" => {
                     transfer::start_export(core, need_file()?, ExportFormat::Blinded)
                 }
