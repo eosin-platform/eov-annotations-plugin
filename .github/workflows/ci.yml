@@ -77,12 +77,6 @@ jobs:
           toolchain: stable
           components: rustfmt, clippy
 
-      - name: Diagnose lockfile
-        run: |
-          cp Cargo.lock /tmp/Cargo.lock
-          cargo clippy --all-targets -- -D warnings || true
-          diff -u /tmp/Cargo.lock Cargo.lock
-
       - name: Cache Rust build outputs
         uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
         with:

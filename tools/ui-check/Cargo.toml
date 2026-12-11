@@ -7,7 +7,7 @@ description = "Checks the annotations plugin's .slint surfaces against what the 
 
 [dependencies]
 annotations = { path = "../.." }
-eov-plugin-api = { path = "../../../../plugin_api", version = "1.0" }
+eov-plugin-api = { path = "../../../../plugin_api", version = "1.1" }
 # The exact Slint version eov 1.0 compiles plugin surfaces with.
 slint-interpreter = { version = "=1.19.0", default-features = false, features = ["compat-1-2", "internal", "internal-json"] }
 i-slint-compiler = { version = "=1.19.0", default-features = false }
