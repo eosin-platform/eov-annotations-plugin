@@ -189,7 +189,7 @@ dependencies = [
 
 [[package]]
 name = "eov-plugin-api"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
  "abi_stable",
  "rspolib",
