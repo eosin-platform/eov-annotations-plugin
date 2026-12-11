@@ -11,7 +11,7 @@ publish = false
 [package.metadata.eov]
 # The eov release whose `plugin_api` crate CI and release builds compile
 # against (checked out next to this repository as `../../plugin_api`).
-ref = "v1.1.1"
+ref = "v1.1.2"
 
 [lib]
 # The library must be named after the plugin id in plugin.toml.
