@@ -130,7 +130,7 @@ def artifact_specs(plugin_name: str, version: str) -> tuple[ArtifactSpec, ...]:
             ("platform.linux.arm64", "linux-arm64"),
             ("platform.linux.x86_64", "linux-x86_64"),
             ("platform.macos.arm64", "macos-arm64"),
-            ("platform.macos.x86_64", "macos-x86_64"),
+            # No Intel macOS builds since 1.1.3 (eosin-platform/eov#15).
         )
     )
 
