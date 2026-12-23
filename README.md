@@ -555,7 +555,8 @@ together.
 
 Releases are tag-first. Tag the commit to release with `v<version>`, push
 the tag, then run `scripts/dispatch-release-workflow.sh <version>`, which
-runs `release.yml` on that tag. It builds the six platform packages from
+runs `release.yml` on that tag. It builds the five platform packages (none
+for Intel Macs since 1.1.3) from
 exactly that commit against the eov tag named by
 `[package.metadata.eov] ref` (push eov's tag first), loads each library the
 way eov does, and publishes them with a `release.toml` that lists their
@@ -565,9 +566,8 @@ takes this release only if that commit is the one eov's
 `plugins/annotations` gitlink pins and the tree is its own. The release
 also signs `release.toml` with the official plugin key
 (`release.toml.minisig`, from the `release` environment's secrets) and
-checks it against the keys eov trusts before publishing; published releases
-are immutable. eov's `docs/releasing.md` has the whole order and the
-signing setup.
+checks it against the keys eov trusts before publishing. eov's
+`docs/releasing.md` has the whole order and the signing setup.
 
 ## Limitations
 
